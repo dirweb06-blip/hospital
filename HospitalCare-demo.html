@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HospitalCare Clinic Management System</title>
+<style>:root{--navy:#142B4A;--primary:#3478C8;--primary-ink:#245f9f;--teal:#36A69A;--ok:#299D70;--warn:#E6A23C;--danger:#D9534F;
+--bg:#F5F7FA;--card:#fff;--ink:#1b2a3d;--mute:#607086;--line:#e2e8f0;--soft:#eef3f9;--shadow:0 1px 2px rgba(20,43,74,.06),0 4px 14px rgba(20,43,74,.05);--r:10px;color-scheme:light}
+[data-theme=dark]{--bg:#0d1726;--card:#152237;--ink:#e6edf6;--mute:#9aaac0;--line:#263650;--soft:#1c2c45;--primary-ink:#8fc0f5;--shadow:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans","Noto Sans Ethiopic",Nyala,Ebrima,Kefa,sans-serif}
+h1{font-size:22px;margin:0}h2{font-size:15px;margin:0 0 12px}h1,h2,h3{color:var(--ink);line-height:1.3}
+a{color:var(--primary-ink);text-decoration:none}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.shell.mini{grid-template-columns:66px minmax(0,1fr)}
+.side{background:var(--navy);color:#cbd8ea;position:sticky;top:0;height:100vh;overflow:auto;padding:10px}
+.brand{display:flex;gap:10px;align-items:center;color:#fff;font-weight:700;font-size:17px;padding:8px 8px 16px}
+.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--teal);display:grid;place-items:center;color:#fff;flex:none}
+.side a{display:flex;gap:11px;align-items:center;color:inherit;padding:8px 12px;border-radius:8px;margin-bottom:1px}
+.side a:hover{background:rgba(255,255,255,.08);color:#fff}
+.side a.on{background:var(--primary);color:#fff}
+.mini .side .lbl{display:none}
+.top{display:flex;gap:10px;align-items:center;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.search{position:relative;flex:1;min-width:140px;max-width:420px}
+.search input{width:100%}
+.results{position:absolute;top:110%;left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 30px rgba(0,0,0,.18);max-height:340px;overflow:auto;z-index:30}
+.results:empty{display:none}
+.results a{display:block;padding:9px 12px;color:var(--ink);border-bottom:1px solid var(--line)}
+.results a:hover{background:var(--soft)}
+.spacer{flex:1}
+.date{color:var(--mute);font-size:12px;line-height:1.3;text-align:right}
+.status-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+main{padding:22px;max-width:1500px;width:100%;margin:0 auto}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
+.head p{margin:3px 0 0;color:var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 13px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--primary)}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.sm{padding:3px 9px;font-size:12px}
+.btn.icon{padding:7px}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+textarea{min-height:76px;resize:vertical}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;min-width:0}
+.grid{display:grid;gap:14px;margin-bottom:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.stat{display:flex;gap:12px;align-items:center;color:var(--ink)}
+.stat .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--primary-ink)}
+.stat b{font-size:22px;display:block;line-height:1.2}
+.stat span{color:var(--mute);font-size:13px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--mute);font-weight:600;background:var(--soft);white-space:nowrap}
+tbody tr:hover{background:var(--soft)}
+td .row{flex-wrap:nowrap}
+.badge{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid}
+.b-ok{color:var(--ok);border-color:var(--ok)}.b-warn{color:#a96b0c;border-color:var(--warn)}.b-bad{color:var(--danger);border-color:var(--danger)}
+.b-info{color:var(--primary-ink);border-color:var(--primary)}.b-mute{color:var(--mute);border-color:var(--line)}
+[data-theme=dark] .b-warn{color:var(--warn)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.toolbar input[type=search]{flex:1;min-width:180px}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--mute);gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:9px 13px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--primary-ink);border-color:var(--primary)}
+.empty{text-align:center;padding:34px;color:var(--mute)}
+.note{border-left:3px solid var(--teal);background:var(--soft);padding:9px 12px;border-radius:6px;margin-bottom:12px;font-size:13px}
+.note.warn{border-color:var(--warn)}
+#modal:not(:empty){position:fixed;inset:0;background:rgba(8,18,32,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.dlg{background:var(--card);border-radius:14px;width:min(720px,100%);max-height:92vh;overflow:auto;padding:20px;animation:pop .18s ease}
+.dlg.sm{width:min(440px,100%)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}
+.form .wide,.form h3{grid-column:1/-1}
+.form h3{margin:6px 0 0;font-size:13px;color:var(--primary-ink);border-bottom:1px solid var(--line);padding-bottom:4px}
+.form label.check{flex-direction:row;align-items:flex-start;font-weight:400}
+.err{color:var(--danger);font-weight:400;font-size:12px}
+.invalid input,.invalid select,.invalid textarea{border-color:var(--danger)}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.toast{background:var(--navy);color:#fff;padding:11px 16px;border-radius:8px;border-left:4px solid var(--ok);box-shadow:0 8px 24px rgba(0,0,0,.25);animation:pop .2s}
+.toast.bad{border-color:var(--danger)}
+dl.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0}
+dl.kv dt{color:var(--mute);font-size:12px}dl.kv dd{margin:2px 0 0;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+.skel{height:16px;border-radius:6px;margin:12px 0;background:linear-gradient(90deg,var(--soft),var(--line),var(--soft));background-size:200% 100%;animation:sh 1s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(105px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cal>div{background:var(--card);min-height:100px;padding:6px;min-width:0}
+.cal>.dh{min-height:0;background:var(--soft);font-weight:600;font-size:12px}
+.cal .off{opacity:.45}.cal .today{box-shadow:inset 0 0 0 2px var(--primary)}
+.ev{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--primary);background:var(--soft);color:var(--ink);border-radius:4px;padding:2px 5px;margin-top:3px;font:inherit;font-size:11px;cursor:pointer;overflow:hidden}
+.beds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bed{border:1px solid var(--line);border-top:4px solid var(--ok);border-radius:8px;padding:10px;background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.bed.Occupied{border-top-color:var(--primary)}.bed.Cleaning{border-top-color:var(--warn)}.bed.Maintenance{border-top-color:var(--danger)}
+.timeline{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 14px 6px}
+.timeline li:before{content:"";position:absolute;left:-25px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--mute)}
+.timeline li.done:before{background:var(--teal);border-color:var(--teal)}
+.chart{width:100%;height:auto;font-size:11px}.chart text{fill:var(--mute)}.chart .v{fill:var(--ink);font-weight:600}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.login .hero{background:var(--navy);color:#fff;padding:60px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.login .hero h1{color:#fff;font-size:32px}
+.login .pane{display:grid;place-items:center;padding:24px}
+.login form{width:min(380px,100%);display:flex;flex-direction:column;gap:12px}
+.menu-btn,.scrim{display:none}
+@media(max-width:900px){
+.shell,.shell.mini{grid-template-columns:minmax(0,1fr)}
+.side{position:fixed;left:0;z-index:40;width:250px;transform:translateX(-100%);transition:transform .2s}
+.shell.open .side{transform:none}.mini .side .lbl{display:inline}
+.shell.open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:35}
+.menu-btn{display:inline-flex}.login{grid-template-columns:1fr}.login .hero{padding:28px}
+.g2{grid-template-columns:minmax(0,1fr)}main{padding:14px}.date,.hide-sm{display:none}}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+@media(min-width:901px) and (max-width:1550px){.top .status-pill{font-size:0;padding:8px}}
+@media(max-width:900px){.top{position:static}}
+@media print{.side,.top,.toolbar,.pager,.btn,#toasts,.noprint,.tabs{display:none!important}.shell{display:block}body{background:#fff;color:#000}.card{box-shadow:none}
+body.printing #app{display:none}body.printing #modal{position:static;background:none;display:block;padding:0}.dlg{max-height:none;width:100%}}
+
+/* ---- colour and motion ---- */
+:root{--primary:#5b4fd6;--primary-ink:#4a3fc0;--teal:#0fa3a0;--bg:#f3f2fd;--soft:#ecebfb;--line:#e1def5;--c1:#5b4fd6;--c2:#0d8f8c;--c3:#d6457a;--c4:#c26a10}
+[data-theme=dark]{--primary-ink:#b7afff;--bg:#110f26;--card:#1c1938;--soft:#28244d;--line:#343060}
+.side,.login .hero{background:linear-gradient(165deg,#2b1f6b,#4a2d8f 55%,#0d6f7a);background-size:100% 200%;animation:drift 14s ease-in-out infinite alternate}
+.side a{transition:background .2s,transform .2s}.side a:hover{transform:translateX(4px)}
+.side a.on{background:linear-gradient(90deg,#7b6cf6,#0fa3a0)}
+.btn{position:relative;overflow:hidden}.btn.pri{background:linear-gradient(100deg,#5b4fd6,#7c46c9);border-color:transparent}
+.btn:active{transform:scale(.96)}
+.ripple{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:currentColor;opacity:.35;pointer-events:none;animation:ripple .5s ease-out forwards}
+.g4>.card{border-top:4px solid var(--c1)}.g4>.card:nth-child(4n+2){border-top-color:var(--c2)}.g4>.card:nth-child(4n+3){border-top-color:var(--c3)}.g4>.card:nth-child(4n){border-top-color:var(--c4)}
+.g4>.card:nth-child(4n+1) .ic{background:var(--c1);color:#fff}.g4>.card:nth-child(4n+2) .ic{background:var(--c2);color:#fff}.g4>.card:nth-child(4n+3) .ic{background:var(--c3);color:#fff}.g4>.card:nth-child(4n) .ic{background:var(--c4);color:#fff}
+a.card,.doc{transition:transform .25s,box-shadow .25s}a.card:hover,.doc:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(91,79,214,.22)}
+.stat:hover .ic{animation:wiggle .5s}
+main.enter>*{animation:rise .45s ease both}main.enter>:nth-child(2){animation-delay:.07s}main.enter>:nth-child(3){animation-delay:.14s}main.enter>:nth-child(n+4){animation-delay:.2s}
+.login .hero .logo{animation:float 3.5s ease-in-out infinite}.login form{animation:rise .6s ease both}
+.docq{width:100%;max-width:360px;margin-bottom:14px}
+.docgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px}
+.doc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;overflow-wrap:anywhere;animation:rise .4s ease both}.doc[hidden]{display:none}
+.doc h2,.doc p{margin:0}.doc p{color:var(--mute);font-size:13px}
+.ava{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-size:28px;font-weight:700;color:#fff;background:linear-gradient(135deg,#7b6cf6,#0fa3a0);box-shadow:0 0 0 4px var(--card),0 0 0 7px #d6457a;margin:8px}
+.spec{background:var(--soft);color:var(--primary-ink);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+.drop{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:2px dashed var(--primary);border-radius:12px;padding:10px;margin-bottom:14px;cursor:pointer;transition:.2s}
+.drop.over,.drop:hover{background:var(--soft)}.drop:focus-within{outline:2px solid var(--primary)}
+.vh{position:absolute;opacity:0;width:1px;height:1px}
+@media(max-width:560px){main{padding:10px}.top{padding:8px 10px}.search{order:9;flex-basis:100%;max-width:none}.g3,.g4{grid-template-columns:minmax(0,1fr)}.card{overflow-x:auto}.login .hero h1{font-size:26px}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes drift{to{background-position:0 100%}}
+@keyframes ripple{to{transform:scale(18);opacity:0}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes wiggle{30%{transform:rotate(-10deg) scale(1.1)}70%{transform:rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+let LANG='en';
+const DICT={am:{},om:{}};
+/* One row per string: English key → [Amharic, Afaan Oromo]. Edit translations here only. */
+const TRANSLATIONS={
+"Access denied":["መግባት ተከልክሏል", "Seensi dhorkameera"],
+"Access restricted":["መዳረሻ የተገደበ ነው", "Seensi daangeffameera"],
+"Account locked":["መለያው ተቆልፏል", "Herregni cufameera"],
+"Account locked. Try again in {n} minutes.":["መለያው ተቆልፏል። ከ{n} ደቂቃ በኋላ ይሞክሩ።", "Herregni cufameera. Daqiiqaa {n} booda irra deebi'aa yaalaa."],
+"Account status":["የመለያ ሁኔታ", "Haala herregaa"],
+"Accountant":["የሒሳብ ባለሙያ", "Herregduu"],
+"Action":["ድርጊት", "Gocha"],
+"Actions":["ተግባራት", "Gochoota"],
+"Active":["ንቁ", "Hojiirra"],
+"Active accounts":["ንቁ መለያዎች", "Herregoota hojiirra jiran"],
+"Active patients":["ንቁ ታካሚዎች", "Dhukkubsattoota hordoffii irra jiran"],
+"Active prescriptions":["ንቁ የመድኃኒት ትዕዛዞች", "Ajaja qorichaa hojiirra jiran"],
+"Active programs":["ንቁ ፕሮግራሞች", "Sagantaalee hojiirra jiran"],
+"Activity history":["የእንቅስቃሴ ታሪክ", "Seenaa sochii"],
+"Add addendum":["ተጨማሪ ማስታወሻ ጨምር", "Yaadannoo dabalataa dabali"],
+"Add {x}":["{x} ጨምር", "{x} dabali"],
+"Added addendum":["ተጨማሪ ማስታወሻ ታክሏል", "Yaadannoon dabalataa dabalameera"],
+"Addendum":["ተጨማሪ ማስታወሻ", "Yaadannoo dabalataa"],
+"Address":["አድራሻ", "Teessoo"],
+"Administration":["አስተዳደር", "Bulchiinsa"],
+"Administration schedule":["የመድኃኒት አሰጣጥ መርሐግብር", "Sagantaa kenniinsa qorichaa"],
+"Administration time":["የመስጫ ሰዓት", "Sa'aatii kenniinsaa"],
+"Administrative document":["አስተዳደራዊ ሰነድ", "Sanada bulchiinsaa"],
+"Administrative information":["አስተዳደራዊ መረጃ", "Odeeffannoo bulchiinsaa"],
+"Administrative notes":["አስተዳደራዊ ማስታወሻ", "Yaadannoo bulchiinsaa"],
+"Administrative notes only. Do not record clinical information here.":["አስተዳደራዊ ማስታወሻ ብቻ። የሕክምና መረጃ እዚህ አይመዝግቡ።", "Yaadannoo bulchiinsaa qofa. Odeeffannoo yaalaa asitti hin galmeessinaa."],
+"Administrative tasks":["አስተዳደራዊ ሥራዎች", "Hojiiwwan bulchiinsaa"],
+"Admission date":["የገቡበት ቀን", "Guyyaa ciibsame"],
+"Admission history":["የመኝታ ታሪክ", "Seenaa ciibsanii yaaluu"],
+"Admission management":["የመኝታ አስተዳደር", "Bulchiinsa ciibsuu"],
+"Admission type":["የመኝታ ዓይነት", "Gosa ciibsuu"],
+"Admissions":["የመኝታ ምዝገባዎች", "Ciibsamuuwwan"],
+"Admissions and discharges":["የገቡና የወጡ", "Ciibsamanii fi ba'an"],
+"Admissions, recovery plans, counseling, group therapy and aftercare":["መኝታ፣ የማገገሚያ ዕቅድ፣ ምክር፣ የቡድን ሕክምናና ክትትል", "Ciibsuu, karoora bayyanachuu, gorsa, yaala garee fi hordoffii"],
+"Admit patient":["ታካሚ አስተኛ", "Dhukkubsataa ciibsi"],
+"Admitted":["ተኝቷል", "Ciibsameera"],
+"Admitted patient":["ታካሚ ተኝቷል", "Dhukkubsataan ciibsameera"],
+"Afaan Oromo":["አፋን ኦሮሞ", "Afaan Oromoo"],
+"After signing, the record is locked. Corrections are added as addenda.":["ከተፈረመ በኋላ መዝገቡ ይቆለፋል። እርማቶች እንደ ተጨማሪ ማስታወሻ ይታከላሉ።", "Erga mallattaa'ee booda galmeen ni cufama. Sirreeffamni yaadannoo dabalataatiin dabalama."],
+"Aftercare and discharge planning":["የመውጫና ድህረ-ሕክምና ዕቅድ", "Karoora ba'uu fi hordoffii boodaa"],
+"Aftercare plan":["የድህረ-ሕክምና ዕቅድ", "Karoora hordoffii boodaa"],
+"Age":["ዕድሜ", "Umurii"],
+"Age / date of birth":["ዕድሜ / የትውልድ ቀን", "Umurii / guyyaa dhalootaa"],
+"Alcohol":["አልኮል", "Alkoolii"],
+"Alcohol recovery program":["የአልኮል ማገገሚያ ፕሮግራም", "Sagantaa bayyanannaa alkoolii"],
+"All":["ሁሉም", "Hunda"],
+"All appointments":["ሁሉም ቀጠሮዎች", "Beellama hunda"],
+"All current data will be replaced.":["ሁሉም የአሁኑ መረጃ ይተካል።", "Daataan ammaa hundi ni bakka bu'ama."],
+"All providers":["ሁሉም ባለሙያዎች", "Ogeessota hunda"],
+"Amharic":["አማርኛ", "Afaan Amaaraa"],
+"Amount":["መጠን", "Hamma"],
+"Amount must be greater than zero":["መጠኑ ከዜሮ መብለጥ አለበት", "Hammi zeeroo ol ta'uu qaba"],
+"Applied discount":["ቅናሽ ተደርጓል", "Hir'isni taasifameera"],
+"Apply discount":["ቅናሽ አድርግ", "Hir'isa godhi"],
+"Apply discount?":["ቅናሽ ይደረግ?", "Hir'isni haa godhamu?"],
+"Appointment":["ቀጠሮ", "Beellama"],
+"Appointment booked":["ቀጠሮ ተይዟል", "Beellamni qabameera"],
+"Appointment changes":["የቀጠሮ ለውጦች", "Jijjiirama beellamaa"],
+"Appointment history":["የቀጠሮ ታሪክ", "Seenaa beellamaa"],
+"Appointment rescheduled":["ቀጠሮ ተቀይሯል", "Beellamni jijjiirameera"],
+"Appointment settings":["የቀጠሮ ቅንብሮች", "Qindaa'ina beellamaa"],
+"Appointment statistics (last 30 days)":["የቀጠሮ ስታትስቲክስ (ያለፉት 30 ቀናት)", "Istaatiksii beellamaa (guyyoota 30 darban)"],
+"Appointment status":["የቀጠሮ ሁኔታ", "Haala beellamaa"],
+"Appointment status: ":["የቀጠሮ ሁኔታ፦ ", "Haala beellamaa: "],
+"Appointment time":["የቀጠሮ ሰዓት", "Sa'aatii beellamaa"],
+"Appointment type":["የቀጠሮ ዓይነት", "Gosa beellamaa"],
+"Appointments":["ቀጠሮዎች", "Beellamawwan"],
+"Archive":["ወደ ማህደር አስገባ", "Kuusaatti galchi"],
+"Archive document?":["ሰነዱ ወደ ማህደር ይግባ?", "Sanadni kuusaatti haa galu?"],
+"Archive patient record?":["የታካሚው መዝገብ ወደ ማህደር ይግባ?", "Galmeen dhukkubsataa kuusaatti haa galu?"],
+"Archived":["ማህደር የገባ", "Kuusaa galeera"],
+"Archived document":["ሰነድ ማህደር ገብቷል", "Sanadni kuusaa galeera"],
+"Archived patient":["ታካሚ ማህደር ገብቷል", "Dhukkubsataan kuusaa galeera"],
+"Arrivals, queue, bookings and payments":["አመጣጥ፣ ወረፋ፣ ቀጠሮና ክፍያ", "Dhufaatii, hiriira, beellama fi kaffaltii"],
+"Arrived":["ደርሷል", "Ga'eera"],
+"Assessment type":["የግምገማ ዓይነት", "Gosa madaallii"],
+"Assessments":["ግምገማዎች", "Madaallii"],
+"Assigned counselor":["የተመደበ አማካሪ", "Gorsaa ramadame"],
+"Assigned provider":["የተመደበ ባለሙያ", "Ogeessa ramadame"],
+"Audit Logs":["የኦዲት መዝገብ", "Galmee odiitii"],
+"Audit trail":["የኦዲት ዱካ", "Faana odiitii"],
+"Authorised staff only. Access is recorded in the audit trail.":["ለተፈቀደላቸው ሠራተኞች ብቻ። እያንዳንዱ መግባት በኦዲት ይመዘገባል።", "Hojjettoota hayyamameef qofa. Seensi hundi odiitiidhaan galmaa'a."],
+"Available":["ክፍት", "Banaa"],
+"Available beds":["ክፍት አልጋዎች", "Siree banaa"],
+"Available time":["ክፍት ሰዓት", "Sa'aatii banaa"],
+"Back up now":["አሁን ምትኬ ውሰድ", "Amma kuusaa dabalataa qabi"],
+"Backup created":["ምትኬ ተፈጥሯል", "Kuusaan dabalataa uumameera"],
+"Backup restored":["ምትኬ ተመልሷል", "Kuusaan dabalataa deebifameera"],
+"Backup settings":["የምትኬ ቅንብሮች", "Qindaa'ina kuusaa dabalataa"],
+"Backups to keep":["የሚቀመጡ ምትኬዎች ብዛት", "Baay'ina kuusaa dabalataa turfamu"],
+"Balance":["ቀሪ ሒሳብ", "Hafee"],
+"Bank transfer":["የባንክ ዝውውር", "Dabarsa baankii"],
+"Basis for diagnosis":["የምርመራው መሠረት", "Bu'uura qorannoo"],
+"Batch number":["የባች ቁጥር", "Lakkoofsa baachii"],
+"Bed":["አልጋ", "Siree"],
+"Bed availability":["የአልጋ ሁኔታ", "Argama siree"],
+"Bed map":["የአልጋ ካርታ", "Kaartaa siree"],
+"Billing":["ክፍያ", "Kaffaltii"],
+"Billing & Payments":["ሒሳብና ክፍያ", "Herregaa fi Kaffaltii"],
+"Billing configuration":["የሒሳብ ቅንብር", "Qindaa'ina herregaa"],
+"Book appointment":["ቀጠሮ ያዝ", "Beellama qabi"],
+"Booked appointment":["ቀጠሮ ተመዝግቧል", "Beellamni galmaa'eera"],
+"Booked today":["ዛሬ የተያዙ", "Har'a kan qabaman"],
+"Calendar":["የቀን መቁጠሪያ", "Kaalaandarii"],
+"Calendar, provider schedules and booking":["ቀን መቁጠሪያ፣ የባለሙያ መርሐግብርና ቀጠሮ", "Kaalaandarii, sagantaa ogeessaa fi beellama qabuu"],
+"Call patient":["ታካሚ ጥራ", "Dhukkubsataa waami"],
+"Called":["ተጠርቷል", "Waamameera"],
+"Cancel":["ሰርዝ", "Haqi"],
+"Cancel appointment":["ቀጠሮ ሰርዝ", "Beellama haqi"],
+"Cancel invoice":["ደረሰኝ ጥያቄ ሰርዝ", "Inivooyisii haqi"],
+"Cancel invoice?":["ኢንቮይሱ ይሰረዝ?", "Inivooyisiin haa haqamu?"],
+"Cancelled":["ተሰርዟል", "Haqameera"],
+"Cancelled invoice":["ኢንቮይስ ተሰርዟል", "Inivooyisiin haqameera"],
+"Capsule":["ካፕሱል", "Kaapsulii"],
+"Card":["ካርድ", "Kaardii"],
+"Cash":["ጥሬ ገንዘብ", "Maallaqa callaa"],
+"Category":["ምድብ", "Ramaddii"],
+"Change account status?":["የመለያ ሁኔታ ይቀየር?", "Haalli herregaa haa jijjiiramu?"],
+"Change password":["የይለፍ ቃል ቀይር", "Jecha darbii jijjiiri"],
+"Change permissions?":["ፈቃዶች ይቀየሩ?", "Hayyamoonni haa jijjiiraman?"],
+"Changed bed status":["የአልጋ ሁኔታ ተቀይሯል", "Haalli siree jijjiirameera"],
+"Changed password":["የይለፍ ቃል ተቀይሯል", "Jechi darbii jijjiirameera"],
+"Changed permissions":["ፈቃዶች ተቀይረዋል", "Hayyamoonni jijjiiramaniiru"],
+"Changed settings":["ቅንብሮች ተቀይረዋል", "Qindaa'inni jijjiirameera"],
+"Changes could not be saved in this browser":["ለውጦቹ በዚህ አሳሽ ማስቀመጥ አልተቻለም", "Jijjiiramni biraawzarii kana keessatti hin olkaa'amne"],
+"Charge type":["የክፍያ ዓይነት", "Gosa kaffaltii"],
+"Check in":["አስገባ", "Galmeessi"],
+"Check in patient":["የታካሚ መግቢያ ምዝገባ", "Dhufaatii dhukkubsataa galmeessi"],
+"Check in patient?":["የታካሚው መድረስ ይመዝገብ?", "Dhufaatiin dhukkubsataa haa galmaa'u?"],
+"Check the patient, medication and dosage before saving.":["ከማስቀመጥዎ በፊት ታካሚውን፣ መድኃኒቱንና መጠኑን ያረጋግጡ።", "Olkaa'uu dura dhukkubsataa, qorichaa fi hamma isaa mirkaneessaa."],
+"Check this value":["ይህን ዋጋ ያረጋግጡ", "Gatii kana mirkaneessaa"],
+"Check-in time":["የደረሱበት ሰዓት", "Sa'aatii dhufaatii"],
+"Checked in":["የደረሱ", "Galmaa'an"],
+"Checked in patient":["ታካሚ መድረሱ ተመዝግቧል", "Dhufaatiin dhukkubsataa galmaa'eera"],
+"Classification code":["የምደባ ኮድ", "Koodii ramaddii"],
+"Cleaning":["በጽዳት ላይ", "Qulqulleeffamaa jira"],
+"Clear filters":["ማጣሪያ አጽዳ", "Calaltuu haqi"],
+"Clinic Management System":["የክሊኒክ አስተዳደር ሥርዓት", "Sirna Bulchiinsa Kilinikaa"],
+"Clinic administration dashboard":["የክሊኒክ አስተዳደር ዳሽቦርድ", "Daashboordii bulchiinsa kilinikaa"],
+"Clinic administrator":["የክሊኒክ አስተዳዳሪ", "Bulchaa kilinikaa"],
+"Clinic configuration":["የክሊኒክ ቅንብር", "Qindaa'ina kilinikaa"],
+"Clinic information":["የክሊኒክ መረጃ", "Odeeffannoo kilinikaa"],
+"Clinic logo":["የክሊኒክ አርማ", "Asxaa kilinikaa"],
+"Clinic name":["የክሊኒክ ስም", "Maqaa kilinikaa"],
+"Clinic services":["የክሊኒክ አገልግሎቶች", "Tajaajila kilinikaa"],
+"Clinical document":["የሕክምና ሰነድ", "Sanada yaalaa"],
+"Clinical history":["የሕክምና ታሪክ", "Seenaa yaalaa"],
+"Clinical information is restricted for your role.":["የሕክምና መረጃ ለሥራ ድርሻዎ የተገደበ ነው።", "Odeeffannoon yaalaa gahee keessaniif daangeffameera."],
+"Clinical permissions cannot be granted to non-clinical roles. Only doctors can prescribe.":["ሕክምና ነክ ላልሆኑ ሚናዎች የሕክምና ፈቃድ አይሰጥም። መድኃኒት ማዘዝ የሚችሉት የአእምሮ ሐኪሞች ብቻ ናቸው።", "Gaheewwan yaalaa hin taaneef hayyamni yaalaa hin kennamu. Qoricha ajajuu kan danda'an ogeessota sammuu qofa."],
+"Clinical progress note":["የሕክምና ሂደት ማስታወሻ", "Yaadannoo adeemsa yaalaa"],
+"Clinical progress notes":["የሕክምና ሂደት ማስታወሻዎች", "Yaadannoowwan adeemsa yaalaa"],
+"Clinical records":["የሕክምና መዝገቦች", "Galmeewwan yaalaa"],
+"Clinical summary and plan":["የሕክምና ማጠቃለያና ዕቅድ", "Cuunfaa fi karoora yaalaa"],
+"Clinician":["ባለሙያ", "Ogeessa yaalaa"],
+"Clinician-authored records. The system does not diagnose or recommend medication.":["በባለሙያ የተጻፉ መዝገቦች። ሥርዓቱ ምርመራ አያደርግም፣ መድኃኒትም አይመክርም።", "Galmeewwan ogeessaan barreeffaman. Sirnichi qorannoo hin godhu, qorichas hin gorsu."],
+"Clinicians":["የሕክምና ባለሙያዎች", "Ogeessota yaalaa"],
+"Close":["ዝጋ", "Cufi"],
+"Closing time":["የመዝጊያ ሰዓት", "Sa'aatii cufiinsaa"],
+"Collapse sidebar":["የጎን ማውጫ ሰብስብ", "Baafata cinaa walitti qabi"],
+"Community organization":["የማኅበረሰብ ድርጅት", "Dhaabbata hawaasaa"],
+"Complete":["አጠናቅቅ", "Xumuri"],
+"Completed":["ተጠናቋል", "Xumurameera"],
+"Completed sessions":["የተጠናቀቁ ክፍለ ጊዜዎች", "Yeroowwan xumuraman"],
+"Completed therapy sessions":["የተጠናቀቁ የሕክምና ክፍለ ጊዜዎች", "Yeroowwan yaalaa xumuraman"],
+"Completed this month":["በዚህ ወር የተጠናቀቁ", "Ji'a kana kan xumuraman"],
+"Condition at discharge":["ሲወጡ የነበረው ሁኔታ", "Haala yeroo ba'uu"],
+"Confirm":["አረጋግጥ", "Mirkaneessi"],
+"Confirm administration record":["የመድኃኒት አሰጣጥ መዝገብ ያረጋግጡ", "Galmee kenniinsa qorichaa mirkaneessaa"],
+"Confirm booking?":["ቀጠሮው ይረጋገጥ?", "Beellamni haa mirkanaa'u?"],
+"Confirm new password":["አዲሱን የይለፍ ቃል ያረጋግጡ", "Jecha darbii haaraa mirkaneessaa"],
+"Confirm payment?":["ክፍያው ይረጋገጥ?", "Kaffaltiin haa mirkanaa'u?"],
+"Confirm prescription":["የመድኃኒት ትዕዛዝ ያረጋግጡ", "Ajaja qorichaa mirkaneessaa"],
+"Consent and privacy":["ስምምነትና ግላዊነት", "Waliigaltee fi iccitii"],
+"Consent form":["የስምምነት ቅጽ", "Unka waliigaltee"],
+"Consent to care":["ለሕክምና ስምምነት", "Waliigaltee yaalaa"],
+"Consultation":["ምክክር", "Mari'achiisa"],
+"Continue":["ቀጥል", "Itti fufi"],
+"Coping strategies":["የመቋቋሚያ ዘዴዎች", "Tooftaalee dandamachuu"],
+"Procedures and follow-up":["ምክርና የቡድን ሕክምና", "Gorsaa fi yaala garee"],
+"Count":["ብዛት", "Baay'ina"],
+"Counts of planned activities. Not a measure of clinical outcome.":["የታቀዱ እንቅስቃሴዎች ብዛት ነው። የሕክምና ውጤት መለኪያ አይደለም።", "Baay'ina gochaalee karoorfamaniiti. Safartuu bu'aa yaalaa miti."],
+"Course of care":["የሕክምናው ሂደት", "Adeemsa kunuunsaa"],
+"Create backup?":["ምትኬ ይፈጠር?", "Kuusaan dabalataa haa uumamu?"],
+"Create invoice":["ኢንቮይስ ፍጠር", "Inivooyisii uumi"],
+"Created backup":["ምትኬ ተወስዷል", "Kuusaan dabalataa qabameera"],
+"Created invoice":["ኢንቮይስ ተፈጥሯል", "Inivooyisiin uumameera"],
+"Created record":["መዝገብ ተፈጥሯል", "Galmeen uumameera"],
+"Currency code":["የገንዘብ ኮድ", "Koodii maallaqaa"],
+"Current password":["የአሁኑ የይለፍ ቃል", "Jecha darbii ammaa"],
+"Currently admitted":["አሁን የተኙ", "Amma ciibsamanii jiran"],
+"Daily":["ዕለታዊ", "Guyyaa guyyaan"],
+"Daily backup time":["የዕለት ምትኬ ሰዓት", "Sa'aatii kuusaa guyyaa"],
+"Dark":["ጨለማ", "Dukkana"],
+"Dashboard":["ዳሽቦርድ", "Daashboordii"],
+"Database configuration":["የመረጃ ቋት ቅንብር", "Qindaa'ina kuusdeetaa"],
+"Database name":["የመረጃ ቋት ስም", "Maqaa kuusdeetaa"],
+"Database server":["የመረጃ ቋት አገልጋይ", "Sarvarii kuusdeetaa"],
+"Date":["ቀን", "Guyyaa"],
+"Date and time":["ቀንና ሰዓት", "Guyyaa fi sa'aatii"],
+"Date cannot be in the future":["ቀኑ ወደፊት ሊሆን አይችልም", "Guyyaan gara fuulduraa ta'uu hin danda'u"],
+"Date of birth":["የትውልድ ቀን", "Guyyaa dhalootaa"],
+"Day program":["የቀን ፕሮግራም", "Sagantaa guyyaa"],
+"Deactivated":["የታገደ", "Dhaamsameera"],
+"Default language":["ነባሪ ቋንቋ", "Afaan durtii"],
+"Default theme":["ነባሪ ገጽታ", "Bifa durtii"],
+"Demonstration password":["የማሳያ የይለፍ ቃል", "Jecha darbii agarsiisaa"],
+"Department":["ክፍል", "Kutaa"],
+"Diagnosis (entered by clinician)":["ምርመራ (በባለሙያ የገባ)", "Qorannoo (ogeessaan kan galfame)"],
+"Diagnosis records":["የምርመራ መዝገቦች", "Galmeewwan qorannoo"],
+"Discharge":["አስወጣ", "Gaggeessi"],
+"Discharge and aftercare plan":["የመውጫና ድህረ-ሕክምና ዕቅድ", "Karoora gaggeessuu fi hordoffii boodaa"],
+"Discharge date":["የወጡበት ቀን", "Guyyaa ba'e"],
+"Discharge information":["የመውጫ መረጃ", "Odeeffannoo ba'uu"],
+"Discharge patient?":["ታካሚው ይውጣ?", "Dhukkubsataan haa gaggeeffamu?"],
+"Discharge planning meeting":["የመውጫ ዕቅድ ስብሰባ", "Walga'ii karoora ba'uu"],
+"Discharge summaries":["የመውጫ ማጠቃለያዎች", "Cuunfaawwan ba'uu"],
+"Discharge summary":["የመውጫ ማጠቃለያ", "Cuunfaa ba'uu"],
+"Discharge the patient before archiving":["ወደ ማህደር ከማስገባትዎ በፊት ታካሚውን ያስወጡ", "Kuusaatti galchuu dura dhukkubsataa gaggeessaa"],
+"Discharged":["ወጥቷል", "Ba'eera"],
+"Discharged patient":["ታካሚ ወጥቷል", "Dhukkubsataan gaggeeffameera"],
+"Discharges":["የወጡ", "Gaggeeffaman"],
+"Discount":["ቅናሽ", "Hir'isa"],
+"Discounts and refunds":["ቅናሽና ተመላሽ", "Hir'isa fi deebii"],
+"Document":["ሰነድ", "Sanada"],
+"Document title":["የሰነድ ርዕስ", "Mata duree sanadaa"],
+"Documents":["ሰነዶች", "Sanadoota"],
+"Dosage":["የመድኃኒት መጠን", "Hamma qorichaa"],
+"Doses not yet recorded today":["ዛሬ ያልተመዘገቡ መጠኖች", "Dooziiwwan har'a hin galmoofne"],
+"Download":["አውርድ", "Buufadhu"],
+"Download document?":["ሰነዱ ይውረድ?", "Sanadni haa buufamu?"],
+"Downloaded document":["ሰነድ ወርዷል", "Sanadni buufameera"],
+"Draft":["ረቂቅ", "Wixinee"],
+"Edit":["አርትዕ", "Gulaali"],
+"Edit document":["ሰነድ አርትዕ", "Sanada gulaali"],
+"Edit patient information":["የታካሚ መረጃ አርትዕ", "Odeeffannoo dhukkubsataa gulaali"],
+"Edit {x}":["{x} አርትዕ", "{x} gulaali"],
+"Email":["ኢሜይል", "Imeelii"],
+"Emergency contact":["የአደጋ ጊዜ ተጠሪ", "Nama yeroo balaa"],
+"End time must be after start time":["የማብቂያ ሰዓት ከመጀመሪያው በኋላ መሆን አለበት", "Sa'aatiin xumuraa sa'aatii jalqabaa booda ta'uu qaba"],
+"English":["እንግሊዝኛ", "Afaan Ingilizii"],
+"Enter a number of zero or more":["ዜሮ ወይም ከዚያ በላይ ቁጥር ያስገቡ", "Lakkoofsa zeeroo yookiin isaa ol galchaa"],
+"Enter a valid email address":["ትክክለኛ ኢሜይል ያስገቡ", "Imeelii sirrii galchaa"],
+"Enter a valid phone number":["ትክክለኛ ስልክ ቁጥር ያስገቡ", "Lakkoofsa bilbilaa sirrii galchaa"],
+"Enter a whole number":["ሙሉ ቁጥር ያስገቡ", "Lakkoofsa guutuu galchaa"],
+"Enter an amount up to the outstanding balance":["ከቀሪው ሒሳብ ያልበለጠ መጠን ያስገቡ", "Hamma hafee hin caalle galchaa"],
+"Enter your password":["የይለፍ ቃልዎን ያስገቡ", "Jecha darbii keessan galchaa"],
+"Expired":["ጊዜው አልፏል", "Yeroon isaa darbeera"],
+"Expiring":["ጊዜው እየደረሰ ነው", "Yeroon isaa dhihaateera"],
+"Expiry date":["የአገልግሎት ማብቂያ ቀን", "Guyyaa yeroon itti darbu"],
+"Export created":["ፋይሉ ተዘጋጅቷል", "Faayiliin qophaa'eera"],
+"Export report?":["ሪፖርቱ ይላክ?", "Gabaasni haa baafamu?"],
+"Export to Excel":["ወደ ኤክሴል ላክ", "Gara Excel baasi"],
+"Export to PDF":["ወደ PDF ላክ", "Gara PDF baasi"],
+"Exported report":["ሪፖርት ተልኳል", "Gabaasni baafameera"],
+"Failed sign-in":["ያልተሳካ መግቢያ", "Seensa hin milkoofne"],
+"Failed sign-ins before lockout":["ከመቆለፉ በፊት ያልተሳኩ ሙከራዎች", "Yaalii kufe cufamuu dura"],
+"Family":["ቤተሰብ", "Maatii"],
+"Family meeting":["የቤተሰብ ስብሰባ", "Walga'ii maatii"],
+"Female":["ሴት", "Dhalaa"],
+"File (PDF, image or text, up to 1 MB)":["ፋይል (PDF፣ ምስል ወይም ጽሑፍ፣ እስከ 1 MB)", "Faayilii (PDF, suuraa yookiin barruu, hanga 1 MB)"],
+"Filter":["አጣራ", "Calali"],
+"Finance":["ፋይናንስ", "Faayinaansii"],
+"Financial performance":["የፋይናንስ አፈጻጸም", "Raawwii faayinaansii"],
+"Follow-up arrangements":["የክትትል ዝግጅት", "Qophii hordoffii"],
+"Follow-up assessment":["የክትትል ግምገማ", "Madaallii hordoffii"],
+"Follow-up record":["የክትትል መዝገብ", "Galmee hordoffii"],
+"Form":["የመድኃኒት ቅርጽ", "Bifa qorichaa"],
+"Frequency":["ድግግሞሽ", "Irra deddeebii"],
+"From":["ከ", "Irraa"],
+"Front Office":["የፊት ቢሮ", "Waajjira fuulduraa"],
+"Full name":["ሙሉ ስም", "Maqaa guutuu"],
+"Gender":["ጾታ", "Saala"],
+"General assessment":["አጠቃላይ ግምገማ", "Madaallii waliigalaa"],
+"General notices never include clinical details":["አጠቃላይ ማሳወቂያዎች የሕክምና ዝርዝር አይይዙም", "Beeksisni waliigalaa ibsa yaalaa of keessaa hin qabu"],
+"Generate payment receipt":["የክፍያ ደረሰኝ አውጣ", "Nagahee kaffaltii baasi"],
+"Give a reason":["ምክንያት ይግለጹ", "Sababa ibsaa"],
+"Given":["ተሰጥቷል", "Kennameera"],
+"Go back":["ተመለስ", "Deebi'i"],
+"Goals":["ግቦች", "Galmoota"],
+"Goals, interventions and review dates":["ግቦች፣ ሕክምናዎችና የግምገማ ቀናት", "Galmoota, gargaarsa fi guyyoota irra deebii"],
+"Group":["ቡድን", "Garee"],
+"Vaccination":["የቡድን ሕክምና", "Yaala garee"],
+"Held":["ተይዞ ቆይቷል", "Turfameera"],
+"High":["ከፍተኛ", "Olaanaa"],
+"Hospital":["ሆስፒታል", "Hospitaala"],
+"Hours":["ሰዓታት", "Sa'aatiiwwan"],
+"ID":["መለያ ቁጥር", "Lakkoofsa eenyummaa"],
+"In consultation":["በምክክር ላይ", "Mari'achaa jira"],
+"In stock":["በክምችት አለ", "Kuusaa keessa jira"],
+"Inactive":["ንቁ ያልሆነ", "Hojiirra hin jiru"],
+"Incorrect password":["የተሳሳተ የይለፍ ቃል", "Jecha darbii dogoggoraa"],
+"Incorrect password. {n} attempts remaining.":["የተሳሳተ የይለፍ ቃል። {n} ሙከራ ቀርቷል።", "Jecha darbii dogoggoraa. Yaaliin {n} hafeera."],
+"Individual and group sessions":["የግልና የቡድን ክፍለ ጊዜዎች", "Yeroowwan dhuunfaa fi garee"],
+"Individual counseling":["የግል ምክር", "Gorsa dhuunfaa"],
+"Physiotherapy":["የግል ሕክምና", "Yaala dhuunfaa"],
+"Initial assessment":["የመጀመሪያ ግምገማ", "Madaallii jalqabaa"],
+"Injection":["መርፌ", "Lilmoo"],
+"Inpatient":["ተኝቶ ታካሚ", "Ciisee yaalamaa"],
+"Inpatient Management":["የተኝቶ ሕክምና አስተዳደር", "Bulchiinsa ciisee yaalamuu"],
+"Intake completed":["የመግቢያ ሂደት ተጠናቋል", "Simannaan xumurameera"],
+"Invoice":["ኢንቮይስ", "Inivooyisii"],
+"Invoices":["ኢንቮይሶች", "Inivooyisiiwwan"],
+"Invoices, payments, balances and receipts":["ኢንቮይስ፣ ክፍያ፣ ቀሪ ሒሳብና ደረሰኝ", "Inivooyisii, kaffaltii, hafee fi nagahee"],
+"Issued":["ወጥቷል", "Kennameera"],
+"Known triggers":["የታወቁ ቀስቃሾች", "Kakaastota beekaman"],
+"Language":["ቋንቋ", "Afaan"],
+"Language and theme":["ቋንቋና ገጽታ", "Afaanii fi bifa"],
+"Last backup":["የመጨረሻ ምትኬ", "Kuusaa dabalataa dhumaa"],
+"Light":["ብሩህ", "Ifa"],
+"Light / dark mode":["ብሩህ / ጨለማ ገጽታ", "Bifa ifaa / dukkanaa"],
+"Local demo · offline ready":["የአካባቢ ማሳያ · ያለ ኢንተርኔት ይሠራል", "Agarsiisa naannoo · intarneetii malee"],
+"Lockout duration (minutes)":["የመቆለፊያ ጊዜ (ደቂቃ)", "Yeroo cufamee turu (daqiiqaa)"],
+"Low":["ዝቅተኛ", "Gadi aanaa"],
+"Low stock":["ክምችት አነስተኛ", "Kuusaan xiqqaateera"],
+"Main navigation":["ዋና ማውጫ", "Baafata guddaa"],
+"Maintenance":["በጥገና ላይ", "Suphaa irra"],
+"Male":["ወንድ", "Dhiira"],
+"Manage waiting queue":["የወረፋ አስተዳደር", "Hiriira bulchi"],
+"Mark all as read":["ሁሉንም እንደተነበበ ምልክት አድርግ", "Hunda akka dubbifametti mallatteessi"],
+"Mark available":["ክፍት እንደሆነ ምልክት አድርግ", "Banaa jedhii mallatteessi"],
+"Mask patient phone numbers in search results":["በፍለጋ ውጤት የታካሚ ስልክ ቁጥር ደብቅ", "Bu'aa barbaachaa keessatti lakkoofsa bilbilaa dhoksi"],
+"Maximum allowed: {x}":["ከፍተኛው፦ {x}", "Hamma guddaa: {x}"],
+"Medication":["መድኃኒት", "Qoricha"],
+"Medication history":["የመድኃኒት ታሪክ", "Seenaa qorichaa"],
+"Medication inventory":["የመድኃኒት ክምችት", "Kuusaa qorichaa"],
+"Medication records":["የመድኃኒት መዝገቦች", "Galmeewwan qorichaa"],
+"Medication stock":["የመድኃኒት ክምችት ሁኔታ", "Haala kuusaa qorichaa"],
+"Hospital and Clinic Management System":["የአእምሮ ጤናና ተሃድሶ ክሊኒክ አስተዳደር ሥርዓት", "Sirna Bulchiinsa Kilinika Fayyaa Sammuu fi Deebisanii Dhaabuu"],
+"Clinical observations":["የአእምሮ ሁኔታ ምልከታ", "Hubannoo haala sammuu"],
+"Menu":["ማውጫ", "Baafata"],
+"Message":["መልእክት", "Ergaa"],
+"Milestone":["የሕክምና ምዕራፍ", "Sadarkaa yaalaa"],
+"Milestones":["ምዕራፎች", "Sadarkaalee"],
+"Milestones completed":["የተጠናቀቁ ምዕራፎች", "Sadarkaalee xumuraman"],
+"Minimum password length":["ዝቅተኛ የይለፍ ቃል ርዝመት", "Dheerina xiqqaa jecha darbii"],
+"Missed":["ያመለጠ", "Darbeera"],
+"Missed this month":["በዚህ ወር ያመለጡ", "Ji'a kana kan hafan"],
+"Mobile money":["ሞባይል ገንዘብ", "Maallaqa moobaayilaa"],
+"Moderate":["መካከለኛ", "Giddu galeessa"],
+"Module":["ሞጁል", "Moojulii"],
+"Mon, Wed, Fri":["ሰኞ፣ ረቡዕ፣ ዓርብ", "Wiix, Rob, Jim"],
+"Monthly":["ወርሃዊ", "Ji'a ji'aan"],
+"Monthly revenue":["ወርሃዊ ገቢ", "Galii ji'aa"],
+"Mon–Fri":["ከሰኞ–ዓርብ", "Wiix–Jim"],
+"Mon–Sat":["ከሰኞ–ቅዳሜ", "Wiix–San"],
+"Move to waiting":["ወደ ጥበቃ አዛውር", "Gara eeggannaatti dabarsi"],
+"My appointments today":["የዛሬ ቀጠሮዎቼ", "Beellama koo har'aa"],
+"Never":["በጭራሽ", "Gonkumaa"],
+"New bed":["አዲስ አልጋ", "Siree haaraa"],
+"New password":["አዲስ የይለፍ ቃል", "Jecha darbii haaraa"],
+"New registrations this month":["በዚህ ወር አዲስ ምዝገባዎች", "Galmee haaraa ji'a kanaa"],
+"New registrations today":["ዛሬ አዲስ ምዝገባዎች", "Galmee haaraa har'aa"],
+"Next":["ቀጣይ", "Itti aanu"],
+"Next appointment":["ቀጣይ ቀጠሮ", "Beellama itti aanu"],
+"Next contact date":["ቀጣይ የግንኙነት ቀን", "Guyyaa quunnamtii itti aanu"],
+"No appointments on this day":["በዚህ ቀን ቀጠሮ የለም", "Guyyaa kana beellamni hin jiru"],
+"No available times":["ክፍት ሰዓት የለም", "Sa'aatiin banaan hin jiru"],
+"No backup has been taken today":["ዛሬ ምትኬ አልተወሰደም", "Har'a kuusaan dabalataa hin qabamne"],
+"No internet connection is needed. Data is stored in this browser.":["ኢንተርኔት አያስፈልግም። መረጃው በዚህ አሳሽ ይቀመጣል።", "Intarneetiin hin barbaachisu. Daataan biraawzarii kana keessa kuufama."],
+"No records match your search":["ከፍለጋዎ ጋር የሚዛመድ መዝገብ የለም", "Galmeen barbaacha keessan wajjin walsimu hin jiru"],
+"No records yet":["እስካሁን መዝገብ የለም", "Ammatti galmeen hin jiru"],
+"No show":["አልቀረቡም", "Hin dhufne"],
+"No-show":["አልቀረቡም", "Hin dhufne"],
+"None":["ምንም", "Homaa"],
+"None booked":["ቀጠሮ አልተያዘም", "Beellamni hin qabamne"],
+"Not discharged":["አልወጡም", "Hin baane"],
+"Note":["ማስታወሻ", "Yaadannoo"],
+"Note type":["የማስታወሻ ዓይነት", "Gosa yaadannoo"],
+"Nothing is available for this action":["ለዚህ ድርጊት የሚሆን ነገር የለም", "Gocha kanaaf wanti argamu hin jiru"],
+"Notification center":["የማሳወቂያ ማዕከል", "Wiirtuu beeksisaa"],
+"Notifications":["ማሳወቂያዎች", "Beeksisoota"],
+"Notifications and pending tasks":["ማሳወቂያዎችና ቀሪ ሥራዎች", "Beeksisoota fi hojiiwwan hafan"],
+"Nurse":["ነርስ", "Narsii"],
+"Nursing":["ነርሲንግ", "Narsiingii"],
+"Observation Ward":["የምልከታ ክፍል", "Waardii hordoffii"],
+"Occupied":["ተይዟል", "Qabameera"],
+"Only reports permitted for your role are listed":["ለሥራ ድርሻዎ የተፈቀዱ ሪፖርቶች ብቻ ተዘርዝረዋል", "Gabaasota gahee keessaniif hayyamaman qofatu tarreeffame"],
+"Open":["ክፈት", "Bani"],
+"Open invoices":["ያልተከፈሉ ኢንቮይሶች", "Inivooyisiiwwan hin kaffalamne"],
+"Opening time":["የመክፈቻ ሰዓት", "Sa'aatii banamuu"],
+"Out of-stock":["ክምችት አልቋል", "Kuusaan dhumateera"],
+"Outpatient":["ተመላላሽ", "Deddeebi'ee yaalamaa"],
+"Outpatient recovery program":["የተመላላሽ ማገገሚያ ፕሮግራም", "Sagantaa bayyanannaa deddeebii"],
+"Outstanding balance":["ቀሪ ሒሳብ", "Kaffaltii hafe"],
+"Outstanding balances":["ቀሪ ሒሳቦች", "Kaffaltiiwwan hafan"],
+"Overview":["አጠቃላይ እይታ", "Ilaalcha waliigalaa"],
+"Page not found":["ገጹ አልተገኘም", "Fuulli hin argamne"],
+"Paid":["ተከፍሏል", "Kaffalameera"],
+"Partial":["በከፊል ተከፍሏል", "Gartokkeen kaffalameera"],
+"Participants":["ተሳታፊዎች", "Hirmaattota"],
+"Password":["የይለፍ ቃል", "Jecha darbii"],
+"Password changed":["የይለፍ ቃል ተቀይሯል", "Jechi darbii jijjiirameera"],
+"Passwords do not match":["የይለፍ ቃሎቹ አይዛመዱም", "Jechoonni darbii wal hin simne"],
+"Patient":["ታካሚ", "Dhukkubsataa"],
+"Patient (or legal guardian) consents to registration and care":["ታካሚው (ወይም ሕጋዊ ሞግዚቱ) ለምዝገባና ለሕክምና ተስማምቷል", "Dhukkubsataan (yookiin guddisaan seeraa) galmee fi yaala irratti walii galeera"],
+"Patient ID":["የታካሚ መለያ", "Lakkoofsa dhukkubsataa"],
+"Patient ID is generated automatically.":["የታካሚ መለያ በራስ-ሰር ይሰጣል።", "Lakkoofsi dhukkubsataa ofumaan kennama."],
+"Patient admitted":["ታካሚው ተኝቷል", "Dhukkubsataan ciibsameera"],
+"Patient category":["የታካሚ ምድብ", "Ramaddii dhukkubsataa"],
+"Patient checked in. Queue number {n}":["ታካሚው ተመዝግቧል። የወረፋ ቁጥር {n}", "Dhukkubsataan galmaa'eera. Lakkoofsa hiriiraa {n}"],
+"Patient demographics":["የታካሚ ስነ-ሕዝብ", "Uummata dhukkubsattootaa"],
+"Patient discharged":["ታካሚው ወጥቷል", "Dhukkubsataan gaggeeffameera"],
+"Patient list":["የታካሚዎች ዝርዝር", "Tarree dhukkubsattootaa"],
+"Patient name":["የታካሚ ስም", "Maqaa dhukkubsataa"],
+"Patient profile":["የታካሚ መገለጫ", "Piroofaayilii dhukkubsataa"],
+"Patient registered: {x}":["ታካሚ ተመዝግቧል፦ {x}", "Dhukkubsataan galmaa'eera: {x}"],
+"Patient registration":["የታካሚ ምዝገባ", "Galmee dhukkubsataa"],
+"Patient registration trends":["የታካሚ ምዝገባ አዝማሚያ", "Adeemsa galmee dhukkubsattootaa"],
+"Patient transferred":["ታካሚ ተዛውሯል", "Dhukkubsataan dabarfameera"],
+"Patients":["ታካሚዎች", "Dhukkubsattoota"],
+"Payment":["ክፍያ", "Kaffaltii"],
+"Payment history":["የክፍያ ታሪክ", "Seenaa kaffaltii"],
+"Payment method":["የክፍያ ዘዴ", "Mala kaffaltii"],
+"Payment methods (comma separated)":["የክፍያ ዘዴዎች (በነጠላ ሰረዝ ይለዩ)", "Malawwan kaffaltii (qooduun adda baasaa)"],
+"Payment recorded":["ክፍያ ተመዝግቧል", "Kaffaltiin galmaa'eera"],
+"Payments":["ክፍያዎች", "Kaffaltiiwwan"],
+"Pending":["በመጠባበቅ ላይ", "Eeggachaa jira"],
+"Pending payments":["ያልተከፈሉ ክፍያዎች", "Kaffaltiiwwan hafan"],
+"Permissions management":["የፈቃድ አስተዳደር", "Bulchiinsa hayyamaa"],
+"Personal information":["የግል መረጃ", "Odeeffannoo dhuunfaa"],
+"Phone number":["ስልክ ቁጥር", "Lakkoofsa bilbilaa"],
+"Physician":["ሐኪም", "Doktara"],
+"Planned admission":["በዕቅድ የተያዘ መኝታ", "Ciibsuu karoorfame"],
+"Planned interventions":["የታቀዱ ሕክምናዎች", "Gargaarsa karoorfame"],
+"Port":["ፖርት", "Poortii"],
+"Possible duplicate record":["ተደጋጋሚ መዝገብ ሊኖር ይችላል", "Galmeen irra deebii jiraachuu mala"],
+"Preferred language":["ተመራጭ ቋንቋ", "Afaan filatamaa"],
+"Prescriber":["መድኃኒት አዛዥ", "Qoricha ajajaa"],
+"Prescribing":["መድኃኒት ማዘዝ", "Qoricha ajajuu"],
+"Prescription records":["የመድኃኒት ትዕዛዝ መዝገቦች", "Galmeewwan ajaja qorichaa"],
+"Prescriptions, administration records and inventory":["የመድኃኒት ትዕዛዝ፣ አሰጣጥና ክምችት", "Ajaja, kenniinsa fi kuusaa qorichaa"],
+"Presenting concern":["ያሳሰበው ጉዳይ", "Rakkoo dhiyaate"],
+"Preview":["ቅድመ እይታ", "Dursanii ilaali"],
+"Previous":["ቀዳሚ", "Kan duraa"],
+"Print":["አትም", "Maxxansi"],
+"Printed report":["ሪፖርት ታትሟል", "Gabaasni maxxanfameera"],
+"Privacy notice":["የግላዊነት ማሳወቂያ", "Beeksisa iccitii"],
+"Privacy notice has been explained and acknowledged":["የግላዊነት ማሳወቂያ ተብራርቶ ተረጋግጧል", "Beeksisni iccitii ibsamee mirkanaa'eera"],
+"Profile":["መገለጫ", "Piroofaayilii"],
+"Profiles, departments, schedules and access":["መገለጫ፣ ክፍል፣ መርሐግብርና መዳረሻ", "Piroofaayilii, kutaa, sagantaa fi seensa"],
+"Program":["ፕሮግራም", "Sagantaa"],
+"Program information":["የፕሮግራም መረጃ", "Odeeffannoo sagantaa"],
+"Program start date":["ፕሮግራሙ የተጀመረበት ቀን", "Guyyaa sagantaan jalqabe"],
+"Progress documentation":["የሂደት ሰነድ", "Galmee adeemsaa"],
+"Protective factors":["የመከላከያ ሁኔታዎች", "Haalawwan eegumsaa"],
+"Provider":["አገልግሎት ሰጪ", "Ogeessa tajaajilaa"],
+"Provider schedules":["የባለሙያ መርሐግብር", "Sagantaa ogeessotaa"],
+"Consultations":["የአእምሮ ሕክምና አስተዳደር", "Bulchiinsa yaala sammuu"],
+"Clinical assessments":["የአእምሮ ሕክምና ግምገማዎች", "Madaallii yaala sammuu"],
+"General consultation":["የአእምሮ ሐኪም ምክክር", "Mari'achiisa ogeessa yaala sammuu"],
+"Doctor":["የአእምሮ ሐኪም", "Ogeessa yaala sammuu"],
+"General Medicine":["የአእምሮ ሕክምና", "Yaala sammuu"],
+"Specialist consultation":["የሥነ-ልቦና ምክክር", "Mari'achiisa xiinsammuu"],
+"Specialist":["የሥነ-ልቦና ባለሙያ", "Ogeessa xiinsammuu"],
+"Specialty Care":["ሥነ-ልቦና", "Xiinsammuu"],
+"Queue no.":["የወረፋ ቁጥር", "Lakk. hiriiraa"],
+"Quick actions":["ፈጣን ተግባራት", "Gochoota ariifachiisoo"],
+"Reason and authorization":["ምክንያትና ፈቃድ", "Sababaa fi hayyama"],
+"Receipt":["ደረሰኝ", "Nagahee"],
+"Received this month":["በዚህ ወር የተሰበሰበ", "Ji'a kana kan fudhatame"],
+"Recent activities":["የቅርብ ጊዜ እንቅስቃሴዎች", "Sochiiwwan dhiyoo"],
+"Recent patient registrations":["የቅርብ ጊዜ የታካሚ ምዝገባዎች", "Galmee dhukkubsattootaa dhiyoo"],
+"Reception":["እንግዳ መቀበያ", "Simannaa keessummaa"],
+"Reception desk":["የእንግዳ መቀበያ ዴስክ", "Minjaala simannaa"],
+"Receptionist":["እንግዳ ተቀባይ", "Simataa keessummaa"],
+"Record":["መዝገብ", "Galmee"],
+"Record administration":["አሰጣጥ መዝግብ", "Kenniinsa galmeessi"],
+"Record archived":["መዝገቡ ማህደር ገብቷል", "Galmeen kuusaa galeera"],
+"Record consent":["ስምምነት መዝግብ", "Waliigaltee galmeessi"],
+"Record consent?":["ስምምነቱ ይመዝገብ?", "Waliigalteen haa galmaa'u?"],
+"Record not found":["መዝገቡ አልተገኘም", "Galmeen hin argamne"],
+"Record payment":["ክፍያ መዝግብ", "Kaffaltii galmeessi"],
+"Record refund":["ተመላሽ መዝግብ", "Maallaqa deebi'e galmeessi"],
+"Record refund?":["ተመላሹ ይመዝገብ?", "Maallaqni deebi'e haa galmaa'u?"],
+"Record retention (years)":["መዝገብ የሚቆይበት ጊዜ (ዓመት)", "Yeroo galmeen turfamu (waggaa)"],
+"Record signed":["መዝገቡ ተፈርሟል", "Galmeen mallattaa'eera"],
+"Record state":["የመዝገብ ሁኔታ", "Haala galmee"],
+"Record type":["የመዝገብ ዓይነት", "Gosa galmee"],
+"Record withdrawal":["ስምምነት መነሳቱን መዝግብ", "Waliigaltee haqamuu galmeessi"],
+"Record withdrawal of consent?":["የስምምነት መነሳት ይመዝገብ?", "Haqamuun waliigaltee haa galmaa'u?"],
+"Recorded administration":["የመድኃኒት አሰጣጥ ተመዝግቧል", "Kenniinsi qorichaa galmaa'eera"],
+"Recorded by":["የመዘገበው", "Kan galmeesse"],
+"Recorded consent":["ስምምነት ተመዝግቧል", "Waliigalteen galmaa'eera"],
+"Recorded consent withdrawal":["የስምምነት መነሳት ተመዝግቧል", "Haqamuun waliigaltee galmaa'eera"],
+"Recorded on":["የተመዘገበበት ቀን", "Guyyaa galmaa'e"],
+"Recorded payment":["ክፍያ ተመዝግቧል", "Kaffaltiin galmeeffameera"],
+"Recorded refund":["ተመላሽ ተመዝግቧል", "Maallaqni deebi'e galmaa'eera"],
+"Recovery Ward":["የማገገሚያ ክፍል", "Waardii bayyanannaa"],
+"Recovery plan":["የማገገሚያ ዕቅድ", "Karoora bayyanachuu"],
+"Recovery plan agreed":["የማገገሚያ ዕቅድ ተስማምቷል", "Karoorri bayyanachuu irratti walii galameera"],
+"Recovery programs":["የማገገሚያ ፕሮግራሞች", "Sagantaalee bayyanannaa"],
+"Recovery timeline":["የማገገም የጊዜ መስመር", "Sarara yeroo bayyanannaa"],
+"Referral letter":["የሪፈራል ደብዳቤ", "Xalayaa rifeeraalii"],
+"Referral source":["የሪፈራል ምንጭ", "Madda rifeeraalii"],
+"Refund":["ተመላሽ", "Deebii maallaqaa"],
+"Refused":["እምቢ ብለዋል", "Dideera"],
+"Register anyway?":["ይህም ሆኖ ይመዝገብ?", "Ta'us haa galmaa'u?"],
+"Register new patient":["አዲስ ታካሚ መዝግብ", "Dhukkubsataa haaraa galmeessi"],
+"Register patient":["ታካሚ መዝግብ", "Dhukkubsataa galmeessi"],
+"Registered patient":["ታካሚ ተመዝግቧል", "Dhukkubsataan galmeeffameera"],
+"Registration and administrative records":["ምዝገባና አስተዳደራዊ መዝገቦች", "Galmee fi ragaalee bulchiinsaa"],
+"Registration date":["የምዝገባ ቀን", "Guyyaa galmee"],
+"Registrations":["ምዝገባዎች", "Galmeewwan"],
+"Physiotherapy":["ተሃድሶ", "Deebisanii dhaabuu"],
+"Physiotherapist":["የተሃድሶ አማካሪ", "Gorsaa deebisanii dhaabuu"],
+"Physiotherapy follow-up":["የተሃድሶ ክትትል", "Hordoffii deebisanii dhaabuu"],
+"Physiotherapy history":["የተሃድሶ ታሪክ", "Seenaa deebisanii dhaabuu"],
+"Physiotherapy participation":["የተሃድሶ ተሳትፎ", "Hirmaannaa deebisanii dhaabuu"],
+"Physiotherapy patients":["የተሃድሶ ታካሚዎች", "Dhukkubsattoota deebisanii dhaabuu"],
+"Physiotherapy program":["የተሃድሶ ፕሮግራም", "Sagantaa deebisanii dhaabuu"],
+"Physiotherapy program participation":["የተሃድሶ ፕሮግራም ተሳትፎ", "Hirmaannaa sagantaa deebisanii dhaabuu"],
+"Relapse prevention plan drafted":["ዳግም ማገርሸት መከላከያ ዕቅድ ተረቅቋል", "Karoorri irra deebii ittisuu qophaa'eera"],
+"Relapse prevention plans":["ዳግም ማገርሸት መከላከያ ዕቅዶች", "Karoorawwan irra deebii ittisuu"],
+"Remove":["አስወግድ", "Balleessi"],
+"Reorder level":["ዳግም የማዘዣ ደረጃ", "Sadarkaa irra deebiin ajajuu"],
+"Report":["ሪፖርት", "Gabaasa"],
+"Reports & Analytics":["ሪፖርቶችና ትንተና", "Gabaasaa fi Xiinxala"],
+"Reschedule":["ቀን ቀይር", "Guyyaa jijjiiri"],
+"Reschedule appointment":["ቀጠሮ ቀይር", "Beellama jijjiiri"],
+"Rescheduled appointment":["ቀጠሮ ተለውጧል", "Beellamni yeroon isaa jijjiirameera"],
+"Reset demonstration data":["የማሳያ መረጃን ዳግም አስጀምር", "Daataa agarsiisaa haaromsi"],
+"Reset demonstration data?":["የማሳያ መረጃ ዳግም ይጀምር?", "Daataan agarsiisaa haa haaromfamu?"],
+"Restore":["መልስ", "Deebisi"],
+"Restore backup?":["ምትኬ ይመለስ?", "Kuusaan dabalataa haa deebifamu?"],
+"Restore from backup":["ከምትኬ መልስ", "Kuusaa dabalataa irraa deebisi"],
+"Restore record?":["መዝገቡ ይመለስ?", "Galmeen haa deebifamu?"],
+"Restored backup":["ምትኬ ተመልሷል", "Kuusaa dabalataa irraa deebifameera"],
+"Restored patient":["ታካሚ ተመልሷል", "Dhukkubsataan deebifameera"],
+"Result":["ውጤት", "Bu'aa"],
+"Revenue":["ገቢ", "Galii"],
+"Review date":["የግምገማ ቀን", "Guyyaa irra deebii"],
+"Reviews due within 7 days":["በ7 ቀናት ውስጥ የሚገመገሙ", "Guyyoota 7 keessatti kan irra deebi'aman"],
+"Risk assessments":["የአደጋ ስጋት ግምገማዎች", "Madaallii balaa"],
+"Risk factors":["የስጋት ሁኔታዎች", "Haalawwan balaa"],
+"Risk level (clinician judgement)":["የስጋት ደረጃ (በባለሙያ ውሳኔ)", "Sadarkaa balaa (murtoo ogeessaa)"],
+"Risk reviews due within 7 days":["በ7 ቀናት ውስጥ የሚደርሱ የስጋት ግምገማዎች", "Madaallii balaa guyyoota 7 keessatti ga'an"],
+"Role":["የሥራ ድርሻ", "Gahee"],
+"Role (demonstration account)":["የሥራ ድርሻ (የማሳያ መለያ)", "Gahee (herrega agarsiisaa)"],
+"Role and permission configuration":["የሥራ ድርሻና ፈቃድ ቅንብር", "Qindaa'ina gaheefi hayyamaa"],
+"Room":["ክፍል ቁጥር", "Kutaa"],
+"Safety actions":["የደህንነት እርምጃዎች", "Tarkaanfiiwwan nageenyaa"],
+"Save":["አስቀምጥ", "Olkaa'i"],
+"Save settings?":["ቅንብሮቹ ይቀመጡ?", "Qindaa'inni haa olkaa'amu?"],
+"Saved as a draft. A signed record can no longer be edited.":["እንደ ረቂቅ ተቀምጧል። የተፈረመ መዝገብ ሊስተካከል አይችልም።", "Akka wixineetti olkaa'ama. Galmeen mallattaa'e gulaalamuu hin danda'u."],
+"Saved successfully":["በተሳካ ሁኔታ ተቀምጧል", "Milkiin olkaa'ameera"],
+"Scheduled":["ቀጠሮ ተይዞለታል", "Beellamameera"],
+"Search":["ፈልግ", "Barbaadi"],
+"Search existing patient":["ነባር ታካሚ ፈልግ", "Dhukkubsataa jiru barbaadi"],
+"Search patients, staff, appointments…":["ታካሚ፣ ሠራተኛ፣ ቀጠሮ ፈልግ…", "Dhukkubsataa, hojjetaa, beellama barbaadi…"],
+"Search…":["ፈልግ…", "Barbaadi…"],
+"Security and privacy":["ደህንነትና ግላዊነት", "Nageenyaa fi iccitii"],
+"Select record":["መዝገብ ምረጥ", "Galmee filadhu"],
+"Select…":["ምረጥ…", "Filadhu…"],
+"Self":["በራስ", "Ofiin"],
+"Serenity Ward":["የመረጋጋት ክፍል", "Waardii tasgabbii"],
+"Session note":["የክፍለ ጊዜ ማስታወሻ", "Yaadannoo yeroo yaalaa"],
+"Session timeout (minutes)":["የክፍለ-ጊዜ ማብቂያ (ደቂቃ)", "Yeroo seensi dhumu (daqiiqaa)"],
+"Session type":["የክፍለ ጊዜ ዓይነት", "Gosa yeroo yaalaa"],
+"Set maintenance":["ለጥገና አድርግ", "Suphaaf godhi"],
+"Settings":["ቅንብሮች", "Qindaa'ina"],
+"Shift end":["የፈረቃ ማብቂያ", "Xumura shiftii"],
+"Shift start":["የፈረቃ መጀመሪያ", "Jalqaba shiftii"],
+"Sign in":["ግባ", "Seeni"],
+"Sign out":["ውጣ", "Ba'i"],
+"Sign record":["መዝገቡን ፈርም", "Galmee mallatteessi"],
+"Sign record?":["መዝገቡ ይፈረም?", "Galmeen haa mallattaa'u?"],
+"Signed":["የተፈረመ", "Mallattaa'eera"],
+"Signed in":["ገብቷል", "Seeneera"],
+"Signed out":["ወጥቷል", "Keessaa ba'eera"],
+"Signed record":["መዝገብ ተፈርሟል", "Galmeen mallatteeffameera"],
+"Simulate a data error":["የመረጃ ስህተት አስመስል", "Dogoggora daataa fakkeessi"],
+"Slot length (minutes)":["የቀጠሮ ርዝመት (ደቂቃ)", "Dheerina beellamaa (daqiiqaa)"],
+"Social Work":["ማህበራዊ ሥራ", "Hojii hawaasummaa"],
+"Social worker":["የማህበራዊ ሠራተኛ", "Hojjetaa hawaasummaa"],
+"Staff Management":["የሠራተኞች አስተዳደር", "Bulchiinsa hojjettootaa"],
+"Staff activity":["የሠራተኞች እንቅስቃሴ", "Sochii hojjettootaa"],
+"Staff members":["ሠራተኞች", "Miseensota hojjettootaa"],
+"Staff profiles":["የሠራተኞች መገለጫ", "Piroofaayilii hojjettootaa"],
+"Start consultation":["ምክክር ጀምር", "Mari'achiisa jalqabi"],
+"Start date":["የመጀመሪያ ቀን", "Guyyaa jalqabaa"],
+"Status":["ሁኔታ", "Haala"],
+"Status updated":["ሁኔታው ተዘምኗል", "Haalli haaromfameera"],
+"Stay signed in":["እንደገባሁ ልቆይ", "Seenee nan tura"],
+"Stock items needing attention":["ትኩረት የሚሹ የክምችት ዕቃዎች", "Meeshaalee kuusaa xiyyeeffannaa barbaadan"],
+"Stock quantity":["የክምችት ብዛት", "Baay'ina kuusaa"],
+"Stock status":["የክምችት ሁኔታ", "Haala kuusaa"],
+"Stop error simulation":["የስህተት ማስመሰሉን አቁም", "Fakkeessa dogoggoraa dhaabi"],
+"Stored locally. Clinical categories are visible to clinicians only.":["በአካባቢው የሚቀመጡ። የሕክምና ምድቦች ለባለሙያዎች ብቻ ይታያሉ።", "Naannootti kuufama. Ramaddiiwwan yaalaa ogeessotaaf qofa mul'atu."],
+"Substance use":["አደንዛዥ ዕፅ", "Wantoota araada"],
+"Substance use recovery program":["የአደንዛዥ ዕፅ ማገገሚያ ፕሮግራም", "Sagantaa bayyanannaa wantoota araada"],
+"Success":["ተሳክቷል", "Milkaa'eera"],
+"Support contacts":["ድጋፍ ሰጪዎች", "Deggertoota"],
+"Syrup":["ሽሮፕ", "Siroppii"],
+"System":["ሥርዓት", "Sirna"],
+"Tablet":["ኪኒን", "Kiniinii"],
+"Target date":["የታለመ ቀን", "Guyyaa karoorfame"],
+"That time is not available":["ያ ሰዓት ክፍት አይደለም", "Sa'aatiin sun banaa miti"],
+"The backup file is not encrypted and contains all clinic data, including clinical records. Store it securely.":["የምትኬ ፋይሉ አልተመሰጠረም፤ የሕክምና መዝገቦችን ጨምሮ ሁሉንም የክሊኒክ መረጃ ይይዛል። በጥንቃቄ ያስቀምጡት።", "Faayiliin kuusaa dabalataa hin icciteeffamne; galmeewwan yaalaa dabalatee daataa kilinikaa hunda qaba. Of eeggannoon kaa'aa."],
+"The data could not be loaded":["መረጃውን መጫን አልተቻለም", "Daataan fe'amuu hin dandeenye"],
+"The exported file contains patient data. Store it securely.":["የወጣው ፋይል የታካሚ መረጃ ይዟል። በጥንቃቄ ያስቀምጡት።", "Faayiliin baafame daataa dhukkubsataa qaba. Of eeggannoon kaa'aa."],
+"The file is larger than 1 MB":["ፋይሉ ከ1 MB ይበልጣል", "Faayiliin 1 MB caala"],
+"The patient already has an appointment at this time":["ታካሚው በዚህ ሰዓት ሌላ ቀጠሮ አለው", "Dhukkubsataan sa'aatii kana beellama biraa qaba"],
+"The record is kept for {n} years under the retention policy. It is not deleted.":["መዝገቡ በማቆያ ፖሊሲው መሠረት ለ{n} ዓመት ይቀመጣል። አይሰረዝም።", "Galmeen akka imaammata turfannaatti waggaa {n}f turfama. Hin haqamu."],
+"Therapist":["ቴራፒስት", "Teeraapistii"],
+"Therapy":["ሕክምና (ቴራፒ)", "Teeraapii"],
+"Treatment Sessions":["የቴራፒ ክፍለ ጊዜዎች", "Yeroowwan teeraapii"],
+"Treatment sessions":["የቴራፒ ክፍለ ጊዜዎች", "Yeroowwan teeraapii"],
+"This account is deactivated or its role has changed":["ይህ መለያ ታግዷል ወይም ድርሻው ተቀይሯል", "Herregni kun dhaamsameera yookiin gaheen isaa jijjiirameera"],
+"This changes whether the staff member can sign in.":["ይህ ሠራተኛው መግባት መቻሉን ይቀይራል።", "Kun hojjetaan seenuu danda'uu isaa jijjiira."],
+"This field is required":["ይህ መስክ ግዴታ ነው", "Dirreen kun dirqama"],
+"This file type is not allowed":["ይህ የፋይል ዓይነት አይፈቀድም", "Gosti faayilii kanaa hin hayyamamu"],
+"This is not a valid backup file":["ትክክለኛ የምትኬ ፋይል አይደለም", "Faayilii kuusaa dabalataa sirrii miti"],
+"Time":["ሰዓት", "Sa'aatii"],
+"To":["እስከ", "Hanga"],
+"Today":["ዛሬ", "Har'a"],
+"Today's appointments":["የዛሬ ቀጠሮዎች", "Beellama har'aa"],
+"Today's sessions":["የዛሬ ክፍለ ጊዜዎች", "Yeroowwan yaalaa har'aa"],
+"Total registered patients":["ጠቅላላ የተመዘገቡ ታካሚዎች", "Waliigala dhukkubsattoota galmaa'an"],
+"Transfer":["አዛውር", "Dabarsi"],
+"Transfer from another facility":["ከሌላ ተቋም ዝውውር", "Dhaabbata biraa irraa dabarfame"],
+"Transfer patient":["ታካሚ አዛውር", "Dhukkubsataa dabarsi"],
+"Transfer patient?":["ታካሚው ይዛወር?", "Dhukkubsataan haa dabarfamu?"],
+"Transferred patient":["ታካሚ ተዛውሯል", "Dhukkubsataan siree jijjiireera"],
+"Transfers":["ዝውውሮች", "Dabarsiiwwan"],
+"Treatment Plans":["የሕክምና ዕቅዶች", "Karoorawwan yaalaa"],
+"Treatment milestones":["የሕክምና ምዕራፎች", "Sadarkaalee yaalaa"],
+"Treatment milestones (count)":["የሕክምና ምዕራፎች (ብዛት)", "Sadarkaalee yaalaa (baay'ina)"],
+"Treatment plans":["የሕክምና ዕቅዶች", "Karoora yaalaa"],
+"Try again":["እንደገና ሞክር", "Irra deebi'ii yaali"],
+"Tue, Thu":["ማክሰኞ፣ ሐሙስ", "Kib, Kam"],
+"Type":["ዓይነት", "Gosa"],
+"Unpaid":["ያልተከፈለ", "Hin kaffalamne"],
+"Unsaved entries will be lost.":["ያልተቀመጡ ግቤቶች ይጠፋሉ።", "Wanti hin olkaa'amne ni bada."],
+"Unsigned drafts":["ያልተፈረሙ ረቂቆች", "Wixinee hin mallattaa'in"],
+"Upcoming appointments":["መጪ ቀጠሮዎች", "Beellama dhufan"],
+"Upcoming sessions":["መጪ ክፍለ ጊዜዎች", "Yeroowwan dhufan"],
+"Updated document":["ሰነድ ተዘምኗል", "Sanadni haaromfameera"],
+"Updated patient":["የታካሚ መረጃ ተዘምኗል", "Odeeffannoon dhukkubsataa haaromfameera"],
+"Updated record":["መዝገብ ተዘምኗል", "Galmeen haaromfameera"],
+"Upload document":["ሰነድ ጫን", "Sanada olkaa'i"],
+"Uploaded document":["ሰነድ ተጭኗል", "Sanadni olkaa'ameera"],
+"Urgent admission":["አስቸኳይ መኝታ", "Ciibsuu hatattamaa"],
+"Use a PNG or JPEG under 200 KB":["ከ200 KB በታች PNG ወይም JPEG ይጠቀሙ", "PNG yookiin JPEG 200 KB gadii fayyadamaa"],
+"Use at least {n} characters with letters and numbers":["ፊደልና ቁጥር ያለው ቢያንስ {n} ቁምፊ ይጠቀሙ", "Qubee fi lakkoofsa of keessaa qabu yoo xiqqaate mallattoo {n} fayyadamaa"],
+"Used by the local server once one is connected. This demonstration stores data in the browser.":["የአካባቢ አገልጋይ ሲገናኝ ይጠቀምበታል። ይህ ማሳያ መረጃን በአሳሹ ያስቀምጣል።", "Sarvariin naannoo yommuu walqabatu fayyada. Agarsiisni kun daataa biraawzarii keessa kaa'a."],
+"User":["ተጠቃሚ", "Fayyadamaa"],
+"User management":["የተጠቃሚ አስተዳደር", "Bulchiinsa fayyadamtootaa"],
+"Value":["ዋጋ", "Gatii"],
+"View":["ተመልከት", "Ilaali"],
+"Viewed document":["ሰነድ ታይቷል", "Sanadni ilaalameera"],
+"Viewed patient profile":["የታካሚ መገለጫ ታይቷል", "Piroofaayiliin dhukkubsataa ilaalameera"],
+"Viewed record":["መዝገብ ታይቷል", "Galmeen ilaalameera"],
+"Viewed rehabilitation profile":["የተሃድሶ መገለጫ ታይቷል", "Piroofaayiliin deebisanii dhaabuu ilaalameera"],
+"Waiting":["እየጠበቀ", "Eeggachaa"],
+"Waiting patients":["የሚጠብቁ ታካሚዎች", "Dhukkubsattoota eeggatan"],
+"Waiting queue":["የጥበቃ ወረፋ", "Hiriira eeggannaa"],
+"Wards, rooms, beds, admissions and discharges":["ክፍሎች፣ አልጋዎች፣ መኝታና መውጫ", "Waardii, kutaa, siree, ciibsuu fi gaggeessuu"],
+"Weekly":["ሳምንታዊ", "Torban torbaniin"],
+"Welcome, {x}":["እንኳን ደህና መጡ፣ {x}", "Baga nagaan dhuftan, {x}"],
+"Who did what, and when":["ማን ምን መቼ እንዳደረገ", "Eenyu, maal, yoom akka hojjete"],
+"Withdrawn":["ተቋርጧል", "Addaan kuteera"],
+"Working days":["የሥራ ቀናት", "Guyyoota hojii"],
+"Working schedules":["የሥራ መርሐግብር", "Sagantaa hojii"],
+"You do not have permission for this action":["ለዚህ ድርጊት ፈቃድ የለዎትም", "Gocha kanaaf hayyama hin qabdan"],
+"You were signed out after a period of inactivity":["ለረዥም ጊዜ ስላልተጠቀሙ ወጥተዋል", "Yeroo dheeraaf waan hin fayyadamneef keessaa baateetta"],
+"Your records have not been changed.":["መዝገቦችዎ አልተለወጡም።", "Galmeewwan keessan hin jijjiiramne."],
+"Your role is not authorised to view this module.":["የሥራ ድርሻዎ ይህን ሞጁል ለማየት አልተፈቀደለትም።", "Gaheen keessan moojulii kana ilaaluuf hin hayyamamne."],
+"Your session is about to expire":["ክፍለ-ጊዜዎ ሊያበቃ ነው", "Yeroon seensa keessanii dhumuuf jira"],
+"aftercare plan":["የድህረ-ሕክምና ዕቅድ", "karoora hordoffii boodaa"],
+"assessment":["ግምገማ", "madaallii"],
+"diagnosis record":["የምርመራ መዝገብ", "galmee qorannoo"],
+"discharge summary":["የመውጫ ማጠቃለያ", "cuunfaa ba'uu"],
+"milestone":["የሕክምና ምዕራፍ", "sadarkaa yaalaa"],
+"prescription":["የመድኃኒት ትዕዛዝ", "ajaja qorichaa"],
+"progress note":["የሂደት ማስታወሻ", "yaadannoo adeemsaa"],
+"rehabilitation registration":["የተሃድሶ ምዝገባ", "galmee deebisanii dhaabuu"],
+"relapse prevention plan":["ማገርሸት መከላከያ ዕቅድ", "karoora irra deebii ittisuu"],
+"risk assessment":["የስጋት ግምገማ", "madaallii balaa"],
+"staff member":["ሠራተኛ", "miseensa hojjetaa"],
+"stock item":["የክምችት ዕቃ", "meeshaa kuusaa"],
+"therapy session":["የቴራፒ ክፍለ ጊዜ", "yeroo teeraapii"],
+"treatment plan":["የሕክምና ዕቅድ", "karoora yaalaa"],
+"{n} appointments still to arrive today":["ዛሬ ገና ያልደረሱ {n} ቀጠሮዎች", "Har'a beellamni {n} hin geenye"],
+"{n} beds are available":["{n} አልጋዎች ክፍት ናቸው", "Sireen {n} banaa dha"],
+"{n} invoices have an outstanding balance":["{n} ኢንቮይሶች ቀሪ ሒሳብ አላቸው", "Inivooyisiiwwan {n} kaffaltii hafe qabu"],
+"{n} medication stock items need attention":["{n} የመድኃኒት ክምችቶች ትኩረት ይሻሉ", "Kuusaaleen qorichaa {n} xiyyeeffannaa barbaadu"],
+"{n} records":["{n} መዝገቦች", "Galmeewwan {n}"],
+"{n} records are waiting for signature":["{n} መዝገቦች ፊርማ ይጠብቃሉ", "Galmeewwan {n} mallattoo eeggatu"],
+"{n} upcoming appointments were cancelled":["{n} መጪ ቀጠሮዎች ተሰርዘዋል", "Beellamni dhufu {n} haqameera"],
+"{x} dashboard":["የ{x} ዳሽቦርድ", "Daashboordii {x}"]
+};
+for(const [k,[a,o]] of Object.entries(TRANSLATIONS)){DICT.am[k]=a;DICT.om[k]=o}
+const MONTHS={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],am:['ጃንዩወሪ','ፌብሩወሪ','ማርች','ኤፕሪል','ሜይ','ጁን','ጁላይ','ኦገስት','ሴፕቴምበር','ኦክቶበር','ኖቬምበር','ዲሴምበር'],om:['Amajjii','Guraandhala','Bitootessa','Ebla','Caamsaa','Waxabajjii','Adooleessa','Hagayya','Fulbaana','Onkololeessa','Sadaasa','Muddee']};
+const DAYS={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],am:['እሑድ','ሰኞ','ማክሰኞ','ረቡዕ','ሐሙስ','ዓርብ','ቅዳሜ'],om:['Dilbata','Wiixata','Kibxata','Roobii','Kamisa','Jimaata','Sanbata']};
+const MISSING=new Set();
+function t(key,vars){let s=key;if(LANG!=='en'){s=DICT[LANG][key];if(s===undefined){MISSING.add(key);s=key}}
+ return vars?s.replace(/\{(\w+)\}/g,(m,k)=>vars[k]??m):s}
+
+</script>
+<script>
+'use strict';
+const TODAY='2026-12-22', KEY='hospitalcare-demo-v1';
+const pad=(n,w=2)=>String(n).padStart(w,'0');
+const addDays=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const weekday=d=>new Date(d+'T12:00:00Z').getUTCDay();
+
+const ROLES={admin:'Clinic administrator',reception:'Receptionist',psychiatrist:'Doctor',psychologist:'Specialist',nurse:'Nurse',counselor:'Physiotherapist',social:'Social worker',accountant:'Accountant'};
+const RESOURCES={dashboard:'Dashboard',patients:'Patients',appointments:'Appointments',reception:'Reception',psychiatry:'Consultations',diagnosis:'Diagnosis records',rehab:'Physiotherapy',plans:'Treatment Plans',therapy:'Treatment Sessions',medication:'Medication',prescribing:'Prescribing',inventory:'Medication inventory',inpatient:'Inpatient Management',staff:'Staff Management',billing:'Billing & Payments',billauth:'Discounts and refunds',reports:'Reports & Analytics',documents:'Documents',notifications:'Notifications',audit:'Audit Logs',settings:'Settings'};
+const CLINICAL=['psychiatry','diagnosis','rehab','plans','therapy','medication','prescribing'];
+const CLINICIANS=['psychiatrist','psychologist','nurse','counselor','social'];
+const R='r',W='w';
+const DEFAULT_PERMS={
+ admin:{dashboard:R,patients:W,appointments:W,reception:W,inventory:W,inpatient:W,staff:W,billing:W,billauth:W,reports:R,documents:W,notifications:R,audit:R,settings:W},
+ reception:{dashboard:R,patients:W,appointments:W,reception:W,billing:W,documents:W,notifications:R},
+ psychiatrist:{dashboard:R,patients:R,appointments:W,psychiatry:W,diagnosis:W,rehab:W,plans:W,therapy:W,medication:W,prescribing:W,inventory:R,inpatient:W,reports:R,documents:W,notifications:R},
+ psychologist:{dashboard:R,patients:R,appointments:W,psychiatry:W,diagnosis:R,rehab:R,plans:W,therapy:W,documents:W,notifications:R},
+ nurse:{dashboard:R,patients:R,appointments:R,medication:W,inventory:W,inpatient:W,plans:R,documents:R,notifications:R},
+ counselor:{dashboard:R,patients:R,appointments:W,rehab:W,plans:W,therapy:W,documents:W,notifications:R},
+ social:{dashboard:R,patients:R,appointments:R,rehab:W,plans:R,documents:W,notifications:R},
+ accountant:{dashboard:R,patients:R,billing:W,billauth:W,reports:R,documents:R,notifications:R}
+};
+
+function seed(){
+ const staff=[['Dr. Hanna Tesfaye','psychiatrist','General Medicine'],['Dr. Dawit Bekele','psychiatrist','General Medicine'],['Meron Alemu','psychologist','Specialty Care'],['Chaltu Gemechu','psychologist','Specialty Care'],['Sr. Tigist Haile','nurse','Nursing'],['Abdi Tolosa','counselor','Physiotherapy'],['Yonas Girma','counselor','Physiotherapy'],['Lensa Fayisa','social','Social Work'],['Selam Worku','reception','Front Office'],['Kebede Mulatu','accountant','Finance'],['Rahel Assefa','admin','Administration']]
+  .map(([name,role,dept],i)=>({id:'STF-'+pad(i+1,3),name,role,dept,phone:'+251 91 100 '+pad(1000+i*137,4),email:name.replace(/^(Dr|Sr)\. /,'').split(' ')[0].toLowerCase()+'@hospitalcare.local',days:'Mon–Fri',start:'08:30',end:'17:00',status:'Active'}));
+ const names=['Abebe Kassahun','Bontu Dinsa','Saba Gebremedhin','Ibsa Wakjira','Mahlet Tadesse','Tolera Regassa','Fikirte Ayele','Natnael Desta','Hawi Negasa','Biruk Alemayehu','Eden Solomon','Gutu Merga','Zewditu Mamo','Kalkidan Fekadu','Obse Lemma','Samuel Berhanu','Ayantu Bekana','Henok Sisay','Martha Yilma','Jirata Deressa','Liya Mekonnen','Surafel Teshome','Nardos Kiros','Firaol Tesema'];
+ const provs=['STF-001','STF-002','STF-003','STF-004'];
+ const patients=names.map((name,i)=>({id:'MC-'+pad(i+1,5),name,dob:`${1962+(i*7)%43}-${pad(1+(i*5)%12)}-${pad(1+(i*11)%27)}`,gender:[1,2,4,6,8,10,12,13,14,16,18,20,22].includes(i)?'Female':'Male',phone:'+251 9'+(1+i%3)+' '+pad(200+i*31,3)+' '+pad(3000+i*173,4),email:i%3?'':name.split(' ')[0].toLowerCase()+'@example.com',address:['Bole, Addis Ababa','Yeka, Addis Ababa','Adama','Bishoftu','Kirkos, Addis Ababa','Sebeta'][i%6],emergency:['Almaz','Tesfa','Gemma','Dereje'][i%4]+' '+name.split(' ')[1]+' · +251 91 555 '+pad(1100+i*97,4),lang:['Amharic','Afaan Oromo','English'][i%3],registered:addDays(TODAY,i<5?-i:-(i*9)),category:i<9&&i%2===0?'Inpatient':(i%7===3?'Day program':'Outpatient'),referral:['Self','Family','Physician','Hospital','Community organization'][i%5],provider:provs[i%4],consent:true,privacy:true,status:i===21?'Inactive':'Active'}));
+ const P=i=>patients[i].id;
+ const types=['General consultation','Specialist consultation','Physiotherapy','Vaccination','Physiotherapy follow-up','General assessment'];
+ const typeProv=['STF-001','STF-003','STF-004','STF-006','STF-007','STF-002'];
+ const times=['08:30','09:00','09:30','10:00','10:30','11:00','11:30','14:00','14:30','15:00','15:30','16:00'];
+ const appts=[];let n=1;
+ for(let d=-30;d<=24;d++){const date=addDays(TODAY,d);if(weekday(date)%6===0)continue;
+  const count=d===0?12:3+Math.abs(d)%3;
+  for(let j=0;j<count;j++){const k=(j+Math.abs(d))%6,a={id:'APT-'+pad(n++,4),patient:P((j*5+d+48)%24),provider:typeProv[k],type:types[k],dept:['General Medicine','Specialty Care','Specialty Care','Physiotherapy','Physiotherapy','General Medicine'][k],date,time:times[d===0?j:(j*3)%12],notes:'',status:d<0?(j===1&&d%4===0?'No-show':j===2&&d%5===0?'Cancelled':'Completed'):'Scheduled',queue:'',checkin:''};
+   if(d===0){a.status=['Completed','Completed','In consultation','Called','Waiting','Waiting','Arrived','Scheduled','Scheduled','Cancelled','No-show','Scheduled'][j];if(j<7){a.queue=j+1;a.checkin=['08:18','08:47','09:14','09:41','10:12','10:40','11:08'][j]}}
+   appts.push(a)}}
+ const beds=[];[['Serenity Ward','101',3],['Serenity Ward','102',3],['Recovery Ward','201',4],['Recovery Ward','202',4],['Observation Ward','301',2]].forEach(([ward,room,c])=>{for(let b=0;b<c;b++)beds.push({id:`BED-${room}-${'ABCD'[b]}`,ward,room,status:'Available',patient:''})});
+ const admissions=[0,2,4,6,8].map((pi,i)=>{const bed=beds[[0,1,6,7,10][i]];bed.status='Occupied';bed.patient=P(pi);return{id:'ADM-'+pad(i+1,4),patient:P(pi),bed:bed.id,admitted:addDays(TODAY,-[24,18,15,9,3][i]),reason:'Planned admission',provider:provs[i%2],discharged:'',status:'Admitted'}});
+ admissions.push({id:'ADM-0006',patient:P(11),bed:'BED-201-C',admitted:addDays(TODAY,-52),reason:'Planned admission',provider:'STF-002',discharged:addDays(TODAY,-11),status:'Discharged'});
+ beds[3].status='Cleaning';beds[15].status='Maintenance';
+ const invoices=[],payments=[];
+ const svc=[['Consultation',800],['Therapy',1200],['Physiotherapy program',18000],['Inpatient',24500],['Consultation',800]];
+ for(let i=0;i<30;i++){const [category,amount]=svc[i%5],date=addDays(TODAY,-((i*13)%175)),id='INV-'+pad(i+1,4);
+  invoices.push({id,patient:P((i*7)%24),category,amount,discount:i===7?500:0,discountReason:i===7?'Approved hardship adjustment':'',date,status:'Issued'});
+  if(i%4!==1)payments.push({id:'PAY-'+pad(payments.length+1,4),invoice:id,amount:i%4===3?amount/2:amount-(i===7?500:0),method:['Cash','Bank transfer','Mobile money','Card'][i%4],date,kind:'Payment',note:''})}
+ const rehab=[0,2,4,6,8,13].map((pi,i)=>({id:'REH-'+pad(i+1,4),patient:P(pi),program:['Alcohol recovery program','Substance use recovery program','Outpatient recovery program'][i%3],admitted:addDays(TODAY,-[24,18,15,9,3,40][i]),counselor:i%2?'STF-007':'STF-006',goals:'Build a daily routine, attend group sessions and involve family support.',status:'Active'}));
+ const milestones=[];rehab.forEach((r,i)=>['Intake completed','Recovery plan agreed','Family meeting','Relapse prevention plan drafted','Discharge planning meeting'].forEach((title,j)=>milestones.push({id:`MIL-${i+1}${j+1}`,patient:r.patient,title,due:addDays(r.admitted,j*9),done:addDays(r.admitted,j*9)<TODAY?'Completed':'Pending'})));
+ const sessions=[];for(let i=0;i<26;i++){const r=rehab[i%6],d=i-18;sessions.push({id:'SES-'+pad(i+1,4),patient:r.patient,kind:i%3?'Individual counseling':'Vaccination',therapist:i%3?r.counselor:'STF-004',date:addDays(TODAY,d),time:i%2?'10:00':'14:00',note:d<0?'Attended. Participated and agreed next steps.':'',status:d<0?'Completed':'Scheduled'})}
+ const rec=(pre,list)=>list.map((o,i)=>Object.assign({id:pre+'-'+pad(i+1,4),status:'Signed'},o));
+ return{staff,patients,appts,beds,admissions,invoices,payments,rehab,milestones,sessions,
+  assessments:rec('ASM',[{patient:P(0),kind:'Initial assessment',date:addDays(TODAY,-24),author:'STF-001',complaint:'Sleep disturbance and increased alcohol use over several months.',history:'No previous hospital admission reported. Family history not yet confirmed.',mse:'Alert and oriented. Cooperative. Speech normal in rate and volume.',summary:'Admitted for structured support. Review in one week.'},{patient:P(1),kind:'Follow-up assessment',date:addDays(TODAY,-6),author:'STF-003',complaint:'Follow-up on fever.',history:'Attending weekly sessions.',mse:'Engaged, good eye contact.',summary:'Continue current plan.',status:'Draft'}]),
+  diagnoses:rec('DX',[{patient:P(0),date:addDays(TODAY,-23),author:'STF-001',label:'Alcohol use disorder, moderate (demonstration entry)',code:'6C40.2',basis:'Recorded by clinician after interview.'}]),
+  notes:rec('NOTE',[{patient:P(0),kind:'Clinical progress note',date:addDays(TODAY,-8),author:'STF-001',text:'Sleeping better. Attending group sessions.'},{patient:P(2),kind:'Follow-up record',date:addDays(TODAY,-4),author:'STF-002',text:'Reviewed goals with patient. Next review in two weeks.'}]),
+  risks:rec('RSK',[{patient:P(0),date:addDays(TODAY,-24),author:'STF-001',level:'Moderate',factors:'Recent increase in alcohol use; limited sleep.',protective:'Supportive family; willing to engage.',actions:'Daily nursing observation for first week.',review:addDays(TODAY,4)}]),
+  plans:rec('PLN',[{patient:P(0),date:addDays(TODAY,-22),author:'STF-001',goals:'Stabilise sleep; attend programme.',interventions:'Individual counseling weekly, group therapy twice weekly.',review:addDays(TODAY,6)},{patient:P(2),date:addDays(TODAY,-15),author:'STF-003',goals:'Return to daily routine.',interventions:'Psychological sessions weekly.',review:addDays(TODAY,1),status:'Draft'}]),
+  discharges:rec('DIS',[{patient:P(11),date:addDays(TODAY,-11),author:'STF-002',course:'Completed inpatient stay.',condition:'Stable at discharge.',followup:'Outpatient review in two weeks.'}]),
+  relapse:rec('RPP',[{patient:P(0),date:addDays(TODAY,-5),author:'STF-006',triggers:'Work stress; social gatherings.',coping:'Call sponsor, attend group, use daily plan.',contacts:'Family member and counselor.',status:'Draft'}]),
+  aftercare:rec('AFT',[{patient:P(11),date:addDays(TODAY,-11),author:'STF-008',plan:'Monthly peer group and family check-in.',next:addDays(TODAY,9),status:'Active'}]),
+  prescriptions:[['Sertraline','50 mg','Once daily','08:00',0],['Thiamine','100 mg','Once daily','08:00',0],['Olanzapine','5 mg','At night','20:00',2],['Fluoxetine','20 mg','Once daily','08:00',4],['Naltrexone','50 mg','Once daily','09:00',6]].map(([medicine,dose,freq,time,pi],i)=>({id:'RX-'+pad(i+1,4),patient:P(pi),medicine,dose,freq,time,start:addDays(TODAY,-20+i),prescriber:provs[i%2],status:'Active'})),
+  admini:[{id:'MAR-0001',rx:'RX-0001',patient:P(0),date:TODAY,time:'08:05',nurse:'STF-005',result:'Given',note:''}],
+  stock:[['Sertraline 50 mg','Tablet',420,100,'2027-08-31','B2291'],['Thiamine 100 mg','Tablet',60,100,'2027-03-31','T1180'],['Olanzapine 5 mg','Tablet',210,80,'2027-01-15','O5531'],['Fluoxetine 20 mg','Capsule',35,60,'2028-02-28','F0092'],['Naltrexone 50 mg','Tablet',90,30,'2027-11-30','N4410'],['Diazepam 5 mg','Tablet',120,40,'2026-12-10','D7712']].map(([name,form,qty,min,expiry,batch],i)=>({id:'MED-'+pad(i+1,3),name,form,qty,min,expiry,batch})),
+  documents:[['Signed consent form','Consent form',0],['Referral letter from general hospital','Referral letter',1],['Initial assessment copy','Clinical document',0],['Discharge summary','Discharge summary',11],['Identification copy','Administrative document',3]].map(([name,category,pi],i)=>({id:'DOC-'+pad(i+1,4),name,category,patient:P(pi),date:addDays(TODAY,-20+i*3),file:'',data:'',status:'Active'})),
+  audit:[{id:'LOG-0001',at:TODAY+' 08:02',user:'Selam Worku',role:'reception',action:'Signed in',target:''}],
+  seq:{},users:{},read:{},perms:JSON.parse(JSON.stringify(DEFAULT_PERMS)),
+  settings:{clinic:'HospitalCare Demo Clinic',address:'Bole Road, Addis Ababa',phone:'+251 11 000 0000',email:'info@hospitalcare.local',logo:'',lang:'en',theme:'light',currency:'ETB',methods:'Cash, Bank transfer, Mobile money, Card',slot:30,open:'08:30',close:'17:00',timeout:15,attempts:5,lockmins:5,minpass:8,dbhost:'localhost',dbport:5432,dbname:'hospitalcare',backupTime:'18:00',backupKeep:30,lastBackup:'',retention:10,hidePhone:false,simulateError:false}
+ };
+}
+let DB;
+try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!DB||!DB.patients)DB=seed();
+let storageWarned=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){if(!storageWarned){storageWarned=true;toast(t('Changes could not be saved in this browser'),true)}}}
+function nextId(list,prefix){let n=list.reduce((m,x)=>Math.max(m,+(String(x.id).split('-').pop())||0),0)+1;return prefix+'-'+pad(n,prefix==='MC'?5:4)}
+
+</script>
+<script>
+'use strict';
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICONS={dashboard:'M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z',patients:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 11a3 3 0 0 0 0-6M22 21a6 6 0 0 0-4-6',appointments:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',reception:'M4 18h16M5 18a7 7 0 0 1 14 0M12 8v3M10 8h4M3 21h18',psychiatry:'M9 4a4 4 0 0 0-4 6 4 4 0 0 0 1 8 3 3 0 0 0 6 1V6a3 3 0 0 0-3-2zM15 4a4 4 0 0 1 4 6 4 4 0 0 1-1 8 3 3 0 0 1-6 1',rehab:'M12 21C5 16 3 12 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 3-2 7-9 12z',plans:'M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5',therapy:'M4 5h12v9H9l-5 4zM16 9h4v10l-4-3h-5',medication:'M10 3l-7 7a5 5 0 0 0 7 7l7-7a5 5 0 0 0-7-7zM6.500 6.500l7 7',inpatient:'M3 6v14M3 16h18v4M3 12h18v4M7 12V9h5v3',staff:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',billing:'M3 6h18v13H3zM3 10h18M7 15h4',reports:'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-7',documents:'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7',notifications:'M6 9a6 6 0 0 1 12 0c0 6 3 8 3 8H3s3-2 3-8M10 21h4',audit:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4',settings:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',menu:'M4 6h16M4 12h16M4 18h16',moon:'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1',plus:'M12 5v14M5 12h14',lock:'M6 11h12v10H6zM9 11V7a3 3 0 0 1 6 0v4'};
+const icon=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]||ICONS.documents}"/></svg>`;
+const TONE={ok:'Active Completed Paid Available Signed Given Admitted In-stock Success',warn:'Waiting Pending Draft Cleaning Partial Arrived Called Moderate Low-stock Expiring Missed Refused Held',bad:'Cancelled No-show Unpaid Maintenance High Expired Deactivated Withdrawn Out-of-stock',info:'Scheduled In-consultation Occupied Issued Refund'};
+function badge(s){if(!s)return'';const k=String(s).replace(/ /g,'-');const tone=Object.keys(TONE).find(x=>TONE[x].split(' ').includes(k))||'mute';return`<span class="badge b-${tone}">${esc(t(s))}</span>`}
+function fmtDate(d){if(!d)return'—';const [y,m,day]=d.slice(0,10).split('-').map(Number);const M=MONTHS[LANG];return LANG==='en'?`${day} ${M[m-1]} ${y}`:`${M[m-1]} ${day}, ${y}`}
+const money=n=>`${esc(DB.settings.currency)} ${Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})}`;
+const age=d=>{let a=+TODAY.slice(0,4)-+d.slice(0,4);if(TODAY.slice(5)<d.slice(5))a--;return a};
+const byId=(list,id)=>list.find(x=>x.id===id);
+const pname=id=>byId(DB.patients,id)?.name||'—';
+const sname=id=>byId(DB.staff,id)?.name||'—';
+
+function toast(msg,bad){const e=document.createElement('div');e.className='toast'+(bad?' bad':'');e.textContent=msg;$('#toasts').append(e);setTimeout(()=>e.remove(),3500)}
+let lastFocus;
+function modal(html,small){if(!$('#modal').innerHTML)lastFocus=document.activeElement;$('#modal').innerHTML=`<div class="dlg${small?' sm':''}" role="dialog" aria-modal="true">${html}</div>`;$('#modal input, #modal select, #modal textarea, #modal button')?.focus()}
+function closeModal(){$('#modal').innerHTML='';document.body.classList.remove('printing');lastFocus?.focus?.()}
+function confirmBox(title,text,onYes,danger){modal(`<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="actions"><button class="btn" data-x>${t('Go back')}</button><button class="btn ${danger?'danger':'pri'}" data-y>${t('Confirm')}</button></div>`,true);$('#modal [data-x]').onclick=closeModal;$('#modal [data-y]').onclick=()=>{closeModal();onYes()}}
+
+function fieldHTML(f,v){
+ if(f.type==='section')return`<h3>${t(f.l)}</h3>`;
+ const id=`name="${f.k}" ${f.req?'aria-required="true"':''}`,label=esc(t(f.l))+(f.req?' *':'');let c;
+ const opt=(val,lab)=>`<option value="${esc(val)}" ${String(v)===String(val)?'selected':''}>${esc(lab)}</option>`;
+ if(f.type==='textarea')c=`<textarea ${id}>${esc(v)}</textarea>`;
+ else if(f.type==='select')c=`<select ${id}>${opt('',t('Select…'))}${(typeof f.opts==='function'?f.opts():f.opts).map(o=>Array.isArray(o)?opt(o[0],o[1]):opt(o,t(o))).join('')}</select>`;
+ else if(f.type==='patient')c=`<select ${id}>${opt('',t('Select…'))}${DB.patients.filter(p=>p.status!=='Archived'||p.id===v).map(p=>opt(p.id,`${p.name} · ${p.id}`)).join('')}</select>`;
+ else if(f.type==='staff')c=`<select ${id}>${opt('',t('Select…'))}${DB.staff.filter(s=>(!f.roles||f.roles.includes(s.role))&&(s.status==='Active'||s.id===v)).map(s=>opt(s.id,`${s.name} · ${t(ROLES[s.role])}`)).join('')}</select>`;
+ else if(f.type==='checkbox')return`<label class="check wide"><input type="checkbox" ${id} ${v?'checked':''}><span>${label}<span class="err"></span></span></label>`;
+ else if(f.type==='file')c=`<input type="file" ${id} accept="${f.accept||'.pdf,.png,.jpg,.jpeg,.txt'}">`;
+ else c=`<input type="${f.type||'text'}" ${id} value="${esc(v)}" ${f.type==='number'?'min="0" step="any"':''}>`;
+ return`<label class="${f.type==='textarea'||f.wide?'wide':''}">${label}${c}<span class="err"></span></label>`;
+}
+/* generic validated form dialog. onSave(values) may return {field:message} to reject */
+function formModal(title,fields,values,onSave,opts={}){
+ modal(`<h2>${esc(title)}</h2>${opts.note?`<div class="note">${esc(opts.note)}</div>`:''}<form class="form" novalidate>${fields.map(f=>fieldHTML(f,values[f.k]??f.def??'')).join('')}<div class="actions wide"><button type="button" class="btn" data-x>${t('Cancel')}</button><button class="btn pri">${esc(opts.ok||t('Save'))}</button></div></form>`,fields.length<4);
+ const form=$('#modal form');$('[data-x]',form).onclick=closeModal;
+ opts.wire?.(form);
+ form.onsubmit=async e=>{e.preventDefault();const out={},errs={};
+  for(const f of fields){if(f.type==='section')continue;const el=form.elements[f.k];let v=f.type==='checkbox'?el.checked:f.type==='file'?el.files[0]:el.value.trim();
+   if(f.req&&!v&&v!==0)errs[f.k]=t('This field is required');
+   else if(v){if(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(v))errs[f.k]=t('Enter a valid email address');
+    if(f.type==='tel'&&!/^\+?[\d\s·-]{7,}$/.test(v))errs[f.k]=t('Enter a valid phone number');
+    if(f.type==='number'){v=+v;if(!(v>=0))errs[f.k]=t('Enter a number of zero or more')}
+    if(f.past&&v>TODAY)errs[f.k]=t('Date cannot be in the future')}
+   out[f.k]=v}
+  const show=es=>{$$('label',form).forEach(l=>{l.classList.remove('invalid');const s=$('.err',l);if(s)s.textContent=''});for(const k in es){const l=form.elements[k].closest('label');l.classList.add('invalid');$('.err',l).textContent=es[k]}form.elements[Object.keys(es)[0]]?.focus()};
+  if(Object.keys(errs).length)return show(errs);
+  const rejected=await onSave(out);
+  if(rejected)show(rejected);
+ };
+}
+
+/* searchable, filterable, paged table */
+const TS={};
+function table(id,cols,rows,o={}){
+ const s=TS[id]||(TS[id]={q:'',f:'',p:0});
+ const draw=()=>{const box=document.getElementById('t-'+id);if(!box)return;
+  let list=rows().filter(r=>(!s.q||cols.map(c=>c.text?c.text(r):'').join(' ').toLowerCase().includes(s.q.toLowerCase()))&&(!s.f||o.filter.get(r)===s.f));
+  const size=o.size||8,pages=Math.max(1,Math.ceil(list.length/size));s.p=Math.min(s.p,pages-1);
+  box.innerHTML=list.length?`<div class="tablewrap"><table><thead><tr>${cols.map(c=>`<th>${esc(t(c.l))}</th>`).join('')}</tr></thead><tbody>${list.slice(s.p*size,(s.p+1)*size).map(r=>`<tr>${cols.map(c=>`<td>${c.html?c.html(r):esc(c.text(r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="pager"><span>${t('{n} records',{n:list.length})}</span><span class="row"><button class="btn sm" data-pg="-1" ${s.p?'':'disabled'}>${t('Previous')}</button>${s.p+1} / ${pages}<button class="btn sm" data-pg="1" ${s.p<pages-1?'':'disabled'}>${t('Next')}</button></span></div>`
+   :`<div class="empty">${icon('documents')}<p>${t(s.q||s.f?'No records match your search':'No records yet')}</p>${s.q||s.f?`<button class="btn sm" data-clear>${t('Clear filters')}</button>`:''}</div>`;
+  $$('[data-pg]',box).forEach(b=>b.onclick=()=>{s.p+=+b.dataset.pg;draw()});
+  const c=$('[data-clear]',box);if(c)c.onclick=()=>{s.q=s.f='';const w=box.parentNode;$('input',w).value='';const sel=$('select',w);if(sel)sel.value='';draw()};
+ };
+ AFTER.push(()=>{const w=document.getElementById('w-'+id);if(!w)return;$('input',w).oninput=e=>{s.q=e.target.value;s.p=0;draw()};const sel=$('select',w);if(sel)sel.onchange=()=>{s.f=sel.value;s.p=0;draw()};draw()});
+ return`<div id="w-${id}"><div class="toolbar"><input type="search" placeholder="${t('Search…')}" aria-label="${t('Search…')}" value="${esc(s.q)}">${o.filter?`<select aria-label="${t('Filter')}"><option value="">${t(o.filter.l)}: ${t('All')}</option>${o.filter.opts.map(x=>`<option value="${esc(x)}" ${s.f===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select>`:''}</div><div id="t-${id}"></div></div>`;
+}
+let AFTER=[];
+
+function barChart(labels,series,opts={}){
+ const W=520,H=210,L=44,B=26,max=Math.max(1,...series.flatMap(s=>s.data))*1.15,step=(W-L)/labels.length,bw=Math.min(30,step*.7/series.length);
+ const fmt=v=>v>=1000?(v/1000).toFixed(v>=10000?0:1)+'k':Math.round(v);
+ const y=v=>H-B-v/max*(H-B-14);
+ let g=[0,.5,1].map(f=>`<line x1="${L}" x2="${W}" y1="${y(max*f/1.15)}" y2="${y(max*f/1.15)}" stroke="var(--line)"/><text x="${L-6}" y="${y(max*f/1.15)+4}" text-anchor="end">${fmt(max*f/1.15)}</text>`).join('');
+ labels.forEach((l,i)=>{const x0=L+i*step+(step-bw*series.length)/2;series.forEach((s,j)=>{const v=s.data[i];g+=`<rect x="${x0+j*bw}" y="${y(v)}" width="${bw-2}" height="${H-B-y(v)}" rx="2" fill="${s.color}"><title>${esc(s.name)} · ${esc(l)}: ${v}</title></rect>${series.length===1&&v?`<text class="v" x="${x0+j*bw+bw/2-1}" y="${y(v)-4}" text-anchor="middle">${fmt(v)}</text>`:''}`});g+=`<text x="${L+i*step+step/2}" y="${H-8}" text-anchor="middle">${esc(l)}</text>`});
+ return`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.title||'')}">${g}</svg>${series.length>1?`<div class="legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`:''}`;
+}
+const card=(title,body,extra='')=>`<section class="card"><div class="row" style="justify-content:space-between"><h2>${esc(title)}</h2>${extra}</div>${body}</section>`;
+const stat=(ic,label,value,href)=>`<${href?`a href="${href}"`:'div'} class="card stat"><div class="ic">${icon(ic)}</div><div><b>${value}</b><span>${t(label)}</span></div></${href?'a':'div'}>`;
+const pageHead=(title,sub,actions='')=>`<div class="head"><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div class="row noprint">${actions}</div></div>`;
+const btn=(label,act,cls='',arg='')=>`<button class="btn ${cls}" data-act="${act}" data-arg="${esc(arg)}">${label}</button>`;
+const kv=pairs=>`<dl class="kv">${pairs.map(([k,v])=>`<div><dt>${esc(t(k))}</dt><dd>${v||'—'}</dd></div>`).join('')}</dl>`;
+
+/* minimal real .xlsx writer (stored zip) so exports need no library or network */
+function crc32(b){let c,crc=~0;for(let i=0;i<b.length;i++){c=(crc^b[i])&255;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;crc=(crc>>>8)^c}return(~crc)>>>0}
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;const u=(n,l)=>Array.from({length:l},(_,i)=>(n>>>(8*i))&255);
+ for(const [name,text] of files){const n=enc.encode(name),d=enc.encode(text),crc=crc32(d);const h=new Uint8Array([80,75,3,4,20,0,0,8,0,0,0,0,33,0,...u(crc,4),...u(d.length,4),...u(d.length,4),...u(n.length,2),0,0]);parts.push(h,n,d);
+  cd.push(new Uint8Array([80,75,1,2,20,0,20,0,0,8,0,0,0,0,33,0,...u(crc,4),...u(d.length,4),...u(d.length,4),...u(n.length,2),0,0,0,0,0,0,0,0,0,0,0,0,...u(off,4)]),n);off+=h.length+n.length+d.length}
+ const size=cd.reduce((a,x)=>a+x.length,0);return new Blob([...parts,...cd,new Uint8Array([80,75,5,6,0,0,0,0,...u(files.length,2),...u(files.length,2),...u(size,4),...u(off,4),0,0])])}
+function xlsx(rows){const x=s=>esc(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+ const sheet=rows.map(r=>`<row>${r.map(v=>typeof v==='number'?`<c><v>${v}</v></c>`:`<c t="inlineStr"><is><t>${x(v)}</t></is></c>`).join('')}</row>`).join('');
+ const h='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',ns='http://schemas.openxmlformats.org';
+ return zip([['[Content_Types].xml',`${h}<Types xmlns="${ns}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`],
+  ['_rels/.rels',`${h}<Relationships xmlns="${ns}/package/2006/relationships"><Relationship Id="rId1" Type="${ns}/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',`${h}<workbook xmlns="${ns}/spreadsheetml/2006/main" xmlns:r="${ns}/officeDocument/2006/relationships"><sheets><sheet name="Report" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+  ['xl/_rels/workbook.xml.rels',`${h}<Relationships xmlns="${ns}/package/2006/relationships"><Relationship Id="rId1" Type="${ns}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`],
+  ['xl/worksheets/sheet1.xml',`${h}<worksheet xmlns="${ns}/spreadsheetml/2006/main"><sheetData>${sheet}</sheetData></worksheet>`]])}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+</script>
+<script>
+'use strict';
+/* One schema per record type. The same engine supplies list, search, filter, add, view, edit and confirm. */
+const F=(k,l,type,extra={})=>Object.assign({k,l,type},extra);
+const req={req:true};
+const PAT=F('patient','Patient','patient',req), DATE=F('date','Date','date',{req:true,def:TODAY});
+/* a clinician can only author records under their own name */
+const AUTHOR=F('author','Clinician','select',{req:true,opts:()=>[[me().staffId,me().name]]});
+const STAFFDEPTS=['General Medicine','Specialty Care','Nursing','Physiotherapy','Social Work','Front Office','Finance','Administration'];
+const DEPTS=['General Medicine','Specialty Care','Physiotherapy'];
+const APPT_TYPES=['General consultation','Specialist consultation','Physiotherapy','Vaccination','Physiotherapy follow-up','General assessment'];
+const ta=(k,l,r=true)=>F(k,l,'textarea',{req:r});
+
+const ENT={
+ assessments:{title:'Clinical assessments',one:'assessment',res:'psychiatry',pre:'ASM',sign:true,fields:[PAT,F('kind','Assessment type','select',{req:true,opts:['Initial assessment','Follow-up assessment']}),DATE,AUTHOR,ta('complaint','Presenting concern'),ta('history','Clinical history'),ta('mse','Clinical observations'),ta('summary','Clinical summary and plan')],cols:['patient','kind','date','author']},
+ diagnoses:{title:'Diagnosis records',one:'diagnosis record',res:'diagnosis',pre:'DX',sign:true,fields:[PAT,DATE,AUTHOR,F('label','Diagnosis (entered by clinician)','text',{req:true,wide:true}),F('code','Classification code','text'),ta('basis','Basis for diagnosis')],cols:['patient','label','code','date','author']},
+ notes:{title:'Clinical progress notes',one:'progress note',res:'psychiatry',pre:'NOTE',sign:true,fields:[PAT,F('kind','Note type','select',{req:true,opts:['Clinical progress note','Follow-up record']}),DATE,AUTHOR,ta('text','Note')],cols:['patient','kind','date','author']},
+ risks:{title:'Risk assessments',one:'risk assessment',res:'psychiatry',pre:'RSK',sign:true,fields:[PAT,DATE,AUTHOR,F('level','Risk level (clinician judgement)','select',{req:true,opts:['Low','Moderate','High']}),ta('factors','Risk factors'),ta('protective','Protective factors'),ta('actions','Safety actions'),F('review','Review date','date',req)],cols:['patient','date','level','review','author']},
+ plans:{title:'Treatment Plans',one:'treatment plan',res:'plans',pre:'PLN',sign:true,fields:[PAT,DATE,AUTHOR,ta('goals','Goals'),ta('interventions','Planned interventions'),F('review','Review date','date',req)],cols:['patient','date','review','author']},
+ discharges:{title:'Discharge summaries',one:'discharge summary',res:'psychiatry',pre:'DIS',sign:true,fields:[PAT,DATE,AUTHOR,ta('course','Course of care'),ta('condition','Condition at discharge'),ta('followup','Follow-up arrangements')],cols:['patient','date','author']},
+ rehab:{title:'Recovery programs',one:'rehabilitation registration',res:'rehab',pre:'REH',fields:[PAT,F('program','Program','select',{req:true,opts:['Alcohol recovery program','Substance use recovery program','Outpatient recovery program']}),F('admitted','Program start date','date',{req:true,def:TODAY}),F('counselor','Assigned counselor','staff',{req:true,roles:['counselor']}),ta('goals','Recovery plan'),F('status','Status','select',{req:true,opts:['Active','Completed','Withdrawn'],def:'Active'})],cols:['patient','program','admitted','counselor','status']},
+ milestones:{title:'Treatment milestones',one:'milestone',res:'rehab',pre:'MIL',fields:[PAT,F('title','Milestone','text',req),F('due','Target date','date',req),F('done','Status','select',{req:true,opts:['Pending','Completed','Missed'],def:'Pending'})],cols:['patient','title','due','done']},
+ relapse:{title:'Relapse prevention plans',one:'relapse prevention plan',res:'rehab',pre:'RPP',sign:true,fields:[PAT,DATE,AUTHOR,ta('triggers','Known triggers'),ta('coping','Coping strategies'),ta('contacts','Support contacts')],cols:['patient','date','author']},
+ aftercare:{title:'Aftercare and discharge planning',one:'aftercare plan',res:'rehab',pre:'AFT',fields:[PAT,DATE,AUTHOR,ta('plan','Discharge and aftercare plan'),F('next','Next contact date','date',req),F('status','Status','select',{req:true,opts:['Active','Completed'],def:'Active'})],cols:['patient','date','next','author','status']},
+ sessions:{title:'Treatment Sessions',one:'therapy session',res:'therapy',pre:'SES',fields:[PAT,F('kind','Session type','select',{req:true,opts:['Individual counseling','Vaccination','Physiotherapy']}),F('therapist','Therapist','staff',{req:true,roles:['psychiatrist','psychologist','counselor']}),DATE,F('time','Time','time',req),F('status','Status','select',{req:true,opts:['Scheduled','Completed','Cancelled','No-show'],def:'Scheduled'}),ta('note','Session note',false)],cols:['patient','kind','therapist','date','time','status']},
+ prescriptions:{title:'Prescription records',one:'prescription',res:'medication',write:'prescribing',pre:'RX',fields:[PAT,F('medicine','Medication','text',req),F('dose','Dosage','text',req),F('freq','Frequency','text',req),F('time','Administration time','time',req),F('start','Start date','date',{req:true,def:TODAY}),F('prescriber','Prescriber','staff',{req:true,roles:['psychiatrist']}),F('status','Status','select',{req:true,opts:['Active','Completed','Held'],def:'Active'})],cols:['patient','medicine','dose','freq','time','status']},
+ stock:{title:'Medication inventory',one:'stock item',res:'inventory',pre:'MED',fields:[F('name','Medication','text',req),F('form','Form','select',{req:true,opts:['Tablet','Capsule','Syrup','Injection']}),F('qty','Stock quantity','number',req),F('min','Reorder level','number',req),F('expiry','Expiry date','date',req),F('batch','Batch number','text',req)],cols:['name','form','qty','expiry','batch','_stock']},
+ staff:{title:'Staff profiles',one:'staff member',res:'staff',pre:'STF',fields:[F('name','Full name','text',req),F('role','Role','select',{req:true,opts:()=>Object.entries(ROLES).map(([k,v])=>[k,t(v)])}),F('dept','Department','select',{req:true,opts:STAFFDEPTS}),F('phone','Phone number','tel',req),F('email','Email','email',req),F('days','Working days','select',{req:true,opts:['Mon–Fri','Mon–Sat','Mon, Wed, Fri','Tue, Thu'],def:'Mon–Fri'}),F('start','Shift start','time',{req:true,def:'08:30'}),F('end','Shift end','time',{req:true,def:'17:00'}),F('status','Account status','select',{req:true,opts:['Active','Deactivated'],def:'Active'})],cols:['id','name','role','dept','phone','status']}
+};
+const stockState=m=>m.expiry<TODAY?'Expired':m.qty<=0?'Out of stock':m.qty<=m.min?'Low stock':m.expiry<=addDays(TODAY,60)?'Expiring':'In stock';
+function cell(f,r,html){
+ if(f==='_stock')return html?badge(stockState(r)):t(stockState(r));
+ const d=Object.values(ENT).flatMap(e=>e.fields).find(x=>x.k===f);const v=r[f];
+ if(f==='id')return v;
+ if(f==='patient')return html?`<a href="#/patient/${esc(v)}">${esc(pname(v))}</a><br><small>${esc(v)}</small>`:pname(v)+' '+v;
+ if(['author','counselor','therapist','prescriber','provider','nurse'].includes(f))return html?esc(sname(v)):sname(v);
+ if(f==='role')return html?esc(t(ROLES[v])):t(ROLES[v]);
+ if(['status','done','level'].includes(f))return html?badge(v):t(v);
+ if(d?.type==='date'||['admitted','due','start'].includes(f)&&/^\d{4}-/.test(v))return fmtDate(v);
+ const s=d?.type==='select'?t(v):String(v??'');return html?esc(s):s;
+}
+const LABELS={id:'ID',_stock:'Stock status'};
+const labelOf=(e,k)=>LABELS[k]||e.fields.find(f=>f.k===k)?.l||k;
+const canWriteEnt=e=>can(e.write||e.res,'w');
+const ownDraft=(e,r)=>!e.sign||r.status==='Draft'&&r.author===me().staffId;
+
+function entTable(key,filterFn,tid){
+ const e=ENT[key];const statusKey=e.sign?'status':['status','done','level'].find(k=>e.fields.some(f=>f.k===k));
+ const cols=e.cols.map(k=>({l:labelOf(e,k),text:r=>cell(k,r),html:r=>cell(k,r,true)}));
+ if(e.sign)cols.push({l:'Record state',text:r=>t(r.status),html:r=>badge(r.status)});
+ cols.push({l:'Actions',html:r=>`<div class="row">${btn(t('View'),'view','sm',key+':'+r.id)}${canWriteEnt(e)&&ownDraft(e,r)?btn(t('Edit'),'edit','sm',key+':'+r.id):''}</div>`});
+ const f=statusKey?e.fields.find(x=>x.k===statusKey):null;
+ return table(tid||key,cols,()=>DB[key].filter(filterFn||(()=>true)).slice().reverse(),statusKey?{filter:{l:e.sign?'Record state':f.l,get:r=>r[statusKey],opts:e.sign?['Draft','Signed']:f.opts}}:{});
+}
+const addBtn=(key,patient='')=>canWriteEnt(ENT[key])?btn(icon('plus')+t('Add {x}',{x:t(ENT[key].one)}),'add','pri',key+':'+patient):'';
+
+function entForm(key,id,preset={}){
+ const e=ENT[key];if(!canWriteEnt(e))return deny(key);
+ const old=id?byId(DB[key],id):null;if(old&&!ownDraft(e,old))return deny(key);
+ if(!old&&e.sign)preset=Object.assign({author:me().staffId},preset);
+ formModal(t(old?'Edit {x}':'Add {x}',{x:t(e.one)}),e.fields,old||preset,v=>{
+  if(key==='stock'&&!Number.isInteger(v.qty))return{qty:t('Enter a whole number')};
+  if(key==='staff'&&v.end<=v.start)return{end:t('End time must be after start time')};
+  const commit=()=>{if(old)Object.assign(old,v);else DB[key].push(Object.assign({id:nextId(DB[key],e.pre)},e.sign?{status:'Draft'}:{},v));
+   log(old?'Updated record':'Created record',(old||DB[key].at(-1)).id);save();closeModal();toast(t('Saved successfully'));render()};
+  if(key==='staff'&&old&&old.status!==v.status)return confirmBox(t('Change account status?'),t('This changes whether the staff member can sign in.'),commit,true);
+  if(key==='prescriptions')return confirmBox(t('Confirm prescription'),t('Check the patient, medication and dosage before saving.'),commit);
+  commit();
+ },{note:e.sign?t('Saved as a draft. A signed record can no longer be edited.'):''});
+}
+function entView(key,id){
+ const e=ENT[key];if(!can(e.res))return deny(key);const r=byId(DB[key],id);log('Viewed record',id);save();
+ const adds=(r.addenda||[]).map(a=>`<div class="note"><b>${t('Addendum')} · ${fmtDate(a.at)} · ${esc(a.by)}</b><br>${esc(a.text)}</div>`).join('');
+ modal(`<h2>${esc(t(e.one))} · ${esc(id)}</h2>${kv(e.fields.map(f=>[f.l,f.k==='patient'?esc(pname(r.patient)+' · '+r.patient):cell(f.k,r,true)]).concat(e.sign?[['Record state',badge(r.status)]]:[]))}${adds}<div class="actions"><button class="btn" data-x>${t('Close')}</button>${e.sign&&canWriteEnt(e)&&(r.status==='Signed'||ownDraft(e,r))?`<button class="btn pri" data-s>${t(r.status==='Draft'?'Sign record':'Add addendum')}</button>`:''}</div>`);
+ $('#modal [data-x]').onclick=closeModal;const s=$('#modal [data-s]');
+ if(s)s.onclick=()=>r.status==='Draft'?confirmBox(t('Sign record?'),t('After signing, the record is locked. Corrections are added as addenda.'),()=>{r.status='Signed';r.signedBy=me().name;log('Signed record',id);save();toast(t('Record signed'));render()})
+  :formModal(t('Add addendum'),[ta('text','Addendum')],{},v=>{(r.addenda||(r.addenda=[])).push({at:TODAY,by:me().name,text:v.text});log('Added addendum',id);save();closeModal();toast(t('Saved successfully'))});
+}
+
+</script>
+<script>
+'use strict';
+const PAGES={};
+const tabState={};
+function tabs(group,list){
+ const ok=list.filter(x=>x[2]!==false);if(!ok.some(x=>x[0]===tabState[group]))tabState[group]=ok[0]?.[0];
+ const cur=ok.find(x=>x[0]===tabState[group]);
+ return`<div class="tabs" role="tablist">${ok.map(x=>`<button role="tab" aria-selected="${x===cur}" class="${x===cur?'on':''}" data-act="tab" data-arg="${group}:${x[0]}">${t(x[1])}</button>`).join('')}</div>${cur?cur[3]():''}`;
+}
+const act=(label,a,arg,cls='sm')=>btn(t(label),a,cls,arg);
+const todays=()=>DB.appts.filter(a=>a.date===TODAY).sort((a,b)=>a.time.localeCompare(b.time));
+const paid=i=>DB.payments.filter(p=>p.invoice===i.id).reduce((s,p)=>s+(p.kind==='Refund'?-p.amount:p.amount),0);
+const balance=i=>i.status==='Cancelled'?0:Math.max(0,i.amount-i.discount-paid(i));
+const invStatus=i=>i.status==='Cancelled'?'Cancelled':balance(i)===0?'Paid':paid(i)>0?'Partial':'Unpaid';
+const months=()=>[5,4,3,2,1,0].map(n=>{const d=new Date(Date.UTC(2026,11-n,1));return d.toISOString().slice(0,7)});
+const mLabel=m=>MONTHS[LANG][+m.slice(5)-1].slice(0,LANG==='am'?6:3);
+const countBy=(list,key,values)=>values.map(v=>list.filter(x=>x[key]===v).length);
+const openBeds=()=>DB.beds.filter(b=>b.status==='Available').length;
+const lowStock=()=>DB.stock.filter(m=>stockState(m)!=='In stock');
+
+/* ---------- appointments ---------- */
+function apptTable(tid,filter,simple){
+ const cols=[{l:'Queue no.',text:a=>a.queue||'—'},{l:'Date',text:a=>fmtDate(a.date)},{l:'Appointment time',text:a=>a.time},
+  {l:'Patient',text:a=>cell('patient',a),html:a=>`${esc(pname(a.patient))}<br><small>${esc(a.patient)}</small>`},
+  {l:'Appointment type',text:a=>t(a.type)},{l:'Provider',text:a=>sname(a.provider)},{l:'Check-in time',text:a=>a.checkin||'—'},
+  {l:'Status',text:a=>t(a.status),html:a=>badge(a.status)},{l:'Actions',html:a=>apptActions(a)}];
+ const hide=simple?['Queue no.','Date','Check-in time']:[];
+ return table(tid,cols.filter(c=>!hide.includes(c.l)),()=>DB.appts.filter(filter).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),{filter:{l:'Status',get:a=>a.status,opts:QUEUE_STATUSES},size:10});
+}
+const QUEUE_STATUSES=['Scheduled','Arrived','Waiting','Called','In consultation','Completed','Cancelled','No-show'];
+const NEXT={Arrived:['Move to waiting','Waiting'],Waiting:['Call patient','Called'],Called:['Start consultation','In consultation'],'In consultation':['Complete','Completed']};
+function apptActions(a){
+ let h=act('View','apptView',a.id);
+ if(!can('appointments','w'))return`<div class="row">${h}${clinicianOwn(a)&&NEXT[a.status]?act(NEXT[a.status][0],'apptStatus',a.id+':'+NEXT[a.status][1]):''}</div>`;
+ if(a.status==='Scheduled')h+=(a.date===TODAY?act('Check in','checkin',a.id,'sm pri'):'')+act('Reschedule','reschedule',a.id)+act('Cancel','apptStatus',a.id+':Cancelled')+(a.date<=TODAY?act('No-show','apptStatus',a.id+':No-show'):'');
+ else if(NEXT[a.status])h+=act(NEXT[a.status][0],'apptStatus',a.id+':'+NEXT[a.status][1],'sm pri');
+ return`<div class="row">${h}</div>`;
+}
+const clinicianOwn=a=>a.provider===me().staffId;
+function slots(provider,date,ignore){
+ const s=byId(DB.staff,provider);if(!s||!date)return[];
+ const wd=weekday(date),days={'Mon–Fri':[1,2,3,4,5],'Mon–Sat':[1,2,3,4,5,6],'Mon, Wed, Fri':[1,3,5],'Tue, Thu':[2,4]}[s.days]||[];
+ if(!days.includes(wd)||date<TODAY)return[];
+ const mins=x=>+x.slice(0,2)*60+ +x.slice(3),out=[];
+ const from=Math.max(mins(s.start),mins(DB.settings.open)),to=Math.min(mins(s.end),mins(DB.settings.close));
+ for(let m=from;m+ +DB.settings.slot<=to;m+=+DB.settings.slot){const v=pad(Math.floor(m/60))+':'+pad(m%60);
+  if(!DB.appts.some(a=>a.id!==ignore&&a.provider===provider&&a.date===date&&a.time===v&&!['Cancelled','No-show'].includes(a.status)))out.push(v)}
+ return out;
+}
+function apptForm(preset={},old){
+ if(!can('appointments','w'))return deny('appointments');
+ const v=old||preset;
+ const fields=[F('patient','Patient','patient',req),F('dept','Department','select',{req:true,opts:DEPTS}),F('provider','Provider','staff',{req:true,roles:['psychiatrist','psychologist','counselor']}),F('type','Appointment type','select',{req:true,opts:APPT_TYPES}),F('date','Date','date',{req:true,def:TODAY}),F('time','Available time','select',{req:true,opts:()=>[]}),ta('notes','Administrative notes',false)];
+ formModal(t(old?'Reschedule appointment':'Book appointment'),fields,v,out=>{
+  if(!slots(out.provider,out.date,old?.id).includes(out.time))return{time:t('That time is not available')};
+  if(DB.appts.some(a=>a.id!==old?.id&&a.patient===out.patient&&a.date===out.date&&a.time===out.time&&a.status!=='Cancelled'))return{time:t('The patient already has an appointment at this time')};
+  confirmBox(t('Confirm booking?'),`${pname(out.patient)} · ${sname(out.provider)} · ${fmtDate(out.date)} ${out.time}`,()=>{
+   if(old){Object.assign(old,out,{status:'Scheduled',queue:'',checkin:''});log('Rescheduled appointment',old.id)}
+   else{const a=Object.assign({id:nextId(DB.appts,'APT'),status:'Scheduled',queue:'',checkin:''},out);DB.appts.push(a);log('Booked appointment',a.id)}
+   save();closeModal();toast(t(old?'Appointment rescheduled':'Appointment booked'));render()});
+ },{ok:t('Continue'),note:t('Administrative notes only. Do not record clinical information here.'),wire:form=>{
+   const fill=()=>{const list=slots(form.provider.value,form.date.value,old?.id),cur=form.time.value||v.time;
+    form.time.innerHTML=`<option value="">${t(list.length?'Select…':'No available times')}</option>`+list.map(s=>`<option ${s===cur?'selected':''}>${s}</option>`).join('')};
+   form.provider.onchange=form.date.onchange=fill;fill()}});
+}
+function setStatus(id,status){
+ const a=byId(DB.appts,id);if(!a||!(can('appointments','w')||clinicianOwn(a)))return deny('appointments');
+ const go=()=>{a.status=status;log('Appointment status: '+status,id);save();toast(t('Status updated'));closeModal();render()};
+ ['Cancelled','No-show'].includes(status)?confirmBox(t(status==='Cancelled'?'Cancel appointment?':'Mark as no-show?'),`${pname(a.patient)} · ${fmtDate(a.date)} ${a.time}`,go,true):go();
+}
+function checkIn(id){
+ const a=byId(DB.appts,id);if(!a||!can('appointments','w'))return deny('reception');
+ confirmBox(t('Check in patient?'),`${pname(a.patient)} · ${a.time}`,()=>{a.status='Arrived';a.queue=Math.max(0,...todays().map(x=>+x.queue||0))+1;const n=new Date();a.checkin=pad(n.getHours())+':'+pad(n.getMinutes());log('Checked in patient',id);save();toast(t('Patient checked in. Queue number {n}',{n:a.queue}));render()});
+}
+function apptView(id){
+ const a=byId(DB.appts,id);
+ const hist=DB.appts.filter(x=>x.patient===a.patient&&x.id!==id&&x.date<=TODAY).slice(-4).reverse();
+ modal(`<h2>${t('Appointment')} · ${id}</h2>${kv([['Patient',esc(pname(a.patient)+' · '+a.patient)],['Provider',esc(sname(a.provider))],['Department',t(a.dept)],['Appointment type',t(a.type)],['Date',fmtDate(a.date)],['Appointment time',a.time],['Status',badge(a.status)],['Administrative notes',esc(a.notes)]])}<h2 style="margin-top:16px">${t('Appointment history')}</h2>${hist.length?`<ul>${hist.map(h=>`<li>${fmtDate(h.date)} ${h.time} · ${t(h.type)} · ${badge(h.status)}</li>`).join('')}</ul>`:`<p>${t('No records yet')}</p>`}<div class="actions"><button class="btn" data-x>${t('Close')}</button></div>`);
+ $('#modal [data-x]').onclick=closeModal;
+}
+let calView='week',calDate=TODAY,calProv='';
+function calendar(){
+ const list=d=>DB.appts.filter(a=>a.date===d&&a.status!=='Cancelled'&&(!calProv||a.provider===calProv)).sort((a,b)=>a.time.localeCompare(b.time));
+ const ev=a=>`<button class="ev" data-act="apptView" data-arg="${a.id}" title="${esc(t(a.type)+' · '+t(a.status))}"><b>${a.time}</b> ${esc(pname(a.patient))}<br>${esc(t(a.status))}</button>`;
+ const dow=d=>DAYS[LANG][weekday(d)];
+ let body;
+ if(calView==='day'){const l=list(calDate);body=l.length?`<div class="tablewrap"><table><tbody>${l.map(a=>`<tr><td><b>${a.time}</b></td><td>${esc(pname(a.patient))}</td><td>${t(a.type)}</td><td>${esc(sname(a.provider))}</td><td>${badge(a.status)}</td><td>${apptActions(a)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${t('No appointments on this day')}</div>`}
+ else{let start,n;
+  if(calView==='week'){start=addDays(calDate,-((weekday(calDate)+6)%7));n=7}
+  else{const first=calDate.slice(0,8)+'01';start=addDays(first,-((weekday(first)+6)%7));n=42}
+  const days=Array.from({length:n},(_,i)=>addDays(start,i));
+  body=`<div class="tablewrap"><div class="cal">${days.slice(0,7).map(d=>`<div class="dh">${dow(d)}</div>`).join('')}${days.map(d=>{const l=list(d),max=calView==='month'?3:30;return`<div class="${d===TODAY?'today ':''}${calView==='month'&&d.slice(0,7)!==calDate.slice(0,7)?'off':''}"><button class="btn sm" data-act="calDay" data-arg="${d}">${+d.slice(8)}</button>${l.slice(0,max).map(ev).join('')}${l.length>max?`<small>+${l.length-max}</small>`:''}</div>`}).join('')}</div></div>`}
+ AFTER.push(()=>{const s=$('#calProv');if(s)s.onchange=()=>{calProv=s.value;render()}});
+ return card(`${MONTHS[LANG][+calDate.slice(5,7)-1]} ${calDate.slice(0,4)}${calView==='day'?' · '+fmtDate(calDate):''}`,body,`<div class="row">${['day','week','month'].map(v=>btn(t({day:'Daily',week:'Weekly',month:'Monthly'}[v]),'calView','sm'+(calView===v?' pri':''),v)).join('')}${btn('‹','calMove','sm','-1')}${btn(t('Today'),'calMove','sm','0')}${btn('›','calMove','sm','1')}<select id="calProv" aria-label="${t('Provider')}"><option value="">${t('All providers')}</option>${DB.staff.filter(s=>['psychiatrist','psychologist','counselor'].includes(s.role)).map(s=>`<option value="${s.id}" ${calProv===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>`);
+}
+PAGES.appointments=()=>{const m=DB.appts.filter(a=>a.date.slice(0,7)===TODAY.slice(0,7));
+ return pageHead(t('Appointments'),t('Calendar, provider schedules and booking'),can('appointments','w')?btn(icon('plus')+t('Book appointment'),'book','pri'):'')
+ +`<div class="grid g4">${stat('appointments',"Today's appointments",todays().length)}${stat('appointments','Upcoming appointments',DB.appts.filter(a=>a.date>TODAY&&a.status==='Scheduled').length)}${stat('reception','Completed this month',m.filter(a=>a.status==='Completed').length)}${stat('notifications','Missed this month',m.filter(a=>a.status==='No-show').length)}</div>`
+ +tabs('appt',[['cal','Calendar',true,calendar],['list','All appointments',true,()=>card(t('Appointments'),apptTable('allappt',()=>true))],
+ ['sched','Provider schedules',true,()=>card(t('Provider schedules'),table('sched',[{l:'Provider',text:s=>s.name},{l:'Role',text:s=>t(ROLES[s.role])},{l:'Working days',text:s=>s.days},{l:'Hours',text:s=>`${s.start}–${s.end}`},{l:'Booked today',text:s=>todays().filter(a=>a.provider===s.id&&a.status!=='Cancelled').length}],()=>DB.staff.filter(s=>['psychiatrist','psychologist','counselor'].includes(s.role))))]]);
+};
+
+/* ---------- dashboards ---------- */
+function notifList(){
+ const n=[];const add=(id,cat,res,text,href)=>{if(can(res))n.push({id,cat,text,href})};
+ const up=todays().filter(a=>a.status==='Scheduled').length;
+ if(up)add('up'+up,'Appointments','appointments',t('{n} appointments still to arrive today',{n:up}),'#/appointments');
+ const ch=DB.appts.filter(a=>a.status==='Cancelled'&&a.date>=TODAY).length;
+ if(ch)add('ch'+ch,'Appointment changes','appointments',t('{n} upcoming appointments were cancelled',{n:ch}),'#/appointments');
+ const due=DB.invoices.filter(i=>balance(i)>0).length;
+ if(due)add('pay'+due,'Payments','billing',t('{n} invoices have an outstanding balance',{n:due}),'#/billing');
+ if(lowStock().length)add('stk'+lowStock().length,'Medication stock','inventory',t('{n} medication stock items need attention',{n:lowStock().length}),'#/medication');
+ add('bed'+openBeds(),'Bed availability','inpatient',t('{n} beds are available',{n:openBeds()}),'#/inpatient');
+ const unsigned=['assessments','plans','relapse'].flatMap(k=>can(ENT[k].res,'w')?DB[k]:[]).filter(r=>r.status==='Draft').length;
+ if(unsigned)n.push({id:'dr'+unsigned,cat:'Administrative tasks',text:t('{n} records are waiting for signature',{n:unsigned}),href:'#/plans'});
+ const b=DB.settings.lastBackup;if(can('settings','w')&&b.slice(0,10)!==TODAY)n.push({id:'bk'+TODAY,cat:'System',text:t('No backup has been taken today'),href:'#/settings'});
+ return n;
+}
+const miniNotes=()=>{const l=notifList();return l.length?l.slice(0,5).map(n=>`<div class="note"><a href="${n.href}">${esc(n.text)}</a></div>`).join(''):`<div class="empty">${t('No records yet')}</div>`};
+PAGES.dashboard=()=>{
+ const role=me().role;if(role==='reception')return PAGES.reception();
+ const M=months(),lab=M.map(mLabel),td=todays();
+ const newM=DB.patients.filter(p=>p.registered.slice(0,7)===TODAY.slice(0,7)).length;
+ const quick=(can('patients','w')?btn(icon('plus')+t('Register patient'),'register','pri'):'')+(can('appointments','w')?btn(t('Book appointment'),'book'):'');
+ const clinician=CLINICIANS.includes(role),mine=td.filter(a=>a.provider===me().staffId);
+ let h=pageHead(t(role==='admin'?'Clinic administration dashboard':'{x} dashboard',{x:t(ROLES[role])}),t('Welcome, {x}',{x:me().name}),quick);
+ const stats=[['patients','Total registered patients',DB.patients.length,'#/patients','patients'],['patients','Active patients',DB.patients.filter(p=>p.status==='Active').length,'#/patients','patients'],['appointments',"Today's appointments",td.length,'#/appointments','appointments'],['inpatient','Currently admitted',DB.admissions.filter(a=>a.status==='Admitted').length,'#/inpatient','inpatient'],['inpatient','Available beds',openBeds(),'#/inpatient','inpatient'],['billing','Pending payments',money(DB.invoices.reduce((s,i)=>s+balance(i),0)),'#/billing','billing'],['therapy','Completed therapy sessions',DB.sessions.filter(s=>s.status==='Completed').length,'#/therapy',can('therapy')?'therapy':'reports'],['plus','New registrations this month',newM,'#/patients','patients']];
+ h+=`<div class="grid g4">${stats.filter(s=>can(s[4])).map(s=>stat(s[0],s[1],s[2],can(s[3].slice(2))?s[3]:'')).join('')}</div>`;
+ const charts=[];const ch=(title,body)=>charts.push(card(t(title),body));
+ if(can('reports')||role==='admin')ch('Patient registration trends',barChart(lab,[{name:t('Registrations'),color:'var(--primary)',data:M.map(m=>DB.patients.filter(p=>p.registered.startsWith(m)).length)}]));
+ if(can('billing')&&can('reports'))ch('Monthly revenue',barChart(lab,[{name:t('Revenue'),color:'var(--teal)',data:M.map(m=>DB.payments.filter(p=>p.date.startsWith(m)).reduce((s,p)=>s+(p.kind==='Refund'?-p.amount:p.amount),0))}]));
+ if(can('appointments'))ch('Appointment statistics (last 30 days)',barChart(['Completed','Cancelled','No-show'].map(t),[{name:t('Appointments'),color:'var(--primary)',data:countBy(DB.appts.filter(a=>a.date<=TODAY),'status',['Completed','Cancelled','No-show'])}]));
+ if(can('inpatient'))ch('Admissions and discharges',barChart(lab,[{name:t('Admissions'),color:'var(--primary)',data:M.map(m=>DB.admissions.filter(a=>a.admitted.startsWith(m)).length)},{name:t('Discharges'),color:'var(--teal)',data:M.map(m=>DB.admissions.filter(a=>a.discharged.startsWith(m)).length)}]));
+ if(can('rehab')||role==='admin'){const pr=['Alcohol recovery program','Substance use recovery program','Outpatient recovery program'];ch('Physiotherapy program participation',barChart([t('Alcohol'),t('Substance use'),t('Outpatient')],[{name:t('Participants'),color:'var(--teal)',data:countBy(DB.rehab.filter(r=>r.status==='Active'),'program',pr)}]))}
+ if(can('rehab')||role==='admin')ch('Treatment milestones (count)',barChart(['Completed','Pending','Missed'].map(t),[{name:t('Milestones'),color:'var(--primary)',data:countBy(DB.milestones,'done',['Completed','Pending','Missed'])}])+`<small>${t('Counts of planned activities. Not a measure of clinical outcome.')}</small>`);
+ h+=`<div class="grid g2">${charts.join('')}</div>`;
+ const rows=(items)=>items.length?`<div class="tablewrap"><table><tbody>${items.join('')}</tbody></table></div>`:`<div class="empty">${t('No records yet')}</div>`;
+ const sec=[];
+ if(can('appointments')){const l=clinician&&mine.length?mine:td;
+  sec.push(card(t(clinician&&mine.length?'My appointments today':"Today's appointments"),rows(l.slice(0,7).map(a=>`<tr><td>${a.time}</td><td>${esc(pname(a.patient))}</td><td>${badge(a.status)}</td></tr>`))));
+  sec.push(card(t('Upcoming appointments'),rows(DB.appts.filter(a=>a.date>TODAY&&a.status==='Scheduled').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,6).map(a=>`<tr><td>${fmtDate(a.date)} ${a.time}</td><td>${esc(pname(a.patient))}</td></tr>`))))}
+ sec.push(card(t('Recent patient registrations'),rows(DB.patients.slice().sort((a,b)=>b.registered.localeCompare(a.registered)).slice(0,6).map(p=>`<tr><td><a href="#/patient/${p.id}">${esc(p.name)}</a></td><td>${fmtDate(p.registered)}</td></tr>`))));
+ sec.push(card(t('Notifications and pending tasks'),miniNotes()));
+ sec.push(card(t('Recent activities'),rows(DB.audit.filter(a=>can('audit')||a.user===me().name).slice(-6).reverse().map(a=>`<tr><td>${esc(a.at.slice(11))}</td><td>${esc(a.user)}</td><td>${esc(auditText(a.action))}</td></tr>`))));
+ return h+`<div class="grid g3">${sec.join('')}</div>`;
+};
+PAGES.reception=()=>{
+ const td=todays(),c=s=>td.filter(a=>s.includes(a.status)).length;
+ const q=(l,a,i)=>btn(icon(i)+t(l),a,a==='register'?'pri':'');
+ return pageHead(t('Reception desk'),t('Arrivals, queue, bookings and payments'))
+ +`<div class="grid g4">${stat('appointments',"Today's appointments",td.length)}${stat('reception','Checked in',td.filter(a=>a.checkin).length)}${stat('patients','Waiting patients',c(['Arrived','Waiting']))}${stat('plus','New registrations today',DB.patients.filter(p=>p.registered===TODAY).length)}${stat('lock','Cancelled',c(['Cancelled']))}${stat('notifications','Missed',c(['No-show']))}</div>`
+ +card(t('Quick actions'),`<div class="row">${q('Register new patient','register','plus')}${q('Search existing patient','focusSearch','patients')}${q('Book appointment','book','appointments')}${q('Reschedule appointment','pickReschedule','appointments')}${q('Cancel appointment','pickCancel','lock')}${q('Check in patient','pickCheckin','reception')}${q('Manage waiting queue','toQueue','therapy')}${q('Generate payment receipt','pickReceipt','billing')}</div>`)
+ +`<div style="height:14px"></div><div id="queue">${card(t('Waiting queue'),apptTable('queue',a=>a.date===TODAY))}</div>`;
+};
+function pick(title,list,fn){
+ if(!list.length)return toast(t('Nothing is available for this action'),true);
+ formModal(t(title),[F('id','Select record','select',{req:true,opts:()=>list})],{},v=>{closeModal();fn(v.id)},{ok:t('Continue')});
+}
+const apptOpts=f=>DB.appts.filter(f).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(a=>[a.id,`${fmtDate(a.date)} ${a.time} · ${pname(a.patient)}`]);
+
+/* ---------- patients ---------- */
+const PFIELDS=[F('s1','Personal information','section'),F('name','Full name','text',req),F('dob','Date of birth','date',{req:true,past:true}),F('gender','Gender','select',{req:true,opts:['Female','Male']}),F('phone','Phone number','tel',req),F('email','Email','email'),F('address','Address','text',req),F('emergency','Emergency contact','text',req),F('lang','Preferred language','select',{req:true,opts:['English','Amharic','Afaan Oromo']}),F('s2','Administrative information','section'),F('registered','Registration date','date',{req:true,past:true,def:TODAY}),F('category','Patient category','select',{req:true,opts:['Outpatient','Inpatient','Day program']}),F('referral','Referral source','select',{req:true,opts:['Self','Family','Physician','Hospital','Community organization']}),F('provider','Assigned provider','staff',{req:true,roles:['psychiatrist','psychologist','counselor']})];
+function patientForm(id){
+ if(!can('patients','w'))return deny('patients');
+ const old=id&&byId(DB.patients,id);
+ const fields=old?PFIELDS:PFIELDS.concat([F('s3','Consent and privacy','section'),F('consent','Patient (or legal guardian) consents to registration and care','checkbox',req),F('privacy','Privacy notice has been explained and acknowledged','checkbox',req)]);
+ formModal(t(old?'Edit patient information':'Register new patient'),fields,old||{},v=>{
+  const commit=()=>{let p=old;if(old)Object.assign(old,v);else{p=Object.assign({id:nextId(DB.patients,'MC'),status:'Active',consentDate:TODAY},v);DB.patients.push(p)}
+   log(old?'Updated patient':'Registered patient',p.id);save();closeModal();toast(t(old?'Saved successfully':'Patient registered: {x}',{x:p.id}));location.hash='#/patient/'+p.id;render()};
+  const dup=!old&&DB.patients.find(p=>p.dob===v.dob&&p.name.toLowerCase()===v.name.toLowerCase()||p.phone===v.phone);
+  dup?confirmBox(t('Possible duplicate record'),`${dup.name} · ${dup.id}. ${t('Register anyway?')}`,commit,true):commit();
+ },{note:old?'':t('Patient ID is generated automatically.')});
+}
+PAGES.patients=()=>{
+ const P=DB.patients,cols=[{l:'Patient ID',text:p=>p.id},{l:'Patient name',text:p=>p.name,html:p=>`<a href="#/patient/${p.id}">${esc(p.name)}</a>`},{l:'Age / date of birth',text:p=>`${age(p.dob)} · ${fmtDate(p.dob)}`},{l:'Gender',text:p=>t(p.gender)},{l:'Phone number',text:p=>p.phone},{l:'Patient category',text:p=>t(p.category)},{l:'Registration date',text:p=>fmtDate(p.registered)},{l:'Status',text:p=>t(p.status),html:p=>badge(p.status)},
+  {l:'Actions',html:p=>`<div class="row"><a class="btn sm" href="#/patient/${p.id}">${t('View')}</a>${can('patients','w')?act('Edit','editPatient',p.id)+(p.status!=='Archived'?act('Archive','archive',p.id):act('Restore','restore',p.id)):''}</div>`}];
+ return pageHead(t('Patients'),t('Registration and administrative records'),can('patients','w')?btn(icon('plus')+t('Register new patient'),'register','pri'):'')
+ +`<div class="grid g4">${stat('patients','Total registered patients',P.length)}${stat('patients','Active patients',P.filter(p=>p.status==='Active').length)}${stat('inpatient','Inpatient',P.filter(p=>p.category==='Inpatient').length)}${stat('documents','Archived',P.filter(p=>p.status==='Archived').length)}</div>`
+ +card(t('Patient list'),table('patients',cols,()=>P,{filter:{l:'Status',get:p=>p.status,opts:['Active','Inactive','Archived']},size:10}));
+};
+function invoiceTable(tid,filter){
+ const full=me().role!=='reception';
+ const cols=[{l:'Invoice',text:i=>i.id,html:i=>`<a href="#/invoice/${i.id}">${i.id}</a>`},{l:'Patient',text:i=>pname(i.patient)+' '+i.patient,html:i=>esc(pname(i.patient))},{l:'Charge type',text:i=>t(full?i.category:'Clinic services')},{l:'Date',text:i=>fmtDate(i.date)},{l:'Amount',text:i=>money(i.amount-i.discount)},{l:'Balance',text:i=>money(balance(i))},{l:'Status',text:i=>t(invStatus(i)),html:i=>badge(invStatus(i))},
+  {l:'Actions',html:i=>`<div class="row"><a class="btn sm" href="#/invoice/${i.id}">${t('View')}</a>${can('billing','w')&&balance(i)>0?act('Record payment','pay',i.id,'sm pri'):''}</div>`}];
+ return table(tid,cols,()=>DB.invoices.filter(filter||(()=>true)).slice().sort((a,b)=>b.date.localeCompare(a.date)),{filter:{l:'Status',get:invStatus,opts:['Paid','Partial','Unpaid','Cancelled']}});
+}
+function docTable(tid,filter){
+ return table(tid,[{l:'Document',text:d=>d.name},{l:'Category',text:d=>t(d.category)},{l:'Patient',text:d=>pname(d.patient)+' '+d.patient,html:d=>esc(pname(d.patient))},{l:'Date',text:d=>fmtDate(d.date)},{l:'Status',text:d=>t(d.status),html:d=>badge(d.status)},{l:'Actions',html:d=>`<div class="row">${act('Preview','docView',d.id)}${act('Download','docGet',d.id)}${can('documents','w')?act('Edit','docEdit',d.id)+(d.status==='Active'?act('Archive','docArchive',d.id):''):''}</div>`}],()=>DB.documents.filter(d=>docAllowed(d)&&(!filter||filter(d))),{filter:{l:'Category',get:d=>d.category,opts:DOC_CATS.filter(c=>docAllowed({category:c}))}});
+}
+const DOC_CATS=['Consent form','Clinical document','Referral letter','Discharge summary','Administrative document'];
+const CLIN_DOCS=['Clinical document','Referral letter','Discharge summary'];
+const docAllowed=d=>can('documents')&&(!CLIN_DOCS.includes(d.category)||can('psychiatry')||can('rehab'));
+const entSection=(key,pid)=>card(t(ENT[key].title),entTable(key,r=>r.patient===pid,key+pid),addBtn(key,pid));
+PAGES.patient=id=>{
+ const p=byId(DB.patients,id);if(!p)return`<div class="card empty">${t('Record not found')}</div>`;
+ log('Viewed patient profile',id);save();
+ const mine=x=>x.patient===id,ent=(...k)=>()=>k.filter(x=>can(ENT[x].res)).map(x=>entSection(x,id)).join('<div style="height:14px"></div>');
+ const any=(...r)=>r.some(x=>can(x));
+ return pageHead(p.name,`${p.id} · ${age(p.dob)} · ${t(p.gender)}`,`${can('patients','w')?btn(t('Edit'),'editPatient','',id):''}${can('appointments','w')?btn(t('Book appointment'),'book','pri',id):''}`)
+ +(CLINICAL.some(x=>can(x))?'':`<div class="note">${icon('lock')} ${t('Clinical information is restricted for your role.')}</div>`)
+ +tabs('patient',[
+  ['over','Overview',true,()=>{const nx=DB.appts.filter(a=>mine(a)&&a.date>=TODAY&&a.status==='Scheduled').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+   return`<div class="grid g2">${card(t('Overview'),kv([['Status',badge(p.status)],['Patient category',t(p.category)],['Assigned provider',esc(sname(p.provider))],['Next appointment',nx?`${fmtDate(nx.date)} ${nx.time}`:t('None booked')],...(can('billing')?[['Outstanding balance',money(DB.invoices.filter(mine).reduce((s,i)=>s+balance(i),0))]]:[])]))}${card(t('Consent and privacy'),kv([['Consent to care',badge(p.consent?'Signed':'Withdrawn')],['Privacy notice',badge(p.privacy?'Signed':'Pending')],['Recorded on',fmtDate(p.consentDate||p.registered)]]),can('patients','w')?btn(t(p.consent?'Record withdrawal':'Record consent'),'consent','sm',id):'')}</div>`}],
+  ['personal','Personal information',true,()=>card(t('Personal information'),kv(PFIELDS.filter(f=>f.type!=='section').map(f=>[f.l,f.k==='provider'?esc(sname(p.provider)):f.type==='date'?fmtDate(p[f.k]):f.type==='select'?t(p[f.k]):esc(p[f.k])])))],
+  ['appts','Appointments',can('appointments'),()=>card(t('Appointments'),apptTable('pa'+id,mine))],
+  ['clin','Clinical records',any('psychiatry','diagnosis'),ent('notes','diagnoses','risks','discharges')],
+  ['psy','Clinical assessments',can('psychiatry'),ent('assessments')],
+  ['reh','Physiotherapy history',can('rehab'),ent('rehab','milestones','relapse','aftercare')],
+  ['plan','Treatment Plans',can('plans'),ent('plans')],
+  ['ses','Treatment Sessions',can('therapy'),ent('sessions')],
+  ['med','Medication records',can('medication'),ent('prescriptions')],
+  ['bill','Billing',can('billing'),()=>card(t('Billing'),invoiceTable('pi'+id,mine),can('billing','w')?btn(t('Create invoice'),'invoice','sm pri',id):'')],
+  ['docs','Documents',can('documents'),()=>card(t('Documents'),docTable('pd'+id,mine),can('documents','w')?btn(t('Upload document'),'docAdd','sm pri',id):'')],
+  ['act','Activity history',true,()=>card(t('Activity history'),auditTable('ph'+id,a=>a.target===id&&(can('audit')||a.user===me().name)))]
+ ]);
+};
+
+/* ---------- clinical modules ---------- */
+const modPage=(title,sub,stats,key,list)=>pageHead(t(title),t(sub),addBtn(key))+`<div class="grid g4">${stats}</div>`+tabs(title,list);
+const entTab=k=>[k,ENT[k].title,can(ENT[k].res),()=>card(t(ENT[k].title),entTable(k),addBtn(k))];
+const drafts=(...k)=>k.filter(x=>can(ENT[x].res)).flatMap(x=>DB[x]).filter(r=>r.status==='Draft').length;
+PAGES.psychiatry=()=>modPage('Consultations','Clinician-authored records. The system does not diagnose or recommend medication.',
+ stat('psychiatry','Assessments',DB.assessments.length)+stat('documents','Unsigned drafts',drafts('assessments','diagnoses','notes','risks','discharges'))+stat('notifications','Risk reviews due within 7 days',DB.risks.filter(r=>r.review<=addDays(TODAY,7)).length)+stat('plans','Treatment plans',DB.plans.length),
+ 'assessments',['assessments','diagnoses','notes','risks','plans','discharges'].map(entTab).concat([['hist','Clinical history',true,()=>card(t('Clinical history'),table('chist',[{l:'Date',text:r=>fmtDate(r.date)},{l:'Patient',text:r=>pname(r.patient)+' '+r.patient,html:r=>`<a href="#/patient/${r.patient}">${esc(pname(r.patient))}</a>`},{l:'Record type',text:r=>t(r._t)},{l:'Clinician',text:r=>sname(r.author)},{l:'Record state',text:r=>t(r.status),html:r=>badge(r.status)},{l:'Actions',html:r=>act('View','view',r._k+':'+r.id)}],()=>['assessments','diagnoses','notes','risks','plans','discharges'].filter(k=>can(ENT[k].res)).flatMap(k=>DB[k].map(r=>Object.assign({},r,{_k:k,_t:r.kind||ENT[k].title}))).sort((a,b)=>b.date.localeCompare(a.date))))]]));
+PAGES.rehab=()=>modPage('Physiotherapy','Admissions, recovery plans, counseling, group therapy and aftercare',
+ stat('rehab','Active programs',DB.rehab.filter(r=>r.status==='Active').length)+stat('therapy','Upcoming sessions',DB.sessions.filter(s=>s.date>=TODAY&&s.status==='Scheduled').length)+stat('plans','Milestones completed',DB.milestones.filter(m=>m.done==='Completed').length)+stat('inpatient','Currently admitted',DB.admissions.filter(a=>a.status==='Admitted').length),
+ 'rehab',[['prog','Recovery programs',true,()=>card(t('Physiotherapy patients'),table('rprog',[{l:'Patient',text:r=>pname(r.patient)+' '+r.patient,html:r=>`<a href="#/rehabp/${r.id}">${esc(pname(r.patient))}</a>`},{l:'Program',text:r=>t(r.program)},{l:'Program start date',text:r=>fmtDate(r.admitted)},{l:'Assigned counselor',text:r=>sname(r.counselor)},{l:'Status',text:r=>t(r.status),html:r=>badge(r.status)},{l:'Actions',html:r=>`<div class="row"><a class="btn sm" href="#/rehabp/${r.id}">${t('Profile')}</a>${can('rehab','w')?act('Edit','edit','rehab:'+r.id):''}</div>`}],()=>DB.rehab,{filter:{l:'Status',get:r=>r.status,opts:['Active','Completed','Withdrawn']}}),addBtn('rehab'))],
+  entTab('milestones'),['ses','Procedures and follow-up',can('therapy'),()=>card(t('Treatment Sessions'),entTable('sessions'),addBtn('sessions'))],entTab('relapse'),entTab('aftercare'),
+  ['adm','Admission management',can('inpatient'),()=>card(t('Admissions'),admTable('radm'),can('inpatient','w')?btn(t('Admit patient'),'admit','sm pri'):'')]]);
+PAGES.rehabp=id=>{
+ const r=byId(DB.rehab,id);if(!r)return`<div class="card empty">${t('Record not found')}</div>`;
+ log('Viewed rehabilitation profile',r.patient);save();
+ const ms=DB.milestones.filter(m=>m.patient===r.patient).sort((a,b)=>a.due.localeCompare(b.due)),ss=DB.sessions.filter(s=>s.patient===r.patient).sort((a,b)=>a.date.localeCompare(b.date)),af=DB.aftercare.filter(a=>a.patient===r.patient),dc=DB.admissions.find(a=>a.patient===r.patient&&a.discharged);
+ const list=l=>l.length?`<ul>${l.map(s=>`<li>${fmtDate(s.date)} ${s.time} · ${t(s.kind)} · ${esc(sname(s.therapist))}</li>`).join('')}</ul>`:`<p>${t('No records yet')}</p>`;
+ return pageHead(pname(r.patient),`${r.id} · ${t(r.program)}`,`<a class="btn" href="#/patient/${r.patient}">${t('Patient profile')}</a>${can('rehab','w')?btn(t('Edit'),'edit','','rehab:'+id):''}`)
+ +`<div class="grid g2">${card(t('Program information'),kv([['Program',t(r.program)],['Program start date',fmtDate(r.admitted)],['Assigned counselor',esc(sname(r.counselor))],['Status',badge(r.status)],['Recovery plan',esc(r.goals)]]))}
+ ${card(t('Recovery timeline'),ms.length?`<ol class="timeline">${ms.map(m=>`<li class="${m.done==='Completed'?'done':''}"><b>${esc(t(m.title))}</b><br><small>${fmtDate(m.due)}</small> ${badge(m.done)}</li>`).join('')}</ol>`:`<p>${t('No records yet')}</p>`,addBtn('milestones',r.patient))}
+ ${card(t('Completed sessions'),list(ss.filter(s=>s.status==='Completed').slice(-6)))}${card(t('Upcoming sessions'),list(ss.filter(s=>s.status==='Scheduled'&&s.date>=TODAY)),addBtn('sessions',r.patient))}
+ ${card(t('Progress documentation'),ss.filter(s=>s.note).slice(-4).map(s=>`<div class="note"><b>${fmtDate(s.date)}</b> ${esc(s.note)}</div>`).join('')||`<p>${t('No records yet')}</p>`)}
+ ${card(t('Discharge information'),kv([['Discharge date',dc?fmtDate(dc.discharged):t('Not discharged')],['Aftercare plan',esc(af.at(-1)?.plan)],['Next contact date',af.length?fmtDate(af.at(-1).next):'']]),addBtn('aftercare',r.patient))}</div>`;
+};
+PAGES.plans=()=>modPage('Treatment Plans','Goals, interventions and review dates',stat('plans','Treatment plans',DB.plans.length)+stat('documents','Unsigned drafts',drafts('plans'))+stat('notifications','Reviews due within 7 days',DB.plans.filter(p=>p.review<=addDays(TODAY,7)).length),'plans',[entTab('plans')]);
+PAGES.therapy=()=>modPage('Treatment Sessions','Individual and group sessions',stat('therapy',"Today's sessions",DB.sessions.filter(s=>s.date===TODAY).length)+stat('therapy','Upcoming sessions',DB.sessions.filter(s=>s.date>TODAY&&s.status==='Scheduled').length)+stat('reception','Completed therapy sessions',DB.sessions.filter(s=>s.status==='Completed').length),'sessions',[entTab('sessions')]);
+PAGES.medication=()=>{
+ const due=DB.prescriptions.filter(r=>r.status==='Active'&&r.start<=TODAY).sort((a,b)=>a.time.localeCompare(b.time)),given=r=>DB.admini.find(a=>a.rx===r.id&&a.date===TODAY);
+ return pageHead(t('Medication'),t('Prescriptions, administration records and inventory'),addBtn(can('prescribing','w')?'prescriptions':'stock'))
+ +`<div class="grid g4">${can('medication')?stat('medication','Active prescriptions',due.length)+stat('appointments','Doses not yet recorded today',due.filter(r=>!given(r)).length):''}${can('inventory')?stat('notifications','Stock items needing attention',lowStock().length):''}</div>`
+ +(lowStock().length&&can('inventory')?`<div class="note warn">${lowStock().map(m=>`${esc(m.name)}: ${t(stockState(m))}`).join(' · ')}</div>`:'')
+ +tabs('med',[
+ ['sched','Administration schedule',can('medication'),()=>card(t('Administration schedule'),table('mar',[{l:'Administration time',text:r=>r.time},{l:'Patient',text:r=>pname(r.patient)+' '+r.patient,html:r=>esc(pname(r.patient))},{l:'Medication',text:r=>r.medicine},{l:'Dosage',text:r=>r.dose},{l:'Status',text:r=>t(given(r)?.result||'Pending'),html:r=>badge(given(r)?.result||'Pending')},{l:'Actions',html:r=>!given(r)&&can('medication','w')?act('Record administration','give',r.id,'sm pri'):given(r)?esc(`${given(r).time} · ${sname(given(r).nurse)}`):''}],()=>due))],
+ entTab('prescriptions'),
+ ['hist','Medication history',can('medication'),()=>card(t('Medication history'),table('mh',[{l:'Date',text:a=>fmtDate(a.date)+' '+a.time},{l:'Patient',text:a=>pname(a.patient)},{l:'Medication',text:a=>{const r=byId(DB.prescriptions,a.rx);return r.medicine+' '+r.dose}},{l:'Recorded by',text:a=>sname(a.nurse)},{l:'Result',text:a=>t(a.result),html:a=>badge(a.result)},{l:'Note',text:a=>a.note}],()=>DB.admini.slice().reverse()))],
+ ['inv','Medication inventory',can('inventory'),()=>card(t('Medication inventory'),entTable('stock'),addBtn('stock'))]]);
+};
+
+/* ---------- inpatient ---------- */
+function admTable(tid){return table(tid,[{l:'Patient',text:a=>pname(a.patient)+' '+a.patient,html:a=>`<a href="#/patient/${a.patient}">${esc(pname(a.patient))}</a>`},{l:'Bed',text:a=>a.bed},{l:'Admission date',text:a=>fmtDate(a.admitted)},{l:'Discharge date',text:a=>a.discharged?fmtDate(a.discharged):'—'},{l:'Provider',text:a=>sname(a.provider)},{l:'Status',text:a=>t(a.status),html:a=>badge(a.status)},{l:'Actions',html:a=>`<div class="row">${act('View','admView',a.id)}${a.status==='Admitted'&&can('inpatient','w')?act('Transfer','transfer',a.id)+act('Discharge','discharge',a.id):''}</div>`}],()=>DB.admissions.slice().reverse(),{filter:{l:'Status',get:a=>a.status,opts:['Admitted','Discharged']}})}
+const freeBeds=()=>DB.beds.filter(b=>b.status==='Available').map(b=>[b.id,`${t(b.ward)} · ${b.id}`]);
+function admit(bed=''){
+ if(!can('inpatient','w'))return deny('inpatient');
+ const inNow=new Set(DB.admissions.filter(a=>a.status==='Admitted').map(a=>a.patient));
+ formModal(t('Admit patient'),[F('patient','Patient','select',{req:true,opts:()=>DB.patients.filter(p=>p.status==='Active'&&!inNow.has(p.id)).map(p=>[p.id,p.name+' · '+p.id])}),F('bed','Bed','select',{req:true,opts:freeBeds}),F('admitted','Admission date','date',{req:true,def:TODAY,past:true}),F('provider','Assigned provider','staff',{req:true,roles:['psychiatrist','counselor']}),F('reason','Admission type','select',{req:true,opts:['Planned admission','Urgent admission','Transfer from another facility']})],{bed},v=>{
+  const a=Object.assign({id:nextId(DB.admissions,'ADM'),discharged:'',status:'Admitted'},v);DB.admissions.push(a);Object.assign(byId(DB.beds,v.bed),{status:'Occupied',patient:v.patient});byId(DB.patients,v.patient).category='Inpatient';log('Admitted patient',v.patient);save();closeModal();toast(t('Patient admitted'));render()});
+}
+function transfer(id){
+ const a=byId(DB.admissions,id);
+ formModal(t('Transfer patient'),[F('bed','New bed','select',{req:true,opts:freeBeds})],{},v=>confirmBox(t('Transfer patient?'),`${pname(a.patient)}: ${a.bed} → ${v.bed}`,()=>{Object.assign(byId(DB.beds,a.bed),{status:'Cleaning',patient:''});Object.assign(byId(DB.beds,v.bed),{status:'Occupied',patient:a.patient});(a.transfers||(a.transfers=[])).push({date:TODAY,from:a.bed,to:v.bed});a.bed=v.bed;log('Transferred patient',a.patient);save();toast(t('Patient transferred'));render()}));
+}
+function discharge(id){
+ const a=byId(DB.admissions,id);
+ confirmBox(t('Discharge patient?'),`${pname(a.patient)} · ${a.bed}`,()=>{Object.assign(a,{status:'Discharged',discharged:TODAY});Object.assign(byId(DB.beds,a.bed),{status:'Cleaning',patient:''});byId(DB.patients,a.patient).category='Outpatient';log('Discharged patient',a.patient);save();toast(t('Patient discharged'));render()},true);
+}
+function bedView(id){
+ const b=byId(DB.beds,id),a=DB.admissions.find(x=>x.bed===id&&x.status==='Admitted'),w=can('inpatient','w');
+ modal(`<h2>${b.id}</h2>${kv([['Ward',t(b.ward)],['Room',b.room],['Status',badge(b.status)],['Patient',b.patient?esc(pname(b.patient)):'']])}<div class="actions"><button class="btn" data-x>${t('Close')}</button>${!w?'':b.status==='Available'?`<button class="btn" data-s="Maintenance">${t('Set maintenance')}</button><button class="btn pri" data-a>${t('Admit patient')}</button>`:b.status==='Occupied'?`<button class="btn" data-t>${t('Transfer')}</button><button class="btn pri" data-d>${t('Discharge')}</button>`:`<button class="btn pri" data-s="Available">${t('Mark available')}</button>`}</div>`,true);
+ $('#modal [data-x]').onclick=closeModal;
+ $$('#modal [data-s]').forEach(x=>x.onclick=()=>{b.status=x.dataset.s;log('Changed bed status',b.id);save();closeModal();toast(t('Status updated'));render()});
+ const on=(s,f)=>{const e=$('#modal '+s);if(e)e.onclick=()=>{closeModal();f()}};on('[data-a]',()=>admit(id));on('[data-t]',()=>transfer(a.id));on('[data-d]',()=>discharge(a.id));
+}
+function admView(id){const a=byId(DB.admissions,id);
+ modal(`<h2>${id}</h2>${kv([['Patient',esc(pname(a.patient))],['Bed',a.bed],['Admission date',fmtDate(a.admitted)],['Discharge date',a.discharged?fmtDate(a.discharged):''],['Admission type',t(a.reason)],['Provider',esc(sname(a.provider))],['Status',badge(a.status)],['Transfers',(a.transfers||[]).map(x=>`${fmtDate(x.date)}: ${x.from} → ${x.to}`).join('\n')]])}<div class="actions"><button class="btn" data-x>${t('Close')}</button></div>`);$('#modal [data-x]').onclick=closeModal}
+PAGES.inpatient=()=>{const c=s=>DB.beds.filter(b=>b.status===s).length;const wards=[...new Set(DB.beds.map(b=>b.ward))];
+ return pageHead(t('Inpatient Management'),t('Wards, rooms, beds, admissions and discharges'),can('inpatient','w')?btn(icon('plus')+t('Admit patient'),'admit','pri'):'')
+ +`<div class="grid g4">${stat('inpatient','Available beds',c('Available'))}${stat('patients','Occupied',c('Occupied'))}${stat('settings','Cleaning',c('Cleaning'))}${stat('lock','Maintenance',c('Maintenance'))}</div>`
+ +tabs('inp',[['map','Bed map',true,()=>wards.map(w=>card(t(w),`<div class="beds">${DB.beds.filter(b=>b.ward===w).map(b=>`<button class="bed ${b.status}" data-act="bed" data-arg="${b.id}"><b>${b.id}</b><br>${badge(b.status)}<br><small>${b.patient?esc(pname(b.patient)):t('Room')+' '+b.room}</small></button>`).join('')}</div>`)).join('<div style="height:14px"></div>')],['adm','Admission history',true,()=>card(t('Admissions'),admTable('adm'))]]);
+};
+
+/* ---------- staff ---------- */
+PAGES.staff=()=>{const S=DB.staff;
+ return pageHead(t('Staff Management'),t('Profiles, departments, schedules and access'),addBtn('staff'))
+ +`<div class="grid g4">${stat('staff','Staff members',S.length)}${stat('staff','Active accounts',S.filter(s=>s.status==='Active').length)}${stat('psychiatry','Clinicians',S.filter(s=>CLINICIANS.includes(s.role)).length)}</div>`
+ +tabs('staff',[entTab('staff'),['sch','Working schedules',true,()=>card(t('Working schedules'),table('wsch',[{l:'Full name',text:s=>s.name},{l:'Department',text:s=>t(s.dept)},{l:'Working days',text:s=>s.days},{l:'Hours',text:s=>`${s.start}–${s.end}`},{l:'Actions',html:s=>canWriteEnt(ENT.staff)?act('Edit','edit','staff:'+s.id):''}],()=>S))],['perm','Permissions management',can('settings','w'),permMatrix]]);
+};
+function permMatrix(){
+ const roles=Object.keys(ROLES),lockd=(role,res)=>CLINICAL.includes(res)&&!CLINICIANS.includes(role)||res==='settings'&&role==='admin'||res==='prescribing'&&role!=='psychiatrist';
+ AFTER.push(()=>$$('[data-perm]').forEach(s=>s.onchange=()=>{const [role,res]=s.dataset.perm.split(':');confirmBox(t('Change permissions?'),`${t(ROLES[role])} · ${t(RESOURCES[res])}`,()=>{DB.perms[role][res]=s.value||undefined;log('Changed permissions',role+':'+res);save();toast(t('Saved successfully'));render()},true);$('#modal [data-x]').onclick=()=>{closeModal();render()}}));
+ return card(t('Role and permission configuration'),`<div class="note">${t('Clinical permissions cannot be granted to non-clinical roles. Only doctors can prescribe.')}</div><div class="tablewrap"><table><thead><tr><th>${t('Module')}</th>${roles.map(r=>`<th>${t(ROLES[r])}</th>`).join('')}</tr></thead><tbody>${Object.entries(RESOURCES).map(([res,l])=>`<tr><td>${t(l)}</td>${roles.map(r=>`<td>${lockd(r,res)?icon('lock'):`<select data-perm="${r}:${res}" aria-label="${t(ROLES[r])} ${t(l)}">${[['','None'],['r','View'],['w','Edit']].map(([v,x])=>`<option value="${v}" ${(DB.perms[r][res]||'')===v?'selected':''}>${t(x)}</option>`).join('')}</select>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+}
+
+/* ---------- billing ---------- */
+const METHODS=()=>DB.settings.methods.split(',').map(x=>x.trim()).filter(Boolean);
+function invoiceForm(patient=''){
+ if(!can('billing','w')||me().role==='reception')return deny('billing');
+ formModal(t('Create invoice'),[F('patient','Patient','patient',req),F('category','Charge type','select',{req:true,opts:['Consultation','Therapy','Physiotherapy program','Inpatient']}),F('amount','Amount','number',req),F('date','Date','date',{req:true,def:TODAY,past:true})],{patient},v=>{if(!v.amount)return{amount:t('Amount must be greater than zero')};const i=Object.assign({id:nextId(DB.invoices,'INV'),discount:0,discountReason:'',status:'Issued'},v);DB.invoices.push(i);log('Created invoice',i.id);save();closeModal();toast(t('Saved successfully'));render()});
+}
+function payForm(id){
+ if(!can('billing','w'))return deny('billing');const i=byId(DB.invoices,id);
+ formModal(t('Record payment'),[F('amount','Amount','number',req),F('method','Payment method','select',{req:true,opts:METHODS})],{amount:balance(i)},v=>{if(!v.amount||v.amount>balance(i))return{amount:t('Enter an amount up to the outstanding balance')};
+  const p={id:nextId(DB.payments,'PAY'),invoice:id,amount:v.amount,method:v.method,date:TODAY,kind:'Payment',note:''};
+  confirmBox(t('Confirm payment?'),`${pname(i.patient)} · ${money(v.amount)}`,()=>{DB.payments.push(p);log('Recorded payment',p.id);save();toast(t('Payment recorded'));render();receipt(p.id)})},{ok:t('Continue')});
+}
+function adjust(id,kind){
+ if(!can('billauth','w'))return deny('billauth');const i=byId(DB.invoices,id),refund=kind==='refund';
+ formModal(t(refund?'Record refund':'Apply discount'),[F('amount','Amount','number',req),ta('reason','Reason and authorization')],{},v=>{const max=refund?paid(i):balance(i);if(!v.amount||v.amount>max)return{amount:t('Maximum allowed: {x}',{x:max})};
+  confirmBox(t(refund?'Record refund?':'Apply discount?'),money(v.amount),()=>{if(refund)DB.payments.push({id:nextId(DB.payments,'PAY'),invoice:id,amount:v.amount,method:METHODS()[0],date:TODAY,kind:'Refund',note:v.reason});else{i.discount+=v.amount;i.discountReason=v.reason}log(refund?'Recorded refund':'Applied discount',id);save();toast(t('Saved successfully'));render()},true)});
+}
+function receipt(pid){
+ const p=byId(DB.payments,pid),i=byId(DB.invoices,p.invoice),s=DB.settings;
+ modal(`<h2>${esc(s.clinic)}</h2><p>${esc(s.address)} · ${esc(s.phone)}</p><h2>${t(p.kind==='Refund'?'Refund record':'Payment receipt')} · ${p.id}</h2>${kv([['Date',fmtDate(p.date)],['Patient',esc(pname(i.patient)+' · '+i.patient)],['Invoice',i.id],['Charge type',t('Clinic services')],['Amount',money(p.amount)],['Payment method',esc(t(p.method))],['Balance',money(balance(i))],['Received by',esc(me().name)]])}<div class="actions noprint"><button class="btn" data-x>${t('Close')}</button><button class="btn pri" data-p>${t('Print')}</button></div>`,true);
+ $('#modal [data-x]').onclick=closeModal;$('#modal [data-p]').onclick=()=>{document.body.classList.add('printing');window.print()};
+}
+PAGES.invoice=id=>{const i=byId(DB.invoices,id);if(!i)return`<div class="card empty">${t('Record not found')}</div>`;
+ const h=DB.payments.filter(p=>p.invoice===id),auth=can('billauth','w'),full=me().role!=='reception';
+ return pageHead(`${t('Invoice')} ${id}`,pname(i.patient),`<a class="btn" href="#/billing">${t('Go back')}</a>${can('billing','w')&&balance(i)>0?btn(t('Record payment'),'pay','pri',id):''}${auth&&balance(i)>0?btn(t('Apply discount'),'discount','',id):''}${auth&&paid(i)>0?btn(t('Record refund'),'refund','',id):''}${auth&&!paid(i)&&i.status!=='Cancelled'?btn(t('Cancel invoice'),'voidInv','',id):''}`)
+ +card(t('Invoice'),kv([['Charge type',t(full?i.category:'Clinic services')],['Date',fmtDate(i.date)],['Amount',money(i.amount)],['Discount',money(i.discount)],['Paid',money(paid(i))],['Balance',money(balance(i))],['Status',badge(invStatus(i))],...(full?[['Reason and authorization',esc(i.discountReason)]]:[])]))
+ +'<div style="height:14px"></div>'+card(t('Payment history'),h.length?`<div class="tablewrap"><table><tbody>${h.map(p=>`<tr><td>${p.id}</td><td>${fmtDate(p.date)}</td><td>${badge(p.kind==='Refund'?'Refund':'Paid')}</td><td>${money(p.amount)}</td><td>${esc(t(p.method))}</td><td>${act('Receipt','receipt',p.id)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${t('No records yet')}</div>`);
+};
+PAGES.billing=()=>pageHead(t('Billing & Payments'),t('Invoices, payments, balances and receipts'),can('billing','w')&&me().role!=='reception'?btn(icon('plus')+t('Create invoice'),'invoice','pri'):'')
+ +`<div class="grid g4">${stat('billing','Outstanding balances',money(DB.invoices.reduce((s,i)=>s+balance(i),0)))}${stat('billing','Received this month',money(DB.payments.filter(p=>p.date.slice(0,7)===TODAY.slice(0,7)).reduce((s,p)=>s+(p.kind==='Refund'?-p.amount:p.amount),0)))}${stat('documents','Open invoices',DB.invoices.filter(i=>balance(i)>0).length)}</div>`
+ +card(t('Invoices'),invoiceTable('inv'));
+
+/* ---------- reports ---------- */
+let rep={key:'',from:'2026-07-01',to:TODAY,dept:'',prov:''};
+const inRange=d=>d>=rep.from&&d<=rep.to;
+const provOk=id=>(!rep.prov||id===rep.prov)&&(!rep.dept||byId(DB.staff,id)?.dept===rep.dept);
+const group=(list,key)=>Object.entries(list.reduce((m,x)=>(m[key(x)]=(m[key(x)]||0)+1,m),{}));
+const REPORTS={
+ registration:['Patient registration','patients',()=>[['Patient ID','Patient name','Registration date','Referral source','Provider'],DB.patients.filter(p=>inRange(p.registered)&&provOk(p.provider)).map(p=>[p.id,p.name,p.registered,t(p.referral),sname(p.provider)])]],
+ demographics:['Patient demographics','patients',()=>{const l=DB.patients.filter(p=>inRange(p.registered)&&provOk(p.provider));return[['Group','Value','Count'],[...group(l,p=>t(p.gender)).map(x=>[t('Gender'),...x]),...group(l,p=>{const a=age(p.dob);return a<25?'<25':a<40?'25–39':a<55?'40–54':'55+'}).map(x=>[t('Age'),...x]),...group(l,p=>t(p.lang)).map(x=>[t('Preferred language'),...x])]]}],
+ appts:['Appointments','appointments',()=>[['Date','Appointment time','Patient ID','Department','Provider','Status'],DB.appts.filter(a=>inRange(a.date)&&provOk(a.provider)).map(a=>[a.date,a.time,a.patient,t(a.dept),sname(a.provider),t(a.status)])]],
+ admissions:['Admissions','inpatient',()=>[['Patient ID','Bed','Admission date','Provider','Status'],DB.admissions.filter(a=>inRange(a.admitted)&&provOk(a.provider)).map(a=>[a.patient,a.bed,a.admitted,sname(a.provider),t(a.status)])]],
+ discharges:['Discharges','inpatient',()=>[['Patient ID','Bed','Admission date','Discharge date','Provider'],DB.admissions.filter(a=>a.discharged&&inRange(a.discharged)&&provOk(a.provider)).map(a=>[a.patient,a.bed,a.admitted,a.discharged,sname(a.provider)])]],
+ rehab:['Physiotherapy participation','rehab',()=>[['Program','Count'],group(DB.rehab.filter(r=>inRange(r.admitted)&&provOk(r.counselor)),r=>t(r.program))]],
+ therapy:['Treatment sessions','therapy',()=>[['Date','Session type','Therapist','Status'],DB.sessions.filter(s=>inRange(s.date)&&provOk(s.therapist)).map(s=>[s.date,t(s.kind),sname(s.therapist),t(s.status)])]],
+ finance:['Financial performance','billing',()=>[['Date','Invoice','Type','Payment method','Amount'],DB.payments.filter(p=>inRange(p.date)).map(p=>[p.date,p.invoice,t(p.kind),t(p.method),p.kind==='Refund'?-p.amount:p.amount])]],
+ outstanding:['Outstanding balances','billing',()=>[['Invoice','Patient ID','Patient name','Date','Balance'],DB.invoices.filter(i=>balance(i)>0&&inRange(i.date)).map(i=>[i.id,i.patient,pname(i.patient),i.date,balance(i)])]],
+ stock:['Medication inventory','inventory',()=>[['Medication','Stock quantity','Reorder level','Expiry date','Stock status'],DB.stock.map(m=>[m.name,m.qty,m.min,m.expiry,t(stockState(m))])]],
+ activity:['Staff activity','audit',()=>[['User','Role','Count'],group(DB.audit.filter(a=>inRange(a.at.slice(0,10))&&(!rep.dept&&!rep.prov||byId(DB.staff,rep.prov)?.name===a.user||!rep.prov&&DB.staff.find(s=>s.name===a.user)?.dept===rep.dept)),a=>a.user+'|'+a.role).map(([k,n])=>{const[u,r]=k.split('|');return[u,t(ROLES[r]),n]})]]
+};
+const repAllowed=r=>can(REPORTS[r][1])||r==='rehab'&&me().role==='admin'||r==='therapy'&&me().role==='admin';
+PAGES.reports=()=>{
+ const keys=Object.keys(REPORTS).filter(repAllowed);if(!keys.includes(rep.key))rep.key=keys[0];
+ const [title,,build]=REPORTS[rep.key],[head,rows]=build(),noProv=['finance','outstanding','stock'].includes(rep.key);
+ AFTER.push(()=>$$('[data-rep]').forEach(e=>e.onchange=()=>{rep[e.dataset.rep]=e.value;render()}));
+ const sel=(k,label,opts)=>`<select data-rep="${k}" aria-label="${t(label)}"><option value="">${t(label)}: ${t('All')}</option>${opts.map(([v,l])=>`<option value="${esc(v)}" ${rep[k]===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+ return pageHead(t('Reports & Analytics'),t('Only reports permitted for your role are listed'),btn(t('Export to Excel'),'xlsx')+btn(t('Export to PDF'),'print')+btn(t('Print'),'print'))
+ +`<div class="toolbar"><select data-rep="key" aria-label="${t('Report')}">${keys.map(k=>`<option value="${k}" ${k===rep.key?'selected':''}>${t(REPORTS[k][0])}</option>`).join('')}</select><label>${t('From')} <input type="date" data-rep="from" value="${rep.from}"></label><label>${t('To')} <input type="date" data-rep="to" value="${rep.to}"></label>${noProv?'':sel('dept','Department',STAFFDEPTS.map(d=>[d,t(d)]))+sel('prov','Provider',DB.staff.map(s=>[s.id,s.name]))}</div>`
+ +card(`${t(title)} · ${rep.key==='stock'?fmtDate(TODAY):fmtDate(rep.from)+' – '+fmtDate(rep.to)}`,rows.length?`<div class="tablewrap"><table><thead><tr>${head.map(h=>`<th>${t(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p>${t('{n} records',{n:rows.length})}</p>`:`<div class="empty">${t('No records match your search')}</div>`);
+};
+function exportXlsx(){const [title,,build]=REPORTS[rep.key];if(!repAllowed(rep.key))return deny('reports');const [head,rows]=build();confirmBox(t('Export report?'),t('The exported file contains patient data. Store it securely.'),()=>{download(xlsx([head.map(h=>t(h)),...rows]),`${rep.key}-${TODAY}.xlsx`);log('Exported report',rep.key);save();toast(t('Export created'))})}
+
+/* ---------- documents ---------- */
+function docForm(patient='',id){
+ if(!can('documents','w'))return deny('documents');const old=id&&byId(DB.documents,id);
+ const f=[F('name','Document title','text',req),F('patient','Patient','patient',req),F('category','Category','select',{req:true,opts:DOC_CATS.filter(c=>docAllowed({category:c}))})];
+ if(!old)f.push(F('upload','File (PDF, image or text, up to 1 MB)','file',req));
+ formModal(t(old?'Edit document':'Upload document'),f,old||{patient},async v=>{
+  let extra={};if(!old){const file=v.upload;delete v.upload;if(file.size>1048576)return{upload:t('The file is larger than 1 MB')};if(!/\.(pdf|png|jpe?g|txt)$/i.test(file.name))return{upload:t('This file type is not allowed')};
+   extra={file:file.name,data:await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(file)}),date:TODAY,status:'Active',id:nextId(DB.documents,'DOC')};DB.documents.push(Object.assign(extra,v))}else Object.assign(old,v);
+  log(old?'Updated document':'Uploaded document',old?.id||extra.id);save();closeModal();toast(t('Saved successfully'));render()});
+}
+const demoDoc=d=>`${DB.settings.clinic}\n\n${d.name}\n${pname(d.patient)} (${d.patient})\n${d.date}\n\n[Demonstration document]`;
+function docView(id){const d=byId(DB.documents,id);if(!docAllowed(d))return deny('documents');log('Viewed document',id);save();
+ const body=!d.data?`<pre style="white-space:pre-wrap">${esc(demoDoc(d))}</pre>`:/^data:image\//.test(d.data)?`<img src="${d.data}" alt="${esc(d.name)}" style="max-width:100%">`:/^data:application\/pdf/.test(d.data)?`<iframe src="${d.data}" title="${esc(d.name)}" style="width:100%;height:55vh;border:0"></iframe>`:`<pre style="white-space:pre-wrap">${esc(new TextDecoder().decode(Uint8Array.from(atob(d.data.split(',')[1]),c=>c.charCodeAt(0))))}</pre>`;
+ modal(`<h2>${esc(d.name)}</h2>${body}<div class="actions"><button class="btn" data-x>${t('Close')}</button></div>`);$('#modal [data-x]').onclick=closeModal}
+function docGet(id){const d=byId(DB.documents,id);if(!docAllowed(d))return deny('documents');
+ confirmBox(t('Download document?'),t('The exported file contains patient data. Store it securely.'),async()=>{const blob=d.data?await(await fetch(d.data)).blob():new Blob([demoDoc(d)],{type:'text/plain'});download(blob,d.file||d.id+'.txt');log('Downloaded document',id);save()})}
+PAGES.documents=()=>pageHead(t('Documents'),t('Stored locally. Clinical categories are visible to clinicians only.'),can('documents','w')?btn(icon('plus')+t('Upload document'),'docAdd','pri'):'')
+ +`<div class="grid g4">${DOC_CATS.filter(c=>docAllowed({category:c})).map(c=>stat('documents',c,DB.documents.filter(d=>d.category===c&&d.status==='Active').length)).join('')}</div>`+card(t('Documents'),docTable('docs'));
+
+/* ---------- notifications, audit, settings ---------- */
+PAGES.notifications=()=>{const l=notifList(),seen=DB.read[me().role]||[];
+ return pageHead(t('Notifications'),t('General notices never include clinical details'),btn(t('Mark all as read'),'readAll'))
+ +card(t('Notification center'),table('notes',[{l:'Category',text:n=>t(n.cat)},{l:'Message',text:n=>n.text,html:n=>seen.includes(n.id)?esc(n.text):`<b>${esc(n.text)}</b>`},{l:'Actions',html:n=>`<a class="btn sm" href="${n.href}">${t('Open')}</a>`}],()=>l));
+};
+const auditText=a=>a.startsWith('Appointment status: ')?t('Appointment status')+': '+t(a.slice(20)):t(a);
+function auditTable(tid,filter){return table(tid,[{l:'Date and time',text:a=>a.at},{l:'User',text:a=>a.user},{l:'Role',text:a=>t(ROLES[a.role]||a.role)},{l:'Action',text:a=>auditText(a.action)},{l:'Record',text:a=>a.target}],()=>DB.audit.filter(filter||(()=>true)).slice().reverse(),{size:12})}
+PAGES.audit=()=>pageHead(t('Audit Logs'),t('Who did what, and when'),'')+card(t('Audit trail'),auditTable('audit'));
+const SET={
+ clinic:['Clinic information',[F('clinic','Clinic name','text',req),F('address','Address','text',req),F('phone','Phone number','tel',req),F('email','Email','email',req)]],
+ locale:['Language and theme',[F('lang','Default language','select',{req:true,opts:()=>[['en','English'],['am','አማርኛ'],['om','Afaan Oromoo']]}),F('theme','Default theme','select',{req:true,opts:()=>[['light',t('Light')],['dark',t('Dark')]]})]],
+ appts:['Appointment settings',[F('slot','Slot length (minutes)','number',req),F('open','Opening time','time',req),F('close','Closing time','time',req)]],
+ billing:['Billing configuration',[F('currency','Currency code','text',req),F('methods','Payment methods (comma separated)','text',req)]],
+ database:['Database configuration',[F('dbhost','Database server','text',req),F('dbport','Port','number',req),F('dbname','Database name','text',req)],'Used by the local server once one is connected. This demonstration stores data in the browser.'],
+ backup:['Backup settings',[F('backupTime','Daily backup time','time',req),F('backupKeep','Backups to keep','number',req),F('retention','Record retention (years)','number',req)]],
+ security:['Security and privacy',[F('timeout','Session timeout (minutes)','number',req),F('attempts','Failed sign-ins before lockout','number',req),F('lockmins','Lockout duration (minutes)','number',req),F('minpass','Minimum password length','number',req),F('hidePhone','Mask patient phone numbers in search results','checkbox')]]
+};
+let setKey='clinic';
+PAGES.settings=()=>{
+ const s=DB.settings;const [title,fields,note]=SET[setKey]||SET.clinic;
+ const extra={clinic:`<label>${t('Clinic logo')} <input type="file" id="logo" accept="image/png,image/jpeg"></label>${s.logo?`<p><img src="${s.logo}" alt="" style="max-height:60px"> ${btn(t('Remove'),'noLogo','sm')}</p>`:''}`,
+  backup:`<div class="note">${t('Last backup')}: ${s.lastBackup?esc(s.lastBackup):t('Never')}</div><div class="row">${btn(t('Back up now'),'backup','pri')}<label>${t('Restore from backup')} <input type="file" id="restore" accept=".json"></label></div>`,
+  security:`<div class="row">${btn(t('Change password'),'password')}<a class="btn" href="#/audit">${t('Audit Logs')}</a></div>`,
+  database:`<div class="row">${btn(t('Reset demonstration data'),'reset','danger')}${btn(t(s.simulateError?'Stop error simulation':'Simulate a data error'),'simulate')}</div>`}[setKey]||'';
+ AFTER.push(()=>{const form=$('#setform');form.onsubmit=e=>{e.preventDefault();const v={},bad=[];for(const f of fields){const el=form.elements[f.k];v[f.k]=f.type==='checkbox'?el.checked:f.type==='number'?+el.value:el.value.trim();el.closest('label').classList.remove('invalid');$('.err',el.closest('label')).textContent='';if(f.req&&(v[f.k]===''||f.type==='number'&&!(v[f.k]>0))||f.type==='email'&&!/^\S+@\S+\.\S+$/.test(v[f.k]))bad.push(el)}
+    if(setKey==='appts'&&v.close<=v.open)bad.push(form.elements.close);if(setKey==='security'&&v.minpass<8)bad.push(form.elements.minpass);
+    if(bad.length){bad.forEach(el=>{el.closest('label').classList.add('invalid');$('.err',el.closest('label')).textContent=t('Check this value')});return}
+    confirmBox(t('Save settings?'),t(title),()=>{Object.assign(s,v);if(v.lang)LANG=v.lang;if(v.theme)setTheme(v.theme);log('Changed settings',setKey);save();toast(t('Saved successfully'));render()})};
+  const logo=$('#logo');if(logo)logo.onchange=()=>{const f=logo.files[0];if(!f)return;if(f.size>204800||!/^image\/(png|jpeg)$/.test(f.type))return toast(t('Use a PNG or JPEG under 200 KB'),true);const r=new FileReader();r.onload=()=>{s.logo=r.result;save();toast(t('Saved successfully'));render()};r.readAsDataURL(f)};
+  const rs=$('#restore');if(rs)rs.onchange=async()=>{try{const d=JSON.parse(await rs.files[0].text());if(!validBackup(d))throw 0;confirmBox(t('Restore backup?'),t('All current data will be replaced.'),()=>{DB=d;log('Restored backup','');save();toast(t('Backup restored'));render()},true)}catch(e){toast(t('This is not a valid backup file'),true)}}});
+ return pageHead(t('Settings'),t('Clinic configuration'))
+ +`<div class="tabs">${Object.entries(SET).map(([k,v])=>`<button class="${k===setKey?'on':''}" data-act="setTab" data-arg="${k}">${t(v[0])}</button>`).join('')}<button data-act="goPerm">${t('User management')}</button><button data-act="goPerm" data-arg="perm">${t('Role and permission configuration')}</button></div>`
+ +card(t(title),`${note?`<div class="note">${t(note)}</div>`:''}<form id="setform" class="form" novalidate>${fields.map(f=>fieldHTML(f,s[f.k])).join('')}<div class="actions wide"><button class="btn pri">${t('Save')}</button></div></form>${extra}`);
+};
+/* reject files that are not a complete backup, or that carry markup in identifiers/paths */
+function validBackup(d){const s=seed();return d&&!/<[a-z\/!]/i.test(JSON.stringify(d))&&Object.keys(s).every(k=>k in d&&Array.isArray(d[k])===Array.isArray(s[k]))&&Object.entries(d).every(([k,l])=>!Array.isArray(l)||l.every(r=>r&&typeof r.id==='string'&&/^[\w-]+$/.test(r.id)))&&(!d.settings.logo||/^data:image\/(png|jpeg);base64,[\w+/=]+$/.test(d.settings.logo))&&d.documents.every(x=>!x.data||/^data:[\w/+.-]+;base64,[\w+/=]*$/.test(x.data))}
+
+</script>
+<script>
+'use strict';
+const NAV=[['dashboard','Dashboard'],['patients','Patients'],['appointments','Appointments'],['reception','Reception'],['psychiatry','Consultations'],['rehab','Physiotherapy'],['plans','Treatment Plans'],['therapy','Treatment Sessions'],['medication','Medication'],['inpatient','Inpatient Management'],['staff','Staff Management'],['billing','Billing & Payments'],['reports','Reports & Analytics'],['documents','Documents'],['notifications','Notifications'],['audit','Audit Logs'],['settings','Settings']];
+const DEMO_USERS={admin:'STF-011',reception:'STF-009',psychiatrist:'STF-001',psychologist:'STF-003',nurse:'STF-005',counselor:'STF-006',social:'STF-008',accountant:'STF-010'};
+const DEMO_PASS='Demo@2026';
+let session=null,lastPath='',idleAt=Date.now(),warned=false,mini=false;
+try{session=JSON.parse(sessionStorage.getItem('mc-session'))}catch(e){}
+const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+LANG=pref('mc-lang')||DB.settings.lang;
+let theme=pref('mc-theme')||DB.settings.theme;
+function setTheme(v){theme=v;pref('mc-theme',v);document.documentElement.dataset.theme=v}
+const me=()=>{const s=session&&byId(DB.staff,session.staffId);return s?{staffId:s.id,name:s.name,role:s.role,status:s.status}:{}};
+function can(res,mode){const p=DB.perms[me().role]?.[res];if(!p)return false;return mode==='w'?p==='w':true}
+/* medication records and stock share one screen */
+const canRoute=r=>r==='medication'?can('medication')||can('inventory'):can(r);
+function log(action,target){const n=new Date(),at=TODAY+' '+pad(n.getHours())+':'+pad(n.getMinutes());const last=DB.audit.at(-1),u=me().name||target||'—';
+ if(last&&last.action===action&&last.target===target&&last.at===at&&last.user===u&&action.startsWith('Viewed'))return;
+ DB.audit.push({id:nextId(DB.audit,'LOG'),at,user:u,role:me().role||'',action,target:target||''});if(DB.audit.length>1000)DB.audit.shift()}
+function deny(what){log('Access denied',what);save();toast(t('You do not have permission for this action'),true)}
+async function hash(text){if(crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return[...new Uint8Array(b)].map(x=>pad(x.toString(16))).join('')}return'plain:'+text}
+
+function langSelect(){return`<select class="langsel" aria-label="${t('Language')}">${[['en','English'],['am','አማርኛ'],['om','Afaan Oromoo']].map(([v,l])=>`<option value="${v}" ${LANG===v?'selected':''}>${l}</option>`).join('')}</select>`}
+function wireLang(){$$('.langsel').forEach(s=>s.onchange=()=>{LANG=s.value;pref('mc-lang',LANG);closeModal();render()})}
+function renderLogin(msg=''){
+ $('#app').innerHTML=`<div class="login"><div class="hero"><div class="logo">${icon('rehab')}</div><h1>HospitalCare</h1><p>${t('Hospital and Clinic Management System')}</p><p>${icon('lock')} ${t('Authorised staff only. Access is recorded in the audit trail.')}</p></div>
+ <div class="pane"><form id="login" novalidate>${langSelect()}<h1>${t('Sign in')}</h1>
+ <label>${t('Role (demonstration account)')}<br><select name="role" style="width:100%">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${t(v)} · ${esc(byId(DB.staff,DEMO_USERS[k])?.name)}</option>`).join('')}</select></label>
+ <label>${t('Password')}<br><input type="password" name="password" autocomplete="current-password" style="width:100%"></label>
+ <div class="err" role="alert">${esc(msg)}</div><button class="btn pri">${t('Sign in')}</button>
+ <div class="note">${t('Demonstration password')}: <b>${DEMO_PASS}</b></div></form></div></div>`;
+ wireLang();
+ $('#login').onsubmit=async e=>{e.preventDefault();const f=e.target,role=f.role.value,id=DEMO_USERS[role],s=byId(DB.staff,id),u=DB.users[id]||(DB.users[id]={fails:0,until:0,hash:''}),err=m=>$('.err',f).textContent=m;
+  if(u.until>Date.now())return err(t('Account locked. Try again in {n} minutes.',{n:Math.ceil((u.until-Date.now())/60000)}));
+  if(!f.password.value)return err(t('Enter your password'));
+  if(!s||s.status!=='Active'||s.role!==role)return err(t('This account is deactivated or its role has changed'));
+  const ok=u.hash?await hash(f.password.value)===u.hash:f.password.value===DEMO_PASS;
+  if(!ok){if(++u.fails>=DB.settings.attempts){u.until=Date.now()+DB.settings.lockmins*60000;u.fails=0;log('Account locked',s.name);save();return err(t('Account locked. Try again in {n} minutes.',{n:DB.settings.lockmins}))}log('Failed sign-in',s.name);save();return err(t('Incorrect password. {n} attempts remaining.',{n:DB.settings.attempts-u.fails}))}
+  u.fails=0;session={staffId:id};try{sessionStorage.setItem('mc-session',JSON.stringify(session))}catch(e){}idleAt=Date.now();log('Signed in');save();lastPath='';location.hash=role==='reception'?'#/reception':'#/dashboard';render()};
+}
+function signOut(msg){log('Signed out');save();session=null;try{sessionStorage.removeItem('mc-session')}catch(e){}closeModal();for(const k in TS)delete TS[k];for(const k in tabState)delete tabState[k];location.hash='';renderLogin(msg)}
+function changePassword(){
+ formModal(t('Change password'),[F('old','Current password','password',req),F('neu','New password','password',req),F('again','Confirm new password','password',req)],{},async v=>{
+  const id=me().staffId,u=DB.users[id]||(DB.users[id]={fails:0,until:0,hash:''});
+  if(!(u.hash?await hash(v.old)===u.hash:v.old===DEMO_PASS))return{old:t('Incorrect password')};
+  if(v.neu.length<DB.settings.minpass||!/[A-Za-z]/.test(v.neu)||!/\d/.test(v.neu))return{neu:t('Use at least {n} characters with letters and numbers',{n:DB.settings.minpass})};
+  if(v.neu!==v.again)return{again:t('Passwords do not match')};
+  u.hash=await hash(v.neu);log('Changed password');save();closeModal();toast(t('Password changed'))});
+}
+let dateText=()=>{const d=`${DAYS[LANG][weekday(TODAY)]}, ${fmtDate(TODAY)}`;if(LANG!=='am')return d;try{return d+'<br>'+new Intl.DateTimeFormat('am-ET-u-ca-ethiopic',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(TODAY+'T12:00:00Z'))}catch(e){return d}};
+
+function render(){
+ document.documentElement.lang=LANG;document.title='HospitalCare · '+t('Clinic Management System');
+ if(!session||me().status!=='Active'){session=null;return renderLogin()}
+ let [,route,id]=location.hash.split('/');route=route||(me().role==='reception'?'reception':'dashboard');
+ const base={patient:'patients',rehabp:'rehab',invoice:'billing'}[route]||route;
+ const unread=notifList().filter(n=>!(DB.read[me().role]||[]).includes(n.id)).length;
+ AFTER=[];let body;
+ if(!PAGES[route])body=`<div class="card empty">${t('Page not found')}<p><a href="#/dashboard">${t('Dashboard')}</a></p></div>`;
+ else if(!canRoute(base)){log('Access denied',base);body=`<div class="card empty">${icon('lock')}<h2>${t('Access restricted')}</h2><p>${t('Your role is not authorised to view this module.')}</p></div>`}
+ else try{if(DB.settings.simulateError&&route!=='settings')throw new Error('Simulated');body=PAGES[route](id)}
+  catch(e){console.error(e);AFTER=[];body=`<div class="card empty" role="alert"><h2>${t('The data could not be loaded')}</h2><p>${t('Your records have not been changed.')}</p>${btn(t('Try again'),'retry','pri')} ${can('settings')?`<a class="btn" href="#/settings">${t('Settings')}</a>`:''}</div>`}
+ const s=DB.settings,open=$('.shell')?.classList.contains('open')&&location.hash===lastPath,y=window.scrollY,same=location.hash===lastPath;lastPath=location.hash;
+ $('#app').innerHTML=`<div class="shell ${mini?'mini':''} ${open?'open':''}"><nav class="side" aria-label="${t('Main navigation')}"><div class="brand">${s.logo?`<img src="${s.logo}" alt="">`:`<span class="logo">${icon('rehab')}</span>`}<span class="lbl">HospitalCare</span></div>${NAV.filter(n=>canRoute(n[0])).map(([r,l])=>`<a href="#/${r}" class="${r===base?'on':''}" ${r===base?'aria-current="page"':''} title="${t(l)}">${icon(r)}<span class="lbl">${t(l)}</span></a>`).join('')}</nav><div class="scrim" data-act="menu"></div>
+ <div><header class="top"><button class="btn icon menu-btn" data-act="menu" aria-label="${t('Menu')}">${icon('menu')}</button><button class="btn icon hide-sm" data-act="mini" aria-label="${t('Collapse sidebar')}">${icon('menu')}</button>
+ <div class="search"><input type="search" id="gs" placeholder="${t('Search patients, staff, appointments…')}" aria-label="${t('Search')}" autocomplete="off"><div class="results" id="gsr"></div></div><span class="spacer"></span>
+ <span class="status-pill hide-sm" title="${t('No internet connection is needed. Data is stored in this browser.')}"><span class="dot"></span>${t('Local demo · offline ready')}</span>
+ <span class="date">${dateText()}</span>${langSelect()}
+ <button class="btn icon" data-act="theme" aria-label="${t('Light / dark mode')}">${icon(theme==='dark'?'sun':'moon')}</button>
+ ${can('notifications')?`<a class="btn icon" href="#/notifications" aria-label="${t('Notifications')}">${icon('notifications')}${unread?`<span class="badge b-bad">${unread}</span>`:''}</a>`:''}
+ ${can('patients','w')||can('appointments','w')?`<button class="btn icon" data-act="quick" aria-label="${t('Quick actions')}">${icon('plus')}</button>`:''}
+ <button class="btn" data-act="profile">${icon('staff')}<span class="hide-sm">${esc(me().name)}</span></button></header><main>${body}</main></div></div>`;
+ wireLang();AFTER.forEach(f=>f());
+ $('#gs').oninput=e=>search(e.target.value.trim().toLowerCase());
+ if(same)window.scrollTo(0,y);else window.scrollTo(0,0);
+}
+function search(q){
+ const out=[];if(q.length>1){
+  if(can('patients'))DB.patients.filter(p=>(p.name+' '+p.id+' '+p.phone).toLowerCase().includes(q)).slice(0,6).forEach(p=>out.push([`#/patient/${p.id}`,p.name,`${p.id} · ${DB.settings.hidePhone?p.phone.slice(0,-4)+'••••':p.phone}`]));
+  if(can('staff'))DB.staff.filter(s=>s.name.toLowerCase().includes(q)).slice(0,3).forEach(s=>out.push(['#/staff',s.name,t(ROLES[s.role])]));
+  if(can('appointments'))DB.appts.filter(a=>a.date>=TODAY&&(a.id+' '+pname(a.patient)).toLowerCase().includes(q)).slice(0,3).forEach(a=>out.push(['#/appointments',`${a.id} · ${pname(a.patient)}`,`${fmtDate(a.date)} ${a.time}`]))}
+ $('#gsr').innerHTML=out.length?out.map(r=>`<a href="${r[0]}"><b>${esc(r[1])}</b><br><small>${esc(r[2])}</small></a>`).join(''):q.length>1?`<a>${t('No records match your search')}</a>`:'';
+}
+const ACTIONS={
+ tab:a=>{const [g,k]=a.split(':');tabState[g]=k;render()},
+ add:a=>{const [k,p]=a.split(':');entForm(k,null,p?{patient:p}:{})},
+ edit:a=>entForm(...a.split(':')),view:a=>entView(...a.split(':')),
+ register:()=>patientForm(),editPatient:patientForm,
+ archive:id=>confirmBox(t('Archive patient record?'),t('The record is kept for {n} years under the retention policy. It is not deleted.',{n:DB.settings.retention}),()=>{if(DB.admissions.some(a=>a.patient===id&&a.status==='Admitted'))return toast(t('Discharge the patient before archiving'),true);if(!can('patients','w'))return deny('patients');byId(DB.patients,id).status='Archived';log('Archived patient',id);save();toast(t('Record archived'));render()},true),
+ restore:id=>confirmBox(t('Restore record?'),pname(id),()=>{byId(DB.patients,id).status='Active';log('Restored patient',id);save();render()}),
+ consent:id=>{const p=byId(DB.patients,id);confirmBox(t(p.consent?'Record withdrawal of consent?':'Record consent?'),p.name,()=>{p.consent=!p.consent;p.consentDate=TODAY;log(p.consent?'Recorded consent':'Recorded consent withdrawal',id);save();render()},p.consent)},
+ book:id=>apptForm(id?{patient:id}:{}),reschedule:id=>apptForm({},byId(DB.appts,id)),apptView,checkin:checkIn,
+ apptStatus:a=>{const i=a.indexOf(':');setStatus(a.slice(0,i),a.slice(i+1))},
+ pickReschedule:()=>pick('Reschedule appointment',apptOpts(a=>a.status==='Scheduled'&&a.date>=TODAY),id=>apptForm({},byId(DB.appts,id))),
+ pickCancel:()=>pick('Cancel appointment',apptOpts(a=>a.status==='Scheduled'&&a.date>=TODAY),id=>setStatus(id,'Cancelled')),
+ pickCheckin:()=>pick('Check in patient',apptOpts(a=>a.status==='Scheduled'&&a.date===TODAY),checkIn),
+ pickReceipt:()=>pick('Generate payment receipt',DB.payments.slice().reverse().map(p=>[p.id,`${p.id} · ${pname(byId(DB.invoices,p.invoice).patient)} · ${money(p.amount)}`]),receipt),
+ focusSearch:()=>$('#gs').focus(),toQueue:()=>$('#queue').scrollIntoView({behavior:'smooth'}),
+ calView:v=>{calView=v;render()},calDay:d=>{calDate=d;calView='day';render()},
+ calMove:n=>{n=+n;if(!n)calDate=TODAY;else if(calView==='month'){const d=new Date(calDate.slice(0,7)+'-01T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);calDate=d.toISOString().slice(0,10)}else calDate=addDays(calDate,n*(calView==='week'?7:1));render()},
+ give:id=>{const r=byId(DB.prescriptions,id);if(!can('medication','w'))return deny('medication');
+  formModal(t('Record administration'),[F('result','Result','select',{req:true,opts:['Given','Refused','Held']}),ta('note','Note',false)],{},v=>{if(v.result!=='Given'&&!v.note)return{note:t('Give a reason')};
+   confirmBox(t('Confirm administration record'),`${pname(r.patient)} · ${r.medicine} ${r.dose}`,()=>{const n=new Date();DB.admini.push({id:nextId(DB.admini,'MAR'),rx:id,patient:r.patient,date:TODAY,time:pad(n.getHours())+':'+pad(n.getMinutes()),nurse:me().staffId,...v});log('Recorded administration',id);save();toast(t('Saved successfully'));render()})})},
+ admit:()=>admit(),bed:bedView,admView,transfer,discharge,
+ invoice:invoiceForm,pay:payForm,receipt,discount:id=>adjust(id,'discount'),refund:id=>adjust(id,'refund'),
+ voidInv:id=>{if(!can('billauth','w'))return deny('billauth');confirmBox(t('Cancel invoice?'),id,()=>{byId(DB.invoices,id).status='Cancelled';log('Cancelled invoice',id);save();render()},true)},
+ xlsx:exportXlsx,print:()=>{log('Printed report',rep.key);save();window.print()},
+ docAdd:docForm,docEdit:id=>docForm('',id),docView,docGet,
+ docArchive:id=>confirmBox(t('Archive document?'),byId(DB.documents,id).name,()=>{byId(DB.documents,id).status='Archived';log('Archived document',id);save();render()},true),
+ readAll:()=>{DB.read[me().role]=notifList().map(n=>n.id);save();render()},
+ setTab:k=>{setKey=k;render()},goPerm:k=>{tabState.staff=k==='perm'?'perm':'staff';location.hash='#/staff'},
+ noLogo:()=>{DB.settings.logo='';save();render()},password:changePassword,
+ backup:()=>confirmBox(t('Create backup?'),t('The backup file is not encrypted and contains all clinic data, including clinical records. Store it securely.'),()=>{const n=new Date();DB.settings.lastBackup=TODAY+' '+pad(n.getHours())+':'+pad(n.getMinutes());log('Created backup');save();download(new Blob([JSON.stringify(DB)],{type:'application/json'}),`hospitalcare-backup-${TODAY}.json`);toast(t('Backup created'));render()}),
+ reset:()=>confirmBox(t('Reset demonstration data?'),t('All current data will be replaced.'),()=>{DB=seed();save();signOut()},true),
+ simulate:()=>{DB.settings.simulateError=!DB.settings.simulateError;save();render()},
+ retry:()=>{DB.settings.simulateError=false;save();render()},
+ menu:()=>$('.shell').classList.toggle('open'),mini:()=>{mini=!mini;render()},
+ theme:()=>{setTheme(theme==='dark'?'light':'dark');render()},
+ quick:()=>{modal(`<h2>${t('Quick actions')}</h2><div class="row">${can('patients','w')?btn(t('Register new patient'),'register','pri'):''}${can('appointments','w')?btn(t('Book appointment'),'book'):''}</div><div class="actions"><button class="btn" data-x>${t('Close')}</button></div>`,true);$('#modal [data-x]').onclick=closeModal},
+ profile:()=>{modal(`<h2>${esc(me().name)}</h2><p>${t(ROLES[me().role])}</p><div class="row">${btn(t('Change password'),'password')}${btn(t('Sign out'),'signout','pri')}</div><div class="actions"><button class="btn" data-x>${t('Close')}</button></div>`,true);$('#modal [data-x]').onclick=closeModal},
+ signout:()=>signOut()
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b){e.preventDefault();if(!session)return;ACTIONS[b.dataset.act]?.(b.dataset.arg||undefined)}if(!e.target.closest('.search')){const r=$('#gsr');if(r)r.innerHTML=''}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('#modal').innerHTML){closeModal();return}
+ if(e.key==='Tab'&&$('#modal').innerHTML){const f=$$('#modal button,#modal input,#modal select,#modal textarea,#modal a[href]').filter(x=>!x.disabled);if(!f.length)return;const i=f.indexOf(document.activeElement);if(i<0||(!e.shiftKey&&i===f.length-1)){e.preventDefault();f[0].focus()}else if(e.shiftKey&&i===0){e.preventDefault();f.at(-1).focus()}}});
+['click','keydown','mousemove','touchstart','scroll'].forEach(ev=>document.addEventListener(ev,()=>{if(!warned)idleAt=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{if(!session)return;const left=DB.settings.timeout*60000-(Date.now()-idleAt);
+ if(left<=0){warned=false;signOut(t('You were signed out after a period of inactivity'))}
+ else if(left<60000&&!warned){warned=true;modal(`<h2>${t('Your session is about to expire')}</h2><p>${t('Unsaved entries will be lost.')}</p><div class="actions"><button class="btn pri" data-k>${t('Stay signed in')}</button></div>`,true);$('#modal [data-k]').onclick=()=>{warned=false;idleAt=Date.now();closeModal()}}},1000);
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+window.addEventListener('hashchange',()=>{closeModal();if(!session)return render();render();const m=$('main');if(m){const keep=[...m.childNodes];m.innerHTML=`<div class="card" aria-busy="true"><span class="skel" style="display:block;width:30%"></span><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>`;const sk=m.firstChild;setTimeout(()=>{if(sk.parentNode===m){m.replaceChildren(...keep)}},180)}});
+setTheme(theme);render();
+
+</script>
+<script>
+/* Mental health doctors: directory, add/edit/remove, photo upload, motion */
+ICONS.doctors='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0M12 15v4M10 17h4';
+NAV.splice(NAV.findIndex(n=>n[0]==='staff'),0,['doctors','Doctors']);
+/* everyone signed in can view; only staff managers can change */
+const baseCan=can;can=(r,m)=>r==='doctors'?(m==='w'?baseCan('staff','w'):true):baseCan(r,m);
+const SPECS=['Doctor','Specialist','Pediatrician','Addiction specialist','Psychotherapist','Counselor'];
+function doctors(){if(!DB.doctors){DB.doctors=DB.staff.filter(s=>/psych/.test(s.role)).map((s,i)=>({id:'DOC-'+(i+1),name:s.name,spec:s.role==='psychiatrist'?SPECS[0]:SPECS[1],phone:'',email:'',license:'',days:'',bio:'',photo:''}));save()}return DB.doctors}
+const initials=n=>n.replace(/^Dr\.?\s*/i,'').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const avatar=d=>d.photo?`<img class="ava" src="${esc(d.photo)}" alt="${esc(d.name)}">`:`<span class="ava">${esc(initials(d.name))}</span>`;
+PAGES.doctors=()=>{const edit=can('doctors','w');
+ AFTER.push(()=>{const q=$('#docq');q.oninput=()=>$$('.doc').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q.value.trim().toLowerCase()))});
+ return pageHead(t('Doctors'),t('Doctors at this clinic'),edit?btn(icon('plus')+t('Add doctor'),'docForm','pri'):'')+
+ `<input type="search" id="docq" class="docq" placeholder="${t('Search by name or specialty')}" aria-label="${t('Search by name or specialty')}"><div class="docgrid">${doctors().map(d=>`<article class="card doc">${avatar(d)}<h2>${esc(d.name)}</h2><span class="spec">${esc(t(d.spec))}</span>${[d.days,d.phone,d.email,d.license&&t('License')+': '+d.license,d.bio].filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}${edit?`<div class="row">${btn(t('Edit'),'docForm','sm',d.id)}${btn(t('Remove'),'docRemove','sm',d.id)}</div>`:''}</article>`).join('')||`<div class="card empty">${t('No doctors yet. Add the first one.')}</div>`}</div>`};
+/* crop to a small square JPEG so photos fit in browser storage */
+const shrink=file=>new Promise((ok,no)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(img.width,img.height);c.width=c.height=360;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,360);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,360,360);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.82))};img.onerror=()=>{URL.revokeObjectURL(url);no()};img.src=url});
+ACTIONS.docForm=id=>{if(!can('doctors','w'))return deny('doctors');
+ const d=doctors().find(x=>x.id===id)||{name:'',spec:SPECS[0],phone:'',email:'',license:'',days:'',bio:'',photo:''};let photo=d.photo;
+ const inp=(n,l,type='text',extra='')=>`<label>${t(l)}<input name="${n}" type="${type}" value="${esc(d[n])}" ${extra}></label>`;
+ modal(`<h2>${t(id?'Edit doctor':'Add doctor')}</h2><form id="docf" novalidate><label class="drop"><span id="prev">${avatar({name:d.name||'+',photo})}</span><span><b>${t('Upload photo')}</b><br>${t('Click or drop a JPG, PNG or WebP image')}</span><input type="file" accept="image/jpeg,image/png,image/webp" class="vh"></label>
+ <div class="form">${inp('name','Full name')}<label>${t('Specialty')}<select name="spec">${SPECS.map(s=>`<option value="${s}" ${s===d.spec?'selected':''}>${t(s)}</option>`).join('')}</select></label>${inp('phone','Phone','tel')}${inp('email','Email','email')}${inp('license','License number')}${inp('days','Available days')}<label class="wide">${t('About')}<textarea name="bio" maxlength="300">${esc(d.bio)}</textarea></label></div>
+ <div class="err" role="alert"></div><div class="actions"><button type="button" class="btn" data-x>${t('Cancel')}</button><button class="btn pri">${t('Save doctor')}</button></div></form>`);
+ const f=$('#docf'),drop=$('.drop',f),file=$('input[type=file]',f),err=$('.err',f);
+ const take=async x=>{if(!x)return;try{if(!/^image\/(jpeg|png|webp)$/.test(x.type)||x.size>10e6)throw 0;photo=await shrink(x);$('#prev').innerHTML=avatar({name:'',photo});err.textContent=''}catch(e){err.textContent=t('Choose a JPG, PNG or WebP image under 10 MB.')}};
+ file.onchange=()=>take(file.files[0]);
+ drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+ drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');take(e.dataTransfer.files[0])};
+ $('[data-x]',f).onclick=closeModal;
+ f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(['name','spec','phone','email','license','days','bio'].map(k=>[k,f.elements[k].value.trim()]));
+  if(!v.name){err.textContent=t('Enter the doctor’s full name.');return}
+  if(v.email&&!f.elements.email.checkValidity()){err.textContent=t('Enter a valid email address.');return}
+  const list=doctors();if(id)Object.assign(list.find(x=>x.id===id),v,{photo});else list.unshift({id:'DOC-'+Date.now(),...v,photo});
+  log(id?'Edited doctor':'Added doctor',v.name);save();closeModal();render();toast(t('Doctor saved'))}};
+ACTIONS.docRemove=id=>{const d=doctors().find(x=>x.id===id);if(!d||!can('doctors','w'))return deny('doctors');
+ confirmBox(t('Remove doctor?'),d.name,()=>{DB.doctors=DB.doctors.filter(x=>x.id!==id);log('Removed doctor',d.name);save();closeModal();render();toast(t('Doctor removed'))},true)};
+/* animate only when the screen changes, not on every re-render */
+const baseRender=render;let shown;render=()=>{baseRender();const m=$('main');if(m&&shown!==location.hash){m.classList.add('enter');shown=location.hash}};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';b.append(s);setTimeout(()=>s.remove(),500)});
+if(session)render();
+
+</script>
+<script>
+/* General hospital edition: specialties and laboratory module */
+SPECS.splice(0,SPECS.length,'General practitioner','Internist','Pediatrician','Gynecologist','Surgeon','Psychiatrist');
+ICONS.lab='M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7 15h10';
+NAV.splice(NAV.findIndex(n=>n[0]==='medication'),0,['lab','Laboratory']);
+const LABW=['admin','psychiatrist','nurse'];
+const canBeforeLab=can;can=(r,m)=>r==='lab'?(m==='w'?LABW.includes(me().role):[...LABW,'psychologist'].includes(me().role)):canBeforeLab(r,m);
+const TESTS=['Complete blood count','Blood glucose','Malaria smear','Urinalysis','Liver function','Typhoid test'];
+function labs(){if(!DB.labs){DB.labs=DB.patients.slice(0,9).map((p,i)=>({id:'LAB-'+pad(i+1,4),patient:p.id,test:TESTS[i%6],date:addDays(TODAY,-(i%4)),status:i<4?'Pending':'Completed',result:i<4?'':['Within normal range','Slightly raised, review','Negative'][i%3]}));save()}return DB.labs}
+PAGES.lab=()=>{const w=can('lab','w'),n=s=>labs().filter(l=>l.status===s).length;
+ return pageHead('Laboratory',n('Pending')+' pending, '+n('Completed')+' completed',w?btn(icon('plus')+'Request test','labNew','pri'):'')+
+ table('lab',[{l:'ID',text:r=>r.id},{l:'Patient',text:r=>pname(r.patient)},{l:'Test',text:r=>r.test},{l:'Date',text:r=>r.date},{l:'Status',text:r=>r.status,html:r=>badge(r.status)},{l:'Result',text:r=>r.result||'—',html:r=>r.result?esc(r.result):(w?btn('Enter result','labResult','sm',r.id):'—')}],()=>[...labs()].reverse(),{filter:{l:'Status',opts:['Pending','Completed'],get:r=>r.status}})};
+function labDialog(title,fields,done){modal(`<h2>${title}</h2><form id="labf"><div class="form">${fields}</div><div class="actions"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save</button></div></form>`,true);
+ const f=$('#labf');$('[data-x]',f).onclick=closeModal;f.onsubmit=e=>{e.preventDefault();done(f.elements);save();closeModal();render()}}
+ACTIONS.labNew=()=>{if(!can('lab','w'))return deny('lab');labDialog('Request test',`<label>Patient<select name="p">${DB.patients.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label><label>Test<select name="t">${TESTS.map(x=>`<option>${x}</option>`).join('')}</select></label>`,el=>{labs().push({id:'LAB-'+pad(labs().length+1,4),patient:el.p.value,test:el.t.value,date:TODAY,status:'Pending',result:''});log('Requested lab test',el.p.value);toast('Test requested')})};
+ACTIONS.labResult=id=>{const l=labs().find(x=>x.id===id);if(!l||!can('lab','w'))return deny('lab');labDialog('Result: '+esc(l.test),`<label class="wide">Result<textarea name="r" required maxlength="300"></textarea></label>`,el=>{l.result=el.r.value.trim();l.status='Completed';log('Entered lab result',l.patient);toast('Result saved')})};
+if(session)render();
+
+</script>
+</body>
+</html>
